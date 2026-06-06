@@ -1,0 +1,35 @@
+{
+    "experiment": "E2",
+    "question": "Explain overfitting and underfitting according to the machine learning textbook",
+    "answer": "Overfitting is defined as when \"the model performs well on the training data but does not generalize well.\" This concept of overgeneralizing from specific instances can also apply to machine learning models, where it indicates that while the model may have learned the details and noise in the training data too closely, leading to poor performance on new, unseen data. (Source: Source 5: Hands_On_ML.pdf, Page 54)\n\nUnderfitting is described as a situation \"when your model is too simple to learn the underlying structure of the data.\" This occurs when there's insufficient complexity in the model or features used for learning from the training examples provided, resulting in poor performance on both the training and new datasets. (Source: Source 1: Hands_On_ML.pdf, Page 56)",
+    "sources": [
+        {
+            "source": "Hands_On_ML.pdf",
+            "page": 56
+        },
+        {
+            "source": "Hands_On_ML.pdf",
+            "page": 15
+        },
+        {
+            "source": "Hands_On_ML.pdf",
+            "page": 30
+        },
+        {
+            "source": "Hands_On_ML.pdf",
+            "page": 27
+        },
+        {
+            "source": "Hands_On_ML.pdf",
+            "page": 54
+        },
+        {
+            "source": "Hands_On_ML.pdf",
+            "page": 5
+        },
+        {
+            "source": "Hands_On_ML.pdf",
+            "page": 102
+        }
+    ]
+}

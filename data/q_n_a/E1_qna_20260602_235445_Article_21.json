@@ -1,0 +1,39 @@
+{
+    "experiment": "E1",
+    "question": "Article 21",
+    "answer": "Not found in provided documents.",
+    "sources": [
+        {
+            "source": "Constitution.pdf",
+            "page": 85
+        },
+        {
+            "source": "Constitution.pdf",
+            "page": 276
+        },
+        {
+            "source": "Constitution.pdf",
+            "page": 52
+        },
+        {
+            "source": "Constitution.pdf",
+            "page": 28
+        },
+        {
+            "source": "Constitution.pdf",
+            "page": 77
+        },
+        {
+            "source": "Constitution.pdf",
+            "page": 49
+        },
+        {
+            "source": "Constitution.pdf",
+            "page": 387
+        },
+        {
+            "source": "Constitution.pdf",
+            "page": 139
+        }
+    ]
+}

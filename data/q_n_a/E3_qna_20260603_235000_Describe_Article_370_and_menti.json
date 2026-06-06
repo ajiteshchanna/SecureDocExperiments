@@ -1,0 +1,16 @@
+{
+    "experiment": "E3",
+    "question": "Describe Article 370 and mention any references to its modification.",
+    "sources": [
+        {
+            "source": "Constitution.pdf",
+            "page": 263
+        },
+        {
+            "source": "Constitution.pdf",
+            "page": 404
+        }
+    ],
+    "answer_phi3": "Article 370 of the Indian Constitution provides special autonomy to Jammu and Kashmir (J&K). As per Source 1 on Page 263, it states that Article 370 shall be operative with a modification whereby for its purposes, \"the Government of the State\" means the person recognized by the President based on the recommendation of J&K's Legislative Assembly as Sadar-I Riyasat. Source 5 also mentions this article and refers to modifications made in exercise of powers conferred under Article 370(1) & (3), where it is declared that all clauses except those specified shall cease to be operative from the 6th August, 2019.",
+    "answer_mistral": "Article 370 of the Constitution of India is a provision that grants special autonomous status to the State of Jammu and Kashmir. The original version of Article 370 states that all provisions of the Indian Constitution, except for certain clauses, do not apply to the State of Jammu and Kashmir (Source 2: Page 263).\n\nHowever, modifications to Article 370 have been made over time. For instance, on the recommendation of the Legislative Assembly of the State, the President can recognize a person as the *Sadar-I Riyasat of the State, which changes the Explanation in clause (1) of Article 370 (Source 1: Page 263).\n\nFurthermore, on the recommendation of Parliament, the President can declare that certain clauses of Article 370 shall cease to be operative. An example of such a declaration is found in Source 4 and Source 5, where it is stated that as from the 6th August, 2019, all clauses of Article 370 shall cease to be operative except for the following (Source 4: Page 404 and Source 5: Page 263)."
+}

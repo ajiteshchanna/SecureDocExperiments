@@ -1,0 +1,23 @@
+{
+    "experiment": "E1",
+    "question": "What does Article 370 of the Indian Constitution state?",
+    "answer": "Article 370 states that \"All provisions of this Constitution, as amended from time to time, without any modifications or exceptions, shall apply to the State of Jammu and Kashmir notwithstanding anything contrary contained in article 152 or article 308 or any other article of this Constitution.\" (Source: Source 4: Constitution.pdf, Page 263)",
+    "sources": [
+        {
+            "source": "Constitution.pdf",
+            "page": 404
+        },
+        {
+            "source": "Constitution.pdf",
+            "page": 263
+        },
+        {
+            "source": "Constitution.pdf",
+            "page": 403
+        },
+        {
+            "source": "Constitution.pdf",
+            "page": 270
+        }
+    ]
+}

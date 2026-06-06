@@ -1,0 +1,28 @@
+{
+    "experiment": "E3",
+    "question": "What are the major components of SecureDocAI and what is the role of each?",
+    "sources": [
+        {
+            "source": "SecureDocAI_Offline_Intelligence_Presentation.pdf",
+            "page": 3
+        },
+        {
+            "source": "Group_8_Report_Pdf.pdf",
+            "page": 5
+        },
+        {
+            "source": "Group_8_Report_Pdf.pdf",
+            "page": 3
+        },
+        {
+            "source": "Group_8_Report_Pdf.pdf",
+            "page": 6
+        },
+        {
+            "source": "Group_8_Report_Pdf.pdf",
+            "page": 7
+        }
+    ],
+    "answer_phi3": "SecureDocAI consists of several major components as detailed in Source 1 (Group_8_Report_Pdf.pdf, Page 3): A unified local intelligence framework that processes private documents and answers complex queries without leaving the machine; hardware efficiency through small language models like MiniLM for generating embeddings and SLMs for text generation tasks; a RAG architecture ensuring high accuracy in processing data security-related applications. Additionally, Source 2 (Group_8_Report_Pdf.pdf, Page 5) mentions that the system works well even with regular computer hardware like an Intel Core i7 Processor and uses lightweight architectures for efficiency. Lastly, as per Source 3 (Group_8_Report_Pdf.pdf, Page 3), SecureDocAI includes document ingestion capabilities and OCR to handle various formats of documents in a local directory.",
+    "answer_mistral": "The major components of SecureDocAI are as follows:\n\n1. Total Data Privacy (Offline Execution): This component ensures that all data processing is done locally on the machine without leaving it, providing mathematical data security for legal, corporate, and governmental applications. [Source 1, Page 3]\n\n2. Hardware Efficiency (Small Language Models - SLMs): SecureDocAI uses lightweight architecture, whereby MiniLM is used to generate embeddings and SLMs are used in the answer generation process. This makes it work well even with regular computer hardware without needing powerful resources. [Source 2, Page 5]\n\n3. Document Ingestion and OCR: This component handles various document formats like PDF, DOCX, TXT, etc., and uses OCR to convert scanned documents into editable text. [Source 3, Page 3]\n\n4. RAG-Based Answer Generation: Experiments in this component were conducted using Phi 3 and Mistral 7B models to generate contextually relevant answers. [Source 5, Page 7]"
+}

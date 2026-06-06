@@ -1,0 +1,28 @@
+{
+    "experiment": "E3",
+    "question": "What are the main challenges of machine learning?",
+    "sources": [
+        {
+            "source": "Hands_On_ML.pdf",
+            "page": 50
+        },
+        {
+            "source": "Hands_On_ML.pdf",
+            "page": 15
+        },
+        {
+            "source": "Hands_On_ML.pdf",
+            "page": 60
+        },
+        {
+            "source": "Hands_On_ML.pdf",
+            "page": 51
+        },
+        {
+            "source": "Hands_On_ML.pdf",
+            "page": 17
+        }
+    ],
+    "answer_phi3": "The main challenges in Machine Learning are underfitting and overfitting (the bias/variance tradeoff), as well as issues related to small- and medium-sized datasets which can affect model performance, according to Source [Source 2: Hands_On_ML.pdf, Page 15].",
+    "answer_mistral": "The main challenges of Machine Learning are underfitting and overfitting (the bias/variance tradeoff), reducing the dimensionality of the training data to fight the curse of dimensionality, insufficient quantity of training data, and small- and medium-sized datasets being common (Source 2, Page 15; Source 4, Page 51)."
+}

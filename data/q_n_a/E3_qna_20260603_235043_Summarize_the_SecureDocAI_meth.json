@@ -1,0 +1,28 @@
+{
+    "experiment": "E3",
+    "question": "Summarize the SecureDocAI methodology.",
+    "sources": [
+        {
+            "source": "Group_8_Report_Pdf.pdf",
+            "page": 1
+        },
+        {
+            "source": "Group_8_Report_Pdf.pdf",
+            "page": 7
+        },
+        {
+            "source": "SecureDocAI_Offline_Intelligence_Presentation.pdf",
+            "page": 3
+        },
+        {
+            "source": "Group_8_Report_Pdf.pdf",
+            "page": 6
+        },
+        {
+            "source": "Group_8_Report_Pdf.pdf",
+            "page": 5
+        }
+    ],
+    "answer_phi3": "SecureDocAI is an integrated offline document intelligence system using SLM (Small Language Models) that processes private documents—including text and scanned PDFs—and answers complex queries without leaving the local machine, ensuring total data privacy in offline execution. It guarantees mathematical data security for legal, corporate, and governmental applications by incorporating OCR function-ality to handle real world document repositories effectively (Source 3: SecureDocAI_Offline_Intelligence_Presentation.pdf, Page 3). The system's performance is evaluated based on its effectiveness in accomplishing three core tasks—document searching, text extraction via OCR, and QA supported by the SLM model—and it uses confidence score and JSON output format for better understanding (Source 4: Group_8_Report_Pdf.pdf, Page 6). The hardware configuration is designed to implement and test SecureDocAI system efficiently in an offline mode without internet connection (Source 2: Group_8_Report_Pdf.pdf, Page 7; Source 3: SecureDocAI_Offline_Intelligence_Presentation.pdf, Page 3).",
+    "answer_mistral": "The SecureDocAI methodology is not explicitly summarized in the provided documents. However, it can be inferred from the context that SecureDocAI is an offline document intelligence system (Source 1). It uses Optical Character Recognition (OCR) functionality to handle real-world document repositories, including scanned ones (Source 2). The system also employs a RAG-based answer generation model for experiments (Source 2). SecureDocAI processes private documents, including text and scanned PDFs, and answers complex queries without leaving the local machine, ensuring mathematical data security (Source 3). It also runs queries on these documents in offline mode, presenting outputs in JSON formatted data, confidence level of response, and sources (Source 4).\n\nThe system is tested using Phi 3 and Mistral 7B models for RAG-based answer generation (Source 2), and the performance is evaluated based on document searching, text extraction via OCR, and QA supported by the SLM model (Source 4). The hardware configuration for implementation and testing is not explicitly stated in the provided documents.\n\nSources:\n1. Group_8_Report_Pdf.pdf, Page 1\n2. Group_8_Report_Pdf.pdf, Page 7\n3. SecureDocAI_Offline_Intelligence_Presentation.pdf, Page 3\n4. Group_8_Report_Pdf.pdf, Page 6\n5. Group_8_Report_Pdf.pdf, Page 5"
+}

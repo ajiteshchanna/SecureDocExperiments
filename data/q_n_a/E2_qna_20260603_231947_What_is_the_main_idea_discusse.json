@@ -1,0 +1,35 @@
+{
+    "experiment": "E2",
+    "question": "What is the main idea discussed in Save the Cat?",
+    "answer": "The main idea discussed in \"Save the Cat!\" by Blake Snyder is that there's an essential screenwriting technique called the \"Save the Cat\" scene, where early on in a movie we meet and see something heroic done by our protagonist which defines who they are. This concept helps to make audiences like them (Source 1: save_the_cat.pdf, Page 9).",
+    "sources": [
+        {
+            "source": "save_the_cat.pdf",
+            "page": 9
+        },
+        {
+            "source": "save_the_cat.pdf",
+            "page": 70
+        },
+        {
+            "source": "save_the_cat.pdf",
+            "page": 2
+        },
+        {
+            "source": "save_the_cat.pdf",
+            "page": 7
+        },
+        {
+            "source": "save_the_cat.pdf",
+            "page": 71
+        },
+        {
+            "source": "save_the_cat.pdf",
+            "page": 27
+        },
+        {
+            "source": "save_the_cat.pdf",
+            "page": 4
+        }
+    ]
+}

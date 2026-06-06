@@ -1,0 +1,31 @@
+{
+    "experiment": "E2",
+    "question": "Summarize the SecureDocAI methodology.",
+    "answer": "SecureDocAI is an integrated offline document intelligence system that processes private documents in various formats such as PDF, DOCX, TXT, etc., without requiring internet connectivity (Source 4). It guarantees mathematical data security for legal, corporate, and governmental applications. The methodology includes a unified framework with high accuracy using RAG architecture while ensuring total data privacy in offline execution mode (Sources: Source 4 & Group_8_Report_Pdf.pdf, Page 3). It employs small language models like MiniLM for generating embeddings and SLMs to answer complex queries based on document content using OCR technology even with minor errors during the OCR process (Source 2: Group_8_Report_Pdf.pdf, Page 5 & Source 7). The system outputs in JSON format including confidence scores of responses along with references for reliability assessment (Sources: Source 4 & Source 6: Group_8_Report_Pdf.pdf, Pages 3 & 1 respectively).",
+    "sources": [
+        {
+            "source": "Group_8_Report_Pdf.pdf",
+            "page": 5
+        },
+        {
+            "source": "Group_8_Report_Pdf.pdf",
+            "page": 3
+        },
+        {
+            "source": "SecureDocAI_Offline_Intelligence_Presentation.pdf",
+            "page": 3
+        },
+        {
+            "source": "Group_8_Report_Pdf.pdf",
+            "page": 6
+        },
+        {
+            "source": "Group_8_Report_Pdf.pdf",
+            "page": 1
+        },
+        {
+            "source": "Group_8_Report_Pdf.pdf",
+            "page": 7
+        }
+    ]
+}

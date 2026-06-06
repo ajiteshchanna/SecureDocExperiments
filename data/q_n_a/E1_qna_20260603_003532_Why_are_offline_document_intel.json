@@ -1,0 +1,27 @@
+{
+    "experiment": "E1",
+    "question": "Why are offline document intelligence systems important?",
+    "answer": "Offline document intelligence systems like SecureDocAI are important because they provide enterprise-grade solutions without being dependent on any third-party services (Source 6). They address issues such as constant internet connectivity, slow processing times, data exposure to third parties, and vulnerability to human error. Additionally, these systems can process large volumes of unstructured data privately while preserving user confidentiality (Sources: Source 2 - SecureDocAI_Offline_Intelligence_Presentation.pdf; Page 1).",
+    "sources": [
+        {
+            "source": "Group_8_Report_Pdf.pdf",
+            "page": 1
+        },
+        {
+            "source": "SecureDocAI_Offline_Intelligence_Presentation.pdf",
+            "page": 1
+        },
+        {
+            "source": "Group_8_Report_Pdf.pdf",
+            "page": 7
+        },
+        {
+            "source": "SecureDocAI_Offline_Intelligence_Presentation.pdf",
+            "page": 2
+        },
+        {
+            "source": "Group_8_Report_Pdf.pdf",
+            "page": 2
+        }
+    ]
+}

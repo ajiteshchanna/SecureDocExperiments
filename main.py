@@ -1,0 +1,475 @@
+"""
+SecureDocAI v2.0 - CLI Entry Point
+Experiment-aware 4-option menu. No domains. Drop files → process → ask.
+
+Usage:
+    python main.py
+    python main.py --backend transformers
+    python main.py --experiment E2
+"""
+
+import os
+import sys
+import time
+import shutil
+import logging
+import argparse
+import json
+from datetime import datetime
+from pathlib import Path
+from typing import List, Optional
+
+from rich.console import Console
+from rich.panel import Panel
+from rich.markdown import Markdown
+from rich.table import Table
+
+console = Console()
+
+BASE_DIR = Path(__file__).resolve().parent
+sys.path.insert(0, str(BASE_DIR))
+
+from config import (
+    BANNER, APP_NAME, RAW_DOCS_DIR, SUPPORTED_EXTENSIONS,
+    SLM_BACKEND, QNA_DIR,
+    EXPERIMENT_MODE, EXPERIMENT_NAME,
+    USE_BM25, USE_RERANKER, USE_CONFIDENCE, USE_MISTRAL, ACTIVE_MODEL,
+    RERANKER_TYPE, VECTOR_DB, DEBUG_RETRIEVAL,
+)
+
+logging.basicConfig(level=logging.WARNING,
+                    format="%(levelname)s [%(name)s]: %(message)s")
+
+
+# ─── NUMPY-SAFE JSON ENCODER ─────────────────────────────────────────────────
+# Rerankers (BGE, CrossEncoder) return numpy.float32 scores.
+# Python's default json module cannot serialize numpy types — this encoder
+# silently converts them to native Python types before writing.
+
+class NumpyEncoder(json.JSONEncoder):
+    """JSON encoder that handles numpy scalar types transparently."""
+    def default(self, obj):
+        try:
+            import numpy as np
+            if isinstance(obj, np.floating):   return float(obj)
+            if isinstance(obj, np.integer):    return int(obj)
+            if isinstance(obj, np.ndarray):    return obj.tolist()
+        except ImportError:
+            pass
+        return super().default(obj)
+
+# ─── DISPLAY HELPERS ──────────────────────────────────────────────────────────
+
+def clear(): os.system("cls" if os.name == "nt" else "clear")
+def hr(c="─", w=60): print(c * w)
+def header(t): hr("═"); print(f"  {t}"); hr("═")
+def ok(m):   print(f"\n  ✅ {m}")
+def err(m):  print(f"\n  ❌ {m}")
+def info(m): print(f"\n  ℹ  {m}")
+def ask(m):  return input(f"\n  ▶ {m}: ").strip()
+
+
+# ─── SESSION STATE ────────────────────────────────────────────────────────────
+# All heavy objects are cached here — loaded once, reused forever.
+
+class Session:
+    vectorstore = None      # FAISS / Qdrant index (cached after first load)
+    all_chunks  = []        # All chunks (kept for BM25 fallback reference)
+    slm         = None      # SLM handler (cached after first use)
+    bm25_ready  = False     # True once BM25 index has been pre-built
+
+S = Session()
+
+
+# ─── HELPERS ──────────────────────────────────────────────────────────────────
+
+def _ensure_vectorstore():
+    """Load vectorstore into session cache if not already loaded."""
+    if S.vectorstore is not None:
+        return True
+    from backend.vectorstore import load_vectorstore, index_exists
+    if not index_exists():
+        err("No knowledge base found. Process documents first (option 2).")
+        return False
+    try:
+        S.vectorstore = load_vectorstore()
+        return True
+    except Exception as e:
+        err(f"Failed to load index: {e}")
+        return False
+
+
+def _ensure_slm():
+    """Load SLM into session cache if not already loaded."""
+    if S.slm is not None:
+        return True
+    try:
+        from backend.slm_handler import get_slm
+        S.slm = get_slm()
+        return True
+    except Exception as e:
+        err(f"SLM initialization failed: {e}")
+        return False
+
+
+def _experiment_badge() -> str:
+    """Return a compact experiment status string for the menu header."""
+    flags = []
+    flags.append(f"BM25:{'\u2713' if USE_BM25 else '\u2717'}")
+    flags.append(f"Rerank:{'\u2713' if USE_RERANKER else '\u2717'} ({RERANKER_TYPE})")
+    flags.append(f"VectorDB:{VECTOR_DB.upper()}")
+    flags.append(f"Confidence:{'\u2713' if USE_CONFIDENCE else '\u2717'}")
+    flags.append(f"Mistral:{'\u2713' if USE_MISTRAL else '\u2717'}")
+    return "  |  ".join(flags)
+
+
+# ─── MENU HANDLERS ────────────────────────────────────────────────────────────
+
+def menu_upload():
+    """Copy user files into data/raw_docs/."""
+    header("UPLOAD DOCUMENT")
+    print(f"\n  Drop files into: {RAW_DOCS_DIR}")
+    print("  Supported: PDF, DOCX, TXT")
+    print("  Enter file paths one at a time. Blank line when done.\n")
+
+    uploaded = []
+    while True:
+        path_str = ask("File path (Enter to finish)")
+        if not path_str:
+            break
+        src = Path(path_str.strip('"').strip("'"))
+        if not src.exists():
+            err(f"Not found: {src}")
+            continue
+        if src.suffix.lower() not in SUPPORTED_EXTENSIONS:
+            err(f"Unsupported type: {src.suffix}")
+            continue
+        dest = RAW_DOCS_DIR / src.name
+        try:
+            shutil.copy2(str(src), str(dest))
+            uploaded.append(src.name)
+            ok(f"Copied → {dest.name}")
+        except Exception as e:
+            err(f"Copy failed: {e}")
+
+    if uploaded:
+        print(f"\n  {len(uploaded)} file(s) added to raw_docs/")
+        info("Run option 2 to process and index them.")
+    else:
+        info("No files uploaded.")
+
+
+def menu_process():
+    """Load all docs from raw_docs/, chunk, build FAISS index."""
+    header("PROCESS ALL DOCUMENTS")
+
+    from backend.ingest import ingest_all, summarize_chunks, get_raw_doc_list
+    from backend.vectorstore import build_vectorstore, refresh_vectorstore
+
+    files = get_raw_doc_list()
+    if not files:
+        err(f"No documents in {RAW_DOCS_DIR}. Upload files first (option 1).")
+        return
+
+    print(f"\n  Found {len(files)} file(s):")
+    for f in files:
+        print(f"    • {f.name}")
+
+    try:
+        print("\n  ─── Loading & Chunking ───")
+        chunks = ingest_all()
+
+        print("\n  ─── Building Index ───")
+        vs = build_vectorstore(chunks)
+
+        # Update session cache immediately — no need to reload from disk
+        S.vectorstore = vs
+        S.all_chunks  = chunks
+        S.bm25_ready  = False   # Reset flag — BM25 will be built on first query
+
+        # Pre-build BM25 index now (avoids per-query rebuild latency)
+        if USE_BM25:
+            from backend.rag_pipeline import build_bm25_index, clear_bm25_index
+            clear_bm25_index()          # Clear any stale index from previous run
+            build_bm25_index(chunks)
+            S.bm25_ready = True
+
+        # Show per-file summary
+        summary = summarize_chunks(chunks)
+        print("\n  ─── Summary ───")
+        for src, data in summary.items():
+            print(f"    • {src}: {data['chunks']} chunks")
+
+        ok(f"Knowledge base ready — {len(chunks)} total chunks from {len(files)} file(s)")
+        if USE_BM25:
+            status = "✅ pre-built" if S.bm25_ready else "⚠️ not built"
+            info(f"BM25 index: {status}")
+
+    except Exception as e:
+        err(f"Processing failed: {e}")
+        import traceback; traceback.print_exc()
+
+
+def menu_ask():
+    """Ask questions against the unified knowledge base."""
+    header(f"ASK A QUESTION  [{EXPERIMENT_MODE}: {EXPERIMENT_NAME}]")
+
+    if not _ensure_vectorstore():
+        return
+    if not _ensure_slm():
+        return
+
+    from backend.rag_pipeline import run_rag
+
+    # Pre-build BM25 index if chunks are loaded but index not yet built
+    # (e.g., user loaded vectorstore without re-processing documents)
+    if USE_BM25 and S.all_chunks and not S.bm25_ready:
+        from backend.rag_pipeline import build_bm25_index
+        build_bm25_index(S.all_chunks)
+        S.bm25_ready = True
+
+    model = S.slm.info().get("model", "?")
+    chunks_count = len(S.all_chunks)
+    bm25_status = "✅ pre-built" if S.bm25_ready else ("⚠️ on-demand" if USE_BM25 else "OFF")
+    debug_status = "🔍 ON" if DEBUG_RETRIEVAL else "OFF"
+    print(f"\n  Model: {model}  |  Experiment: {EXPERIMENT_MODE}  |  Indexed chunks: {chunks_count}")
+    print(f"  BM25 index: {bm25_status}  |  Debug: {debug_status}")
+    print(f"  Context limit: {__import__('config').MAX_CONTEXT_CHARS} chars  |  Chunk size: {__import__('config').CHUNK_SIZE}")
+    print("  Type 'quit' to return to the main menu.\n")
+
+    while True:
+        hr("·")
+        question = ask("Your question")
+
+        if question.lower() in ("quit", "exit", "q", "back", ""):
+            break
+
+        t0 = time.time()
+        try:
+            result = run_rag(
+                query=question,
+                vectorstore=S.vectorstore,
+                all_chunks=S.all_chunks if USE_BM25 else None,
+                slm=S.slm,
+            )
+        except Exception as e:
+            err(f"Pipeline error: {e}")
+            import traceback; traceback.print_exc()
+            continue
+
+        elapsed = time.time() - t0
+
+        # ── Answer ────────────────────────────────────────────────────────────────
+        console.print()
+        answer_payload = result["answer"]
+
+        if USE_MISTRAL and isinstance(answer_payload, dict):
+            # ── Dual-model display (E3–E7): separate panels per model ───────
+            phi3_text    = answer_payload.get("phi3",    "[No response]")
+            mistral_text = answer_payload.get("mistral", "[No response]")
+
+            dual_body = (
+                f"[bold]Response from Ollama:[/bold]\n{phi3_text}\n\n"
+                f"[bold]Response from Mistral 7B:[/bold]\n{mistral_text}"
+            )
+            console.print(Panel(
+                dual_body,
+                title=f"[bold green]ANSWER[/bold green]  [dim]({EXPERIMENT_MODE})[/dim]",
+                border_style="green",
+                padding=(1, 2),
+            ))
+        else:
+            # ── Single-model display (E1/E2): unchanged behaviour ──────────
+            console.print(Panel(
+                Markdown(str(answer_payload)),
+                title=f"[bold green]ANSWER[/bold green]  [dim]({EXPERIMENT_MODE})[/dim]",
+                border_style="green",
+                padding=(1, 2),
+            ))
+
+        # ── Sources ───────────────────────────────────────────────────────
+        sources = result.get("sources", [])
+        if sources:
+            console.print("\n[bold yellow]  📎 SOURCES[/bold yellow]")
+            seen = set()
+            for s in sources:
+                key = (s["source"], s["page"])
+                if key not in seen:
+                    seen.add(key)
+                    console.print(f"    • {s['source']}  (Page {s['page']})")
+
+        # ── Confidence (E4 only) ──────────────────────────────────────────
+        if USE_CONFIDENCE and "confidence_percentage" in result:
+            level = result.get("confidence_level", "?")
+            pct   = result.get("confidence_percentage", "?")
+            color = {"HIGH": "green", "MEDIUM": "yellow", "LOW": "red"}.get(level, "white")
+            console.print(f"\n  [bold {color}]  🎯 Confidence: {pct}%  ({level})[/bold {color}]")
+
+        # ── Stats ─────────────────────────────────────────────────────────
+        stats_parts = [f"Retrieved: {result.get('retrieved','?')}"]
+        if USE_RERANKER:
+            stats_parts.append(f"After rerank: {result.get('final','?')}")
+        stats_parts.append(f"Time: {elapsed:.1f}s")
+        console.print(f"\n  [dim]{' | '.join(stats_parts)}[/dim]")
+
+        # ── Save to JSON ──────────────────────────────────────────────────
+        try:
+            timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+            safe_q = "".join(c if c.isalnum() else "_" for c in question)[:30]
+            filename = f"{EXPERIMENT_MODE}_qna_{timestamp}_{safe_q}.json"
+            filepath = QNA_DIR / filename
+
+            # Build source list — always a list of dicts (E1 baseline format)
+            source_list = []
+            seen_keys = set()
+            for s in sources:
+                key = (s["source"], s["page"])
+                if key not in seen_keys:
+                    seen_keys.add(key)
+                    source_list.append({"source": s["source"], "page": s["page"]})
+
+            # Core output (E1 format — clean and minimal)
+            qna_data = {
+                "experiment": EXPERIMENT_MODE,
+                "question":   question,
+                "sources":    source_list,
+            }
+
+            # Store answer(s) — dual-model dict (E3–E7) or plain string (E1/E2)
+            if USE_MISTRAL and isinstance(result["answer"], dict):
+                qna_data["answer_phi3"]    = result["answer"].get("phi3",    "")
+                qna_data["answer_mistral"] = result["answer"].get("mistral", "")
+            else:
+                qna_data["answer"] = result["answer"]
+
+            # Add confidence fields only when active (E4)
+            if USE_CONFIDENCE and "confidence_percentage" in result:
+                qna_data["confidence"]            = result["confidence"]
+                qna_data["confidence_percentage"] = result["confidence_percentage"]
+                qna_data["confidence_level"]      = result["confidence_level"]
+
+            with open(filepath, "w", encoding="utf-8") as f:
+                json.dump(qna_data, f, indent=4, ensure_ascii=False, cls=NumpyEncoder)
+
+            console.print(f"  [dim]💾 Saved → {filename}[/dim]")
+        except Exception as e:
+            console.print(f"  [red]Failed to save Q&A: {e}[/red]")
+
+
+def menu_status():
+    """Show system status including active experiment configuration."""
+    header("SYSTEM STATUS")
+    from backend.vectorstore import index_exists
+    from backend.ingest import get_raw_doc_list
+
+    files = get_raw_doc_list()
+
+    # ── Experiment info table ─────────────────────────────────────────────
+    console.print()
+    t = Table(title=f"Experiment {EXPERIMENT_MODE}: {EXPERIMENT_NAME}", show_header=True, header_style="bold cyan")
+    t.add_column("Feature",       style="dim")
+    t.add_column("Status",        justify="center")
+    t.add_column("Active In",     style="dim")
+    t.add_row("Vector Database",     VECTOR_DB.upper(),                                    "E1–E6: FAISS | E7: Qdrant")
+    t.add_row("BM25 Retrieval",      "✅ ON" if USE_BM25       else "❌ OFF",               "E2–E7")
+    t.add_row("Reranker",            f"{'\u2705 ON' if USE_RERANKER else '\u274c OFF'} ({RERANKER_TYPE})", "E3,E4,E5,E7 / none=E6")
+    t.add_row("Mistral (secondary)", "✅ ON" if USE_MISTRAL    else "❌ OFF",               "E3–E7")
+    t.add_row("EBCS Confidence",     "✅ ON" if USE_CONFIDENCE else "❌ OFF",               "E4–E7")
+    t.add_row("Active Model",        ACTIVE_MODEL,                                         "—")
+    console.print(t)
+
+    # ── File/index status ─────────────────────────────────────────────────
+    print(f"\n  Raw docs folder:  {RAW_DOCS_DIR}")
+    print(f"  Files in folder:  {len(files)}")
+    for f in files:
+        print(f"    • {f.name}")
+    print(f"\n  FAISS index:      {'✓ Exists' if index_exists() else '✗ Not built yet'}")
+    print(f"  Index in memory:  {'✓ Loaded' if S.vectorstore else '○ Not loaded'}")
+    print(f"  Chunks cached:    {len(S.all_chunks)}")
+    print(f"  SLM loaded:       {'✓ Ready' if S.slm else '○ Standby (loads on first question)'}")
+    print(f"  SLM backend:      {SLM_BACKEND}")
+    print(f"\n  To change experiment: edit EXPERIMENT_MODE in config.py")
+    print(f"  Options: E1 (baseline) · E2 (hybrid) · E3 (rerank) · E4 (full)")
+    print(f"           E5 (BGE reranker) · E6 (no reranker ablation) · E7 (Qdrant)")
+
+
+# ─── MAIN MENU ────────────────────────────────────────────────────────────────
+
+MENU = {
+    "1": ("Upload Document",        menu_upload),
+    "2": ("Process All Documents",  menu_process),
+    "3": ("Ask Question",           menu_ask),
+    "4": ("System Status",          menu_status),
+    "5": ("Exit",                   None),
+}
+
+
+def show_menu():
+    clear()
+    print(BANNER)
+    idx = "✓" if S.vectorstore else "✗"
+    slm = "✓" if S.slm else "○"
+    print(f"  🧪 Experiment: [{EXPERIMENT_MODE}] {EXPERIMENT_NAME}")
+    print(f"  Index: {idx}  |  SLM: {slm}  |  Chunks: {len(S.all_chunks)}")
+    print(f"  {_experiment_badge()}\n")
+    hr()
+    for k, (label, _) in MENU.items():
+        print(f"    {k}. {label}")
+    hr()
+
+
+def run_cli():
+    parser = argparse.ArgumentParser(description="SecureDocAI — Offline Document Intelligence")
+    parser.add_argument("--backend",    choices=["ollama", "transformers"], default=None)
+    parser.add_argument("--experiment", choices=["E1", "E2", "E3", "E4", "E5", "E6", "E7"],
+                        default=None,
+                        help="Override EXPERIMENT_MODE from config.py at runtime")
+    args = parser.parse_args()
+
+    if args.backend:
+        import config
+        config.SLM_BACKEND = args.backend
+
+    if args.experiment:
+        import config
+        from config import EXPERIMENTS
+        if args.experiment in EXPERIMENTS:
+            config.EXPERIMENT_MODE = args.experiment
+            _e = EXPERIMENTS[args.experiment]
+            config.USE_BM25        = _e["USE_BM25"]
+            config.USE_RERANKER    = _e["USE_RERANKER"]
+            config.USE_CONFIDENCE  = _e["USE_CONFIDENCE"]
+            config.USE_MISTRAL     = _e["USE_MISTRAL"]
+            config.ACTIVE_MODEL    = _e["ACTIVE_MODEL"]
+            config.RERANKER_TYPE   = _e.get("RERANKER_TYPE", "crossencoder")
+            config.VECTOR_DB       = _e.get("VECTOR_DB", "faiss")
+            config.EXPERIMENT_NAME = _e["name"]
+            print(f"  🧪 Experiment override: {args.experiment} — {_e['name']}")
+
+    while True:
+        show_menu()
+        choice = input("  ▶ Select option: ").strip()
+
+        if choice not in MENU:
+            print("  Invalid option."); time.sleep(0.8); continue
+
+        label, handler = MENU[choice]
+        if choice == "5":
+            clear()
+            print(f"\n  👋 Goodbye!\n")
+            sys.exit(0)
+
+        clear()
+        try:
+            handler()
+        except KeyboardInterrupt:
+            info("Interrupted.")
+        except Exception as e:
+            err(f"Unexpected error: {e}")
+            import traceback; traceback.print_exc()
+
+        input("\n\n  Press Enter to return to menu...")
+
+
+if __name__ == "__main__":
+    run_cli()

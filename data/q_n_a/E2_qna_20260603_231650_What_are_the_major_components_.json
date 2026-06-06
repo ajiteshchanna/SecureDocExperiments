@@ -1,0 +1,35 @@
+{
+    "experiment": "E2",
+    "question": "What are the major components of SecureDocAI and what is the role of each?",
+    "answer": "The major components of SecureDocAI are as follows:\n\n1. File Loader (Zone 1): This component is responsible for loading various document formats such as PDF, DOCX, TXT into the system. It serves as the entry point for documents to be processed by SecureDocAI. [Source Citations: Source 4]\n\n2. OCR Engine (Zone 1): The Optical Character Recognition engine is used to convert scanned or image-based text within documents into machine-readable text format, facilitating further processing and analysis of the document content. [Source Citations: Source 6]\n\n3. Chunking Module (Zone 1): This module processes extracted chunks from the OCR engine output to standardize them for better handling by subsequent components in SecureDocAI's architecture, ensuring uniformity in data processing and analysis. [Not found in provided documents.]\n\n4. Document Processing Service: Although not explicitly named as a component within Zone 1 or any other zone, this service is implied to be the overarching system that integrates all components for document handling tasks such as searching, OCR, text extraction, and answering queries based on SecureDocAI's architecture. [Source Citations: Source 6]\n\n5. File Loader (Zone 1): As mentioned earlier in relation to the first component of Zone 1, it is responsible for loading documents into the system from various formats like PDF, DOCX, TXT files. [Source Citations: Source 4]\n\n6. OCR Engine (Zone 1): This engine performs Optical Character Recognition on loaded document content to convert images of text within scanned or image-based documents into machine-readable format for further processing by SecureDocAI's system components, such as the Chunking Module and Document Processing Service. [Source Citations: Source 6]\n\n7. Zone 2 (SecureDoc Core Engine): This zone contains critical elements of SecureDocAI like CLI Interface, Hybrid Retrieval using MiniLM model for document retrieval based on queries, FAISS Vector Index to index and retrieve relevant documents efficiently from the local storage, SLM Inference Service utilizing Phi-3 Model (Ollama) for generating answers or responses. [Source Citations: Source 6]\n\n8. CLI Interface",
+    "sources": [
+        {
+            "source": "Group_8_Report_Pdf.pdf",
+            "page": 5
+        },
+        {
+            "source": "Group_8_Report_Pdf.pdf",
+            "page": 3
+        },
+        {
+            "source": "Group_8_Report_Pdf.pdf",
+            "page": 6
+        },
+        {
+            "source": "Group_8_Report_Pdf.pdf",
+            "page": 1
+        },
+        {
+            "source": "SecureDocAI_Offline_Intelligence_Presentation.pdf",
+            "page": 4
+        },
+        {
+            "source": "SecureDocAI_Offline_Intelligence_Presentation.pdf",
+            "page": 3
+        },
+        {
+            "source": "Group_8_Report_Pdf.pdf",
+            "page": 7
+        }
+    ]
+}

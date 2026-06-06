@@ -1,0 +1,35 @@
+{
+    "experiment": "E1",
+    "question": "Article 370",
+    "answer": "According to Source 1 on page 404 and Source 2 on page 263, Article 370(3) originally provided that all provisions of the Constitution shall apply to Jammu and Kashmir without any modifications or exceptions. However, this was superseded by a Presidential Declaration as mentioned in Sources 1 and 2 which states: \"The said article 370 ceases to be operative except such clauses (if any) of the Constitution relating exclusively to the State subject thereto.\" Furthermore, Source 7 on page 263 specifies that Article 370(3), as amended from time to time, shall apply to Jammu and Kashmir without modifications or exceptions.",
+    "sources": [
+        {
+            "source": "Constitution.pdf",
+            "page": 404
+        },
+        {
+            "source": "Constitution.pdf",
+            "page": 263
+        },
+        {
+            "source": "Constitution.pdf",
+            "page": 85
+        },
+        {
+            "source": "Constitution.pdf",
+            "page": 139
+        },
+        {
+            "source": "Constitution.pdf",
+            "page": 238
+        },
+        {
+            "source": "Constitution.pdf",
+            "page": 137
+        },
+        {
+            "source": "Constitution.pdf",
+            "page": 207
+        }
+    ]
+}

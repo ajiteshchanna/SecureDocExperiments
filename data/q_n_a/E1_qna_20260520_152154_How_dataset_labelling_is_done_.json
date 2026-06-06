@@ -1,0 +1,23 @@
+{
+    "experiment": "E1",
+    "question": "How dataset labelling is done in construction contract analysis?",
+    "answer": "In construction contract analysis, sentence types are systematically labeled for supervised classification training by manually compiling two taxonomic labels using unique sentences extracted previously. These labels pertain to Heading and Definition groups as well as Obligation, Right, and Risk groups that indicate conditions affecting the parties involved in a contract such as Contractor, Employer, or Shared responsibilities (Source: 2025 - Automation in Construction Contract Analysis and Management copy.pdf | Page 7).\n\nFurthermore, to validate these dataset labels' quality before final model usage, an external review was conducted by six domain experts working in contract management roles within construction companies. They evaluated the labeled sentences from a subset of each label category (10%), specifically focusing on Obligation, Risk, and Right categories across training and test datasets while excluding Headings and Definitions as they are easily identifiable (Source: 2025 - Automation in Construction Contract Analysis and Management copy.pdf | Page 8).",
+    "sources": [
+        {
+            "source": "2025 - Automation in Construction Contract Analysis and Management copy.pdf",
+            "page": 7
+        },
+        {
+            "source": "2025 - Automation in Construction Contract Analysis and Management copy.pdf",
+            "page": 8
+        },
+        {
+            "source": "2025 - Automation in Construction Contract Analysis and Management copy.pdf",
+            "page": 1
+        },
+        {
+            "source": "2025 - Automation in Construction Contract Analysis and Management copy.pdf",
+            "page": 5
+        }
+    ]
+}

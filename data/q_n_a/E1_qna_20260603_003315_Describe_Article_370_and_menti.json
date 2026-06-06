@@ -1,0 +1,27 @@
+{
+    "experiment": "E1",
+    "question": "Describe Article 370 and mention any references to its modification.",
+    "answer": "Article 370 of the Indian Constitution originally provided special status to Jammu and Kashmir (J&K). According to Source 2 on Page 263 from \"Constitution.pdf,\" Article 370 was modified such that all provisions of the Constitution, as amended over time without any modifications or exceptions, shall apply to J&K notwithstanding anything contrary in Articles 152 and 308 or other articles of the Indian Constitution or any provision under Jammu and Kashmir's own constitution. Additionally, Source 7 on Page 404 from \"Constitution.pdf\" mentions that Article 369 will be operative with a modification to Article 370 as per Presidential order dated August 5, 2018 (C.O. No. 273), which further details the conditions under which this special status applies and outlines specific provisions of J&K's Constitution that will continue in force despite modifications elsewhere.",
+    "sources": [
+        {
+            "source": "Constitution.pdf",
+            "page": 404
+        },
+        {
+            "source": "Constitution.pdf",
+            "page": 263
+        },
+        {
+            "source": "Constitution.pdf",
+            "page": 85
+        },
+        {
+            "source": "Constitution.pdf",
+            "page": 28
+        },
+        {
+            "source": "Constitution.pdf",
+            "page": 238
+        }
+    ]
+}

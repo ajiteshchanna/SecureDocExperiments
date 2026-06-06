@@ -1,0 +1,31 @@
+{
+    "experiment": "E2",
+    "question": "Compare FAISS and BM25 according to the SecureDocAI pipeline.",
+    "answer": "According to Source [Source_1: Group_8_Report_Pdf.pdf, Page 7], FAISS offers an effective similarity search via embeddings as well as semantic search capabilities and is considered one of the advanced vector database systems used in SecureDocAI pipeline for document retrieval tasks (Metric comparison). On the other hand, BM25 provides accurate keyword matching that cannot be achieved through semantic modeling [Source_1: Group_8_Report_Pdf.pdf, Page 7].",
+    "sources": [
+        {
+            "source": "Group_8_Report_Pdf.pdf",
+            "page": 7
+        },
+        {
+            "source": "Group_8_Report_Pdf.pdf",
+            "page": 5
+        },
+        {
+            "source": "SecureDocAI_Offline_Intelligence_Presentation.pdf",
+            "page": 4
+        },
+        {
+            "source": "SecureDocAI_Offline_Intelligence_Presentation.pdf",
+            "page": 13
+        },
+        {
+            "source": "SecureDocAI_Offline_Intelligence_Presentation.pdf",
+            "page": 3
+        },
+        {
+            "source": "Group_8_Report_Pdf.pdf",
+            "page": 2
+        }
+    ]
+}

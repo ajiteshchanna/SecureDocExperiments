@@ -1,0 +1,35 @@
+{
+    "experiment": "E1",
+    "question": "What is the main idea discussed in Save the Cat?",
+    "answer": "The main idea discussed in \"Save the Cat!\" by Blake Snyder is that there's an essential scene early in a screenplay where the hero does something significant to define who they are and endear them to the audience, often involving saving a cat (as detailed on Page 70 of Source 2: save_the_cat.pdf).",
+    "sources": [
+        {
+            "source": "save_the_cat.pdf",
+            "page": 9
+        },
+        {
+            "source": "save_the_cat.pdf",
+            "page": 70
+        },
+        {
+            "source": "save_the_cat.pdf",
+            "page": 2
+        },
+        {
+            "source": "save_the_cat.pdf",
+            "page": 7
+        },
+        {
+            "source": "save_the_cat.pdf",
+            "page": 71
+        },
+        {
+            "source": "save_the_cat.pdf",
+            "page": 27
+        },
+        {
+            "source": "save_the_cat.pdf",
+            "page": 4
+        }
+    ]
+}

@@ -1,0 +1,5 @@
+{
+    "question": "How is dataset labelling done in construction contract analysis?",
+    "answer": "Dataset labeling for construction contract analysis involves systematically categorizing unique sentences into taxonomic labels such as Heading, Definition, Obligation, Risk, and Right. These categories are manually compiled using sentence types from the dataset extracted with Python libraries. Additionally, related parties like Contractor, Employer, and Shared are also labeled for supervised classification training purposes.",
+    "sources": "2025 - Automation in Construction Contract Analysis and Management copy.pdf (Page 7), 2025 - Automation in Construction Contract Analysis and Management copy.pdf (Page 8), 2025 - Automation in Construction Contract Analysis and Management copy.pdf (Page 5), 2025 - Automation in Construction Contract Analysis and Management copy.pdf (Page 4)"
+}

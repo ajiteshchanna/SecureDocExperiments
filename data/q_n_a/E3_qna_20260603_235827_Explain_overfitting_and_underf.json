@@ -1,0 +1,28 @@
+{
+    "experiment": "E3",
+    "question": "Explain overfitting and underfitting according to the machine learning textbook.",
+    "sources": [
+        {
+            "source": "Hands_On_ML.pdf",
+            "page": 56
+        },
+        {
+            "source": "Hands_On_ML.pdf",
+            "page": 54
+        },
+        {
+            "source": "Hands_On_ML.pdf",
+            "page": 15
+        },
+        {
+            "source": "Hands_On_ML.pdf",
+            "page": 102
+        },
+        {
+            "source": "Hands_On_ML.pdf",
+            "page": 27
+        }
+    ],
+    "answer_phi3": "Overfitting is when \"the model performs well on the training data but does not generalize well.\" (Source 2: Hands_On_ML.pdf, Page 54)\n\nUnderfitting occurs when there's a need for \"a more powerful model\" or better features to improve predictions and handle complex reality structures that simpler models fail to capture accurately on both training examples and unseen data (Source 1: Hands_On_ML.pdf, Page 56; Source 4: Hands_On_ML.pdf, Page 102).",
+    "answer_mistral": "Overfitting is explained in Source 2 (Page 54) as \"a model performs well on the training data, but it does not generalize well.\" Underfitting is explained in Source 1 (Page 56) as \"occurring when your model is too simple to learn the underlying structure of the data.\""
+}

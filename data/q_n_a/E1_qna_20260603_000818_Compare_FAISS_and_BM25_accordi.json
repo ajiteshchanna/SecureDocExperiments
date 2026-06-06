@@ -1,0 +1,31 @@
+{
+    "experiment": "E1",
+    "question": "Compare FAISS and BM25 according to the SecureDocAI pipeline.",
+    "answer": "According to Source 1 [Group_8_Report_Pdf.pdf, Page 7], FAISS offers an effective similarity search via embeddings and semantic search capabilities while BM25 provides accurate keyword matching that cannot be achieved through semantic modeling alone. The SecureDocAI pipeline utilizes both methods for different purposes: FAISS is used in the hybrid retrieval process, whereas BM25 serves as a standalone approach when specific keywords are crucial to the search results (as implied by its mention alongside other approaches).",
+    "sources": [
+        {
+            "source": "Group_8_Report_Pdf.pdf",
+            "page": 7
+        },
+        {
+            "source": "Group_8_Report_Pdf.pdf",
+            "page": 5
+        },
+        {
+            "source": "SecureDocAI_Offline_Intelligence_Presentation.pdf",
+            "page": 4
+        },
+        {
+            "source": "SecureDocAI_Offline_Intelligence_Presentation.pdf",
+            "page": 13
+        },
+        {
+            "source": "SecureDocAI_Offline_Intelligence_Presentation.pdf",
+            "page": 3
+        },
+        {
+            "source": "Group_8_Report_Pdf.pdf",
+            "page": 2
+        }
+    ]
+}

@@ -1,0 +1,20 @@
+{
+    "experiment": "E3",
+    "question": "Summarize the Gati Shakti Vishwavidyalaya notification.",
+    "sources": [
+        {
+            "source": "GSV.pdf",
+            "page": 27
+        },
+        {
+            "source": "Constitution.pdf",
+            "page": 403
+        },
+        {
+            "source": "Constitution.pdf",
+            "page": 305
+        }
+    ],
+    "answer_phi3": "The Central University (Gati Shakti Vishwavidyalaya) Statutes, 2026 were notified on March 17, 2026, in New Delhi by F. No. GSV/REG/Statutes/Notification/C1/2026 /77—In exercise of the powers conferred by sub-section (2) of section 27 of the Central Universities Act, 2009 (25 of 2009). These statutes will come into force on the date they are published in the Official Gazette. The notification also includes definitions for terms used within these Statutes as per Article 3(1) and mentions that all matters related to affiliation and recognition, including those concerning non-teaching staff like security personnel, shall be governed by them (Source: GSV.pdf, Page 27).\n\n\nNote: The provided context does not contain specific information about the commencement of these statutes or any details regarding their implementation beyond coming into force upon publication in the Official Gazette and governing affiliation matters including non-teaching staff provisions (Source: GSV.pdf, Page 27).",
+    "answer_mistral": "The Gati Shakti Vishwavidyalaya Notification (Source 1: GSV.pdf, Page 27) states that these Statutes may be called the Central University (Gati Shakti Vishwavidyalaya) Statutes, 2026. They shall come into force on the date of their publication in the Official Gazette. The notification is issued under the powers conferred by sub-section (2) of section 27 of the Central Universities Act, 2009 (25 of 2009). The specific title and commencement details are provided in sections 1 and 2 of these Statutes."
+}

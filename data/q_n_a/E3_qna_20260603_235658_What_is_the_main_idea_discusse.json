@@ -1,0 +1,24 @@
+{
+    "experiment": "E3",
+    "question": "What is the main idea discussed in Save the Cat?",
+    "sources": [
+        {
+            "source": "save_the_cat.pdf",
+            "page": 70
+        },
+        {
+            "source": "save_the_cat.pdf",
+            "page": 27
+        },
+        {
+            "source": "save_the_cat.pdf",
+            "page": 9
+        },
+        {
+            "source": "save_the_cat.pdf",
+            "page": 2
+        }
+    ],
+    "answer_phi3": "The main idea discussed in \"Save the Cat!\" is about creating an engaging introduction scene wherein the hero performs an act that defines who they are and endears them to the audience (Source 3, Page 9). Additionally, it serves as a guide for screenwriters on how to navigate Hollywood's system. This concept has been praised by Todd Black among others in various sources within \"Save the Cat!\" documents (Sources: Save_the_cat.pdf - Pages 2 and 5; save_the_cat.pdf - Page 70).",
+    "answer_mistral": "The main idea discussed in \"Save the Cat\" is not explicitly stated in the provided documents. However, it can be inferred that the book provides screenwriting basics and introduces the concept of the \"Save the Cat\" scene, which is a scene where the audience meets the hero and likes him due to an action he performs (such as saving a cat).\n\nSource: [Source 3: save_the_cat.pdf, Page 9] and [Source 5: save_the_cat.pdf, Page 2]"
+}

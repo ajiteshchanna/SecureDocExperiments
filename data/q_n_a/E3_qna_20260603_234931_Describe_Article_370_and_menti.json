@@ -1,0 +1,16 @@
+{
+    "experiment": "E3",
+    "question": "Describe Article 370 and mention any references to its modification.",
+    "sources": [
+        {
+            "source": "Constitution.pdf",
+            "page": 263
+        },
+        {
+            "source": "Constitution.pdf",
+            "page": 404
+        }
+    ],
+    "answer_phi3": "Article 370 of the Indian Constitution provides special autonomy to Jammu and Kashmir (J&K). According to Source 1 on Page 263, Article 370 was operative from November 17, 1952. It states that for certain purposes within this article, \"the Government of the State\" refers to a recognized leader in Jammu and Kashmir as per Presidential recognition based on Legislative Assembly's recommendation (Source 1: Constitution.pdf, Page 263).\n\nLater modifications were made by Source 5 on Page 263 which declares that all clauses of Article 370 shall cease to be operative from August 6, 2019, except for the following provisions: \"All provisions of this Constitution, as amended from time to time\" (Source 5: Constitution.pdf, Page 263).",
+    "answer_mistral": "Article 370 of the Constitution of India is a provision that grants special autonomous status to the State of Jammu and Kashmir. The original version of this article was operative with certain modifications as declared on November 17, 1952 (Source 1). Later, it was declared that all provisions of the Constitution would apply to the State of Jammu and Kashmir without any exceptions or modifications, notwithstanding anything contrary in other articles or provisions of the Constitution of Jammu and Kashmir (Sources 2 and 3). However, on August 6, 2019, a declaration was made under Article 370(3) that all clauses of Article 370 would cease to be operative except for certain specified provisions (Source 4 and Source 5)."
+}

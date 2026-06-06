@@ -1,0 +1,23 @@
+{
+    "experiment": "E1",
+    "question": "Explain Article 370.",
+    "answer": "Article 370 of the Indian Constitution originally granted special autonomy to Jammu and Kashmir (J&K). However, on August 5th, 2019, a Presidential Order was issued declaring that all clauses of Article 370 would cease to be operative except for certain provisions. These exceptions allowed the state's special status in terms of its own constitution and laws but removed other privileges such as immunity from Indian laws unless explicitly applied by Parliament through legislation made under Articles 35A and 362, which were also repealed along with Article 370 itself on August 5th, 2019. The specific exceptions that continued to apply are not detailed in the provided documents but can be found as per Appendix III of constitution.pdf (page 404).",
+    "sources": [
+        {
+            "source": "constitution.pdf",
+            "page": 404
+        },
+        {
+            "source": "constitution.pdf",
+            "page": 2
+        },
+        {
+            "source": "constitution.pdf",
+            "page": 263
+        },
+        {
+            "source": "constitution.pdf",
+            "page": 403
+        }
+    ]
+}

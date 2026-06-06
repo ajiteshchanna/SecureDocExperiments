@@ -1,0 +1,39 @@
+{
+    "experiment": "E2",
+    "question": "What are the main challenges of machine learning?",
+    "answer": "The main challenges of Machine Learning include underfitting and overfitting (the bias/variance tradeoff), as well as reducing the dimensionality of the training data to fight the curse of dimensionality, according to Source [Source 6: Hands_On_ML.pdf, Page 15].",
+    "sources": [
+        {
+            "source": "Hands_On_ML.pdf",
+            "page": 50
+        },
+        {
+            "source": "Hands_On_ML.pdf",
+            "page": 5
+        },
+        {
+            "source": "Hands_On_ML.pdf",
+            "page": 51
+        },
+        {
+            "source": "Hands_On_ML.pdf",
+            "page": 27
+        },
+        {
+            "source": "Hands_On_ML.pdf",
+            "page": 49
+        },
+        {
+            "source": "Hands_On_ML.pdf",
+            "page": 15
+        },
+        {
+            "source": "Hands_On_ML.pdf",
+            "page": 60
+        },
+        {
+            "source": "Hands_On_ML.pdf",
+            "page": 17
+        }
+    ]
+}

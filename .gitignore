@@ -1,0 +1,14 @@
+slmenv/
+__pycache__/
+*.pyc
+
+data/vector_db/
+*.faiss
+*.pkl
+
+models/
+
+.vscode/
+.idea/
+
+*.log

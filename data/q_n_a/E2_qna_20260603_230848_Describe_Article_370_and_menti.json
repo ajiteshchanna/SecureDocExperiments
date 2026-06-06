@@ -1,0 +1,27 @@
+{
+    "experiment": "E2",
+    "question": "Describe Article 370 and mention any references to its modification.",
+    "answer": "Article 370 of the Indian Constitution originally provided special status to Jammu and Kashmir (J&K). According to Source 2 on Page 263, Article 370 was modified such that \"without any modifications or exceptions\" it shall apply to J&K. Furthermore, as per the modification mentioned in Source 8 on Page 263, for a specific purpose within this article, an explanation is substituted which refers to the recognition of 'Sadar-I Riyasat' by the President based on Legislative Assembly recommendations.",
+    "sources": [
+        {
+            "source": "Constitution.pdf",
+            "page": 404
+        },
+        {
+            "source": "Constitution.pdf",
+            "page": 263
+        },
+        {
+            "source": "Constitution.pdf",
+            "page": 85
+        },
+        {
+            "source": "Constitution.pdf",
+            "page": 28
+        },
+        {
+            "source": "Constitution.pdf",
+            "page": 238
+        }
+    ]
+}

@@ -1,0 +1,35 @@
+{
+    "experiment": "E1",
+    "question": "Explain overfitting and underfitting according to the machine learning textbook.",
+    "answer": "Overfitting is described as when \"the model performs well on the training data but does not generalize well.\" This means that while it may have learned patterns specific to the training dataset too closely, leading to poor performance on new, unseen data (as per Source 5: Hands_On_ML.pdf, Page 54).\n\nUnderfitting is explained as occurring when \"your model is too simple to learn the underlying structure of the data.\" This results in a failure to capture important patterns within the training dataset and consequently poor performance on both training and new datasets (as per Source 1: Hands_On_ML.pdf, Page 56).\n\nBoth overfitting and underfitting are part of \"the bias/variance tradeoff,\" which is a fundamental challenge in Machine Learning that involves finding the right balance between model complexity (bias) and its ability to adapt to new data without being too sensitive to noise or specific patterns within the training set (as per Source 2: Hands_On_ML.pdf, Page 15).",
+    "sources": [
+        {
+            "source": "Hands_On_ML.pdf",
+            "page": 56
+        },
+        {
+            "source": "Hands_On_ML.pdf",
+            "page": 15
+        },
+        {
+            "source": "Hands_On_ML.pdf",
+            "page": 30
+        },
+        {
+            "source": "Hands_On_ML.pdf",
+            "page": 27
+        },
+        {
+            "source": "Hands_On_ML.pdf",
+            "page": 54
+        },
+        {
+            "source": "Hands_On_ML.pdf",
+            "page": 5
+        },
+        {
+            "source": "Hands_On_ML.pdf",
+            "page": 102
+        }
+    ]
+}

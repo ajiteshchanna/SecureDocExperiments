@@ -1,0 +1,35 @@
+{
+    "experiment": "E1",
+    "question": "What are the major components of SecureDocAI and what is the role of each?",
+    "answer": "The major components of SecureDocAI are as follows:\n\n1. File Loader (Zone 1): This component is responsible for loading various document formats such as PDF, DOCX, and TXT files into the system. [Source 6]\n\n2. OCR Engine (Zone 1): The Optical Character Recognition engine processes scanned documents to convert them into text format that can be analyzed by SecureDocAI. It uses tools like Tesseract or PyMuPDF for this purpose. [Source 6]\n\n3. Chunking Module (Zone 1): This module breaks down the processed chunks of document content, typically in sizes and with overlaps as specified to facilitate further processing within SecureDocAI. The context does not provide specific details on size or overlap values but mentions a general approach for chunking [Source 6].\n\n4. CLI Interface (Zone 2): This component serves as the Command Line Interface through which users can interact with and control various aspects of SecureDocAI, such as initiating document processing services or query submissions. The context does not provide specific details on its functionality but implies it is a user interaction point within Zone 2 [Source 6].\n\n5. Hybrid Retrieval (Zone 2): Utilizing the MiniLM model for embedding generation and retrieval, this component helps in searching through documents efficiently by understanding semantic similarities between queries and document contents. The context mentions that SecureDocAI uses a lightweight architecture with models like MiniLM [Source 6].\n\n6. FAISS Vector Index (Zone 2): This indexing system stores vector representations of the text extracted from documents, enabling fast similarity searches within large datasets without compromising on accuracy or speed as per RAG model principles mentioned in SecureDocAI's architecture description [Source 8] and implied by Zone 2 components.\n\n7. SLM Inference Service (Zone 2): The Phi-3 Model, hosted externally via Ollama service, is used here for inferring answers to queries based on the context provided in documents using SecureDocAI's system [Source 6]. This component leverages a large language model trained with SLM.\n\n8. Query Processing Service (Zone 3): Although not described in detail within this specific excerpt, it is implied that Zone 3 handles the processing of user",
+    "sources": [
+        {
+            "source": "Group_8_Report_Pdf.pdf",
+            "page": 5
+        },
+        {
+            "source": "Group_8_Report_Pdf.pdf",
+            "page": 3
+        },
+        {
+            "source": "Group_8_Report_Pdf.pdf",
+            "page": 6
+        },
+        {
+            "source": "Group_8_Report_Pdf.pdf",
+            "page": 1
+        },
+        {
+            "source": "SecureDocAI_Offline_Intelligence_Presentation.pdf",
+            "page": 4
+        },
+        {
+            "source": "SecureDocAI_Offline_Intelligence_Presentation.pdf",
+            "page": 3
+        },
+        {
+            "source": "Group_8_Report_Pdf.pdf",
+            "page": 7
+        }
+    ]
+}

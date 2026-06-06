@@ -1,0 +1,54 @@
+# ─── SecureDocAI v2.0 - Requirements ─────────────────────────────────────────
+# Install with: pip install -r requirements.txt
+#
+# NOTE: Tesseract OCR binary must be installed SEPARATELY.
+#       See TESSERACT_SETUP.md for full instructions.
+
+# ─── Core ML / NLP ───────────────────────────────────────────────────────────
+torch>=2.0.0
+transformers>=4.40.0
+sentence-transformers>=2.7.0
+
+# ─── Document Loading ─────────────────────────────────────────────────────────
+pypdf>=3.0.0                    # Text-based PDF loading
+docx2txt>=0.8                   # DOCX loading
+
+# ─── OCR (Scanned PDFs + Images) ─────────────────────────────────────────────
+pytesseract>=0.3.10             # Python wrapper for Tesseract OCR engine
+pymupdf>=1.24.0                 # PDF → image conversion (no Poppler needed on Windows)
+pillow>=10.0.0                  # Image handling for OCR pipeline
+# pdf2image>=1.17.0             # Alternative PDF→image (needs Poppler — optional)
+
+# ─── LangChain Ecosystem ─────────────────────────────────────────────────────
+langchain>=0.2.0
+langchain-community>=0.2.0
+langchain-core>=0.2.0
+langchain-text-splitters>=0.2.0
+langchain-huggingface>=0.0.3
+
+# ─── Vector Store — FAISS (E1–E6) ────────────────────────────────────────────
+faiss-cpu>=1.8.0
+
+# ─── Vector Store — Qdrant (E7) ──────────────────────────────────────────────
+# Fully offline: runs in-memory or with local disk persistence.
+# No Docker, no cloud, no network dependency required.
+qdrant-client>=1.9.0
+
+# ─── Retrieval ────────────────────────────────────────────────────────────────
+rank-bm25>=0.2.2
+
+# ─── Reranking ────────────────────────────────────────────────────────────────
+# CrossEncoder (E3, E4, E7): uses sentence-transformers above
+# BGE Reranker (E5): BAAI/bge-reranker-base via sentence-transformers CrossEncoder
+# No extra package required — both use the CrossEncoder class from sentence-transformers
+# Optional: flagembedding>=1.2.0  (advanced BGE features, not required for E5)
+
+# ─── Fine-tuning (Optional) ───────────────────────────────────────────────────
+peft>=0.11.0
+datasets>=2.20.0
+accelerate>=0.31.0
+
+# ─── Utilities ────────────────────────────────────────────────────────────────
+numpy>=1.26.0
+tqdm>=4.66.0
+rich>=13.0.0

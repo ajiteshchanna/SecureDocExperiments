@@ -1,0 +1,24 @@
+{
+    "experiment": "E3",
+    "question": "Compare FAISS and BM25 according to the SecureDocAI pipeline.",
+    "sources": [
+        {
+            "source": "Group_8_Report_Pdf.pdf",
+            "page": 7
+        },
+        {
+            "source": "Group_8_Report_Pdf.pdf",
+            "page": 5
+        },
+        {
+            "source": "Group_8_Report_Pdf.pdf",
+            "page": 2
+        },
+        {
+            "source": "SecureDocAI_Offline_Intelligence_Presentation.pdf",
+            "page": 4
+        }
+    ],
+    "answer_phi3": "According to Source [Source 3: Group_8_Report_Pdf.pdf, Page 2], FAISS is an advanced vector database system that offers effective similarity search via embeddings and semantic search capabilities, while BM25 provides accurate keyword matching through a traditional approach without the need for embedding generation or complex modeling [6].",
+    "answer_mistral": "According to the provided documents, FAISS and BM25 are compared in terms of Accuracy, Robustness, Context Relevance, and Query Coverage within the SecureDocAI pipeline (Source 1, Page 7). FAISS is reported to have High accuracy, High robustness, and Low context relevance, while BM25 has Medium accuracy, Medium robustness, and High query coverage. The exact source citation for this comparison is:\n\n[Source 1: Group_8_Report_Pdf.pdf, Page 7]\nTABLE IV\nCOMPARISON OF RETRIEVAL APPROACHES\nMetric FAISS Only BM25 Only Hybrid\nAccuracy Medium Medium High\nRobustness Medium Medium High\nContext Relevance Medium Low High\nQuery Coverage Medium High High"
+}

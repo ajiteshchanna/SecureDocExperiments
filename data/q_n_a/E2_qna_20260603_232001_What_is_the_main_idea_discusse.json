@@ -1,0 +1,35 @@
+{
+    "experiment": "E2",
+    "question": "What is the main idea discussed in Save the Cat?",
+    "answer": "The main idea discussed in \"Save the Cat!\" is that there's an essential screenwriting technique where introducing the hero saving something (like a cat) early on can define who they are, making them likable to the audience and setting up their character arc effectively. This concept has been both praised for its insightfulness into defining characters in films (\"a must-read for both the novice and the professional screenwriter\") and criticized by some as controversial or less favored among modern filmmakers (as mentioned on page 70). The book also touches upon how this technique can help writers navigate Hollywood's system, saving them time and frustration (\"Save the Screenwriter!\"). This idea is further explored in relation to Rites of Passage tales. Source: [Source 1: save_the_cat.pdf, Page 9]",
+    "sources": [
+        {
+            "source": "save_the_cat.pdf",
+            "page": 9
+        },
+        {
+            "source": "save_the_cat.pdf",
+            "page": 70
+        },
+        {
+            "source": "save_the_cat.pdf",
+            "page": 2
+        },
+        {
+            "source": "save_the_cat.pdf",
+            "page": 7
+        },
+        {
+            "source": "save_the_cat.pdf",
+            "page": 71
+        },
+        {
+            "source": "save_the_cat.pdf",
+            "page": 27
+        },
+        {
+            "source": "save_the_cat.pdf",
+            "page": 4
+        }
+    ]
+}

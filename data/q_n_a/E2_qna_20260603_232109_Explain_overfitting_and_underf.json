@@ -1,0 +1,35 @@
+{
+    "experiment": "E2",
+    "question": "Explain overfitting and underfitting according to the machine learning textbook",
+    "answer": "Overfitting is described as when \"the model performs well on the training data but does not generalize well.\" This information comes from Source [4: Hands_On_ML.pdf, Page 54].\n\nUnderfitting occurs in situations where a machine learning model fails to capture the underlying structure of the data due to its simplicity; for instance, \"a linear model of life satisfaction is prone to underfit.\" This example can be found detailed on Source [1: Hands_On_ML.pdf, Page 56].",
+    "sources": [
+        {
+            "source": "Hands_On_ML.pdf",
+            "page": 56
+        },
+        {
+            "source": "Hands_On_ML.pdf",
+            "page": 15
+        },
+        {
+            "source": "Hands_On_ML.pdf",
+            "page": 30
+        },
+        {
+            "source": "Hands_On_ML.pdf",
+            "page": 27
+        },
+        {
+            "source": "Hands_On_ML.pdf",
+            "page": 54
+        },
+        {
+            "source": "Hands_On_ML.pdf",
+            "page": 5
+        },
+        {
+            "source": "Hands_On_ML.pdf",
+            "page": 102
+        }
+    ]
+}

@@ -1,0 +1,16 @@
+{
+    "experiment": "E3",
+    "question": "Why are offline document intelligence systems important?",
+    "sources": [
+        {
+            "source": "Group_8_Report_Pdf.pdf",
+            "page": 7
+        },
+        {
+            "source": "Group_8_Report_Pdf.pdf",
+            "page": 1
+        }
+    ],
+    "answer_phi3": "Offline document intelligence systems like SecureDocAI are important because they provide an effective tool for processing documents without being dependent on third-party services (Source 2). They also ensure user privacy while preserving accuracy and interoperability in offline modes, which is crucial given that many technologies operate online but cannot be applied offline due to cloud computing environments. This system addresses the need for document analysis across various sectors where large volumes of unstructured data are present (Source 1).",
+    "answer_mistral": "The importance of offline document intelligence systems is not explicitly stated in the provided documents. However, it can be inferred that they are important based on the context, as mentioned in Source 4 (Page 1) where SecureDocAI, an integrated offline document understanding system, is introduced. This suggests that offline document intelligence systems provide a solution for situations where cloud-based systems cannot be applied, such as in offline mode.\n\nSource: [SecureDocAI - A hybrid RAG-Based Offline Document Intelligence System Using SLM, Page 1]"
+}
