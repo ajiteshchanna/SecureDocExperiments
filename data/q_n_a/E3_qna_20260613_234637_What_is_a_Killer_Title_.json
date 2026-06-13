@@ -1,0 +1,28 @@
+{
+    "experiment": "E3",
+    "question": "What is a Killer Title?",
+    "sources": [
+        {
+            "source": "save_the_cat.pdf",
+            "page": 16
+        },
+        {
+            "source": "save_the_cat.pdf",
+            "page": 18
+        },
+        {
+            "source": "save_the_cat.pdf",
+            "page": 14
+        },
+        {
+            "source": "save_the_cat.pdf",
+            "page": 67
+        },
+        {
+            "source": "save_the_cat.pdf",
+            "page": 56
+        }
+    ],
+    "answer_phi3": "A killer title includes elements of irony or cleverness that aligns well with an intriguing logline (Source 4: save_the_cat.pdf, Page 67). It should effectively communicate what the movie is about and capture attention in a unique way. Additionally, it must be relevant to genre expectations while also standing out as original or unexpected within that context (Source 5: save_the_cat.pdf, Page 56).",
+    "answer_mistral": "A Killer Title refers to a title that \"says what it is\" in a clever way and is part of the one-two punch of a good logline (Source 4, Page 18). It can also be a title that is intriguing and part of a good logline as mentioned in Source 3, Page 14. An example of a Killer Title is \"Miss Congeniality\" (Source 5, Page 56)."
+}

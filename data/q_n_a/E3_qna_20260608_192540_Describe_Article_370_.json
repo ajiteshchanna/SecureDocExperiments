@@ -1,0 +1,16 @@
+{
+    "experiment": "E3",
+    "question": "Describe Article 370?",
+    "sources": [
+        {
+            "source": "Constitution.pdf",
+            "page": 404
+        },
+        {
+            "source": "Constitution.pdf",
+            "page": 263
+        }
+    ],
+    "answer_phi3": "Article 370 of the Constitution provides that \"All provisions of this Constitution, as amended from time to time, without any modifications or exceptions, shall apply to the State of Jammu and Kashmir notwithstanding anything contrary contained in article 152 or article 308 or any other article of this Constitution or any other provision of the Constitution of Jammu and Kashmir.\" (Source: Source 2 & 4: Constitution.pdf, Page 263)",
+    "answer_mistral": "The provided documents do not contain a description of Article 370 itself. However, they do provide information about changes made to Article 370 on August 6, 2019, and November 17, 1952.\n\nOn August 6, 2019, all clauses of Article 370 ceased to be operative except for the following:\n- All provisions of the Constitution of India, as amended from time to time, shall apply to the State of Jammu and Kashmir notwithstanding anything contrary contained in any other article of this Constitution or any other provision of the Constitution of Jammu and Kashmir or any law, document, judgement, ordinance, order, by-law, rule, regulation, notification, custom or usage having the force of law in the territory of Jammu and Kashmir. (Source 1: Page 404)\n- The same information is also present in Source 2, Source 3, and Source 4 on Page 263.\n\nOn November 17, 1952, Article 370 was operative with the modification that for the Explanation in clause (1), the following Explanation is substituted:\n- For the purposes of this article, the Government of the State means the person for the time being recognized by the President on the recommendation of the Legislative Assembly of the State as the Sadar-I Riyasat of Jammu and Kashmir. (Source 5: Page 263)\n\nHowever, these documents do not provide a description of what Article 370 originally entailed before any modifications or abrogation. To understand the original purpose and scope of Article 370, one would need to refer to historical documents or sources that predate the provided context."
+}

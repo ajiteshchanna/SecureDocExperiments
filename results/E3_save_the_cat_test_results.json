@@ -1,0 +1,917 @@
+[
+  {
+    "question": "Who is the author of Save the Cat?",
+    "ground_truth": "Blake Snyder",
+    "domain": "screenwriting",
+    "question_type": "factoid",
+    "document_id": "save_the_cat",
+    "ocr": {
+      "cer": 1.0,
+      "wer": 1.0
+    },
+    "supporting_chunks": [],
+    "generated_answer": "Blake Snyder (Source 1: save_the_cat.pdf, Page 10)\n\nThe author of \"Save the Cat\" is Blake Snyder. (Source 1: save_the_cat.pdf, Page 2)",
+    "retrieved_ids": [
+      "save_the_cat.pdf::10",
+      "save_the_cat.pdf::4",
+      "save_the_cat.pdf::2",
+      "save_the_cat.pdf::71"
+    ],
+    "citations": [
+      {
+        "source": "save_the_cat.pdf",
+        "page": 10,
+        "score": 0.9991,
+        "chunk": 1
+      },
+      {
+        "source": "save_the_cat.pdf",
+        "page": 4,
+        "score": 0.9989,
+        "chunk": 2
+      },
+      {
+        "source": "save_the_cat.pdf",
+        "page": 2,
+        "score": 0.9986,
+        "chunk": 3
+      },
+      {
+        "source": "save_the_cat.pdf",
+        "page": 2,
+        "score": 0.9983,
+        "chunk": 4
+      },
+      {
+        "source": "save_the_cat.pdf",
+        "page": 71,
+        "score": 0.9966,
+        "chunk": 5
+      }
+    ],
+    "retrieved_count": 8,
+    "final_count": 5,
+    "retrieval": {
+      "precision_at_k": null,
+      "recall_at_k": null,
+      "mrr": null,
+      "ndcg_at_k": null
+    },
+    "answer": {
+      "exact_match": 0.0,
+      "token_f1": {
+        "precision": 0.095238,
+        "recall": 1.0,
+        "f1": 0.173913
+      },
+      "bert_score_f1": null,
+      "rouge_l": null
+    },
+    "reliability": {
+      "faithfulness_score": 0,
+      "citation_accuracy": 0.0,
+      "sr": null,
+      "sc": 0.0,
+      "ss": null,
+      "ebcs": 0.9983
+    },
+    "latency_s": 22.7459,
+    "chunk_id": "",
+    "chunk_type": "cover",
+    "chunk_title": "Book Cover",
+    "metadata": {
+      "source_file": "save_the_cat.pdf",
+      "document_type": "book",
+      "page_start": 1,
+      "page_end": 3,
+      "language": "en",
+      "token_count": 0
+    },
+    "entities": [
+      "Blake Snyder"
+    ],
+    "keywords": [
+      "author",
+      "save the cat"
+    ]
+  },
+  {
+    "question": "What does the phrase 'Save the Cat' mean according to the book?",
+    "ground_truth": "It refers to a moment early in a story where the hero does something admirable that makes the audience like and root for them.",
+    "domain": "screenwriting",
+    "question_type": "definition",
+    "document_id": "save_the_cat",
+    "ocr": {
+      "cer": 1.0,
+      "wer": 1.0
+    },
+    "supporting_chunks": [],
+    "generated_answer": "According to Source 3 (save_the_cat.pdf, Page 10) by Blake Snyder, 'Save the Cat' refers to \"a scene where we meet the hero and [he] does something — like saving a cat — that defines who he is and makes us, the audience, like him.\"\n\nThe phrase 'Save the Cat' means a scene where we meet the hero and the hero does something that defines who he is and makes us like him (Source 1: save_the_cat.pdf, Page 9).",
+    "retrieved_ids": [
+      "save_the_cat.pdf::9",
+      "save_the_cat.pdf::70",
+      "save_the_cat.pdf::10",
+      "save_the_cat.pdf::2"
+    ],
+    "citations": [
+      {
+        "source": "save_the_cat.pdf",
+        "page": 9,
+        "score": 0.9955,
+        "chunk": 1
+      },
+      {
+        "source": "save_the_cat.pdf",
+        "page": 70,
+        "score": 0.9928,
+        "chunk": 2
+      },
+      {
+        "source": "save_the_cat.pdf",
+        "page": 10,
+        "score": 0.9884,
+        "chunk": 3
+      },
+      {
+        "source": "save_the_cat.pdf",
+        "page": 2,
+        "score": 0.9519,
+        "chunk": 4
+      },
+      {
+        "source": "save_the_cat.pdf",
+        "page": 2,
+        "score": 0.9433,
+        "chunk": 5
+      }
+    ],
+    "retrieved_count": 8,
+    "final_count": 5,
+    "retrieval": {
+      "precision_at_k": null,
+      "recall_at_k": null,
+      "mrr": null,
+      "ndcg_at_k": null
+    },
+    "answer": {
+      "exact_match": 0.0,
+      "token_f1": {
+        "precision": 0.194805,
+        "recall": 0.625,
+        "f1": 0.29703
+      },
+      "bert_score_f1": null,
+      "rouge_l": null
+    },
+    "reliability": {
+      "faithfulness_score": 0,
+      "citation_accuracy": 0.0,
+      "sr": null,
+      "sc": 0.0,
+      "ss": null,
+      "ebcs": 0.97438
+    },
+    "latency_s": 23.4136,
+    "chunk_id": "",
+    "chunk_type": "concept",
+    "chunk_title": "Save the Cat Concept",
+    "metadata": {
+      "source_file": "save_the_cat.pdf",
+      "document_type": "book",
+      "page_start": 9,
+      "page_end": 10,
+      "language": "en",
+      "token_count": 0
+    },
+    "entities": [],
+    "keywords": [
+      "save the cat",
+      "hero"
+    ]
+  },
+  {
+    "question": "How many beats are there in the Blake Snyder Beat Sheet?",
+    "ground_truth": "15",
+    "domain": "screenwriting",
+    "question_type": "factoid",
+    "document_id": "save_the_cat",
+    "ocr": {
+      "cer": 1.0,
+      "wer": 1.0
+    },
+    "supporting_chunks": [],
+    "generated_answer": "There are 15 beats in the Blake Snyder Beat Sheet as mentioned on Page 4 of Source 1 and detailed from Project Title (Line 2) to Final Image (Line 110).\n\nThere are 15 beats in the Blake Snyder Beat Sheet. (Source: save_the_cat.pdf, Page 4)",
+    "retrieved_ids": [
+      "save_the_cat.pdf::4",
+      "save_the_cat.pdf::44",
+      "save_the_cat.pdf::45",
+      "save_the_cat.pdf::46",
+      "save_the_cat.pdf::88"
+    ],
+    "citations": [
+      {
+        "source": "save_the_cat.pdf",
+        "page": 4,
+        "score": 0.9993,
+        "chunk": 1
+      },
+      {
+        "source": "save_the_cat.pdf",
+        "page": 44,
+        "score": 0.9987,
+        "chunk": 2
+      },
+      {
+        "source": "save_the_cat.pdf",
+        "page": 45,
+        "score": 0.997,
+        "chunk": 3
+      },
+      {
+        "source": "save_the_cat.pdf",
+        "page": 46,
+        "score": 0.9925,
+        "chunk": 4
+      },
+      {
+        "source": "save_the_cat.pdf",
+        "page": 88,
+        "score": 0.0968,
+        "chunk": 5
+      }
+    ],
+    "retrieved_count": 8,
+    "final_count": 5,
+    "retrieval": {
+      "precision_at_k": null,
+      "recall_at_k": null,
+      "mrr": null,
+      "ndcg_at_k": null
+    },
+    "answer": {
+      "exact_match": 0.0,
+      "token_f1": {
+        "precision": 0.022727,
+        "recall": 1.0,
+        "f1": 0.044444
+      },
+      "bert_score_f1": null,
+      "rouge_l": null
+    },
+    "reliability": {
+      "faithfulness_score": 0,
+      "citation_accuracy": 0.0,
+      "sr": null,
+      "sc": 0.0,
+      "ss": null,
+      "ebcs": 0.81686
+    },
+    "latency_s": 24.4095,
+    "chunk_id": "",
+    "chunk_type": "beat_sheet",
+    "chunk_title": "Blake Snyder Beat Sheet",
+    "metadata": {
+      "source_file": "save_the_cat.pdf",
+      "document_type": "book",
+      "page_start": 71,
+      "page_end": 72,
+      "language": "en",
+      "token_count": 0
+    },
+    "entities": [],
+    "keywords": [
+      "beat sheet",
+      "15 beats"
+    ]
+  },
+  {
+    "question": "Name any three genres described in the book.",
+    "ground_truth": "Monster in the House, Golden Fleece, Dude with a Problem.",
+    "domain": "screenwriting",
+    "question_type": "list",
+    "document_id": "save_the_cat",
+    "ocr": {
+      "cer": 1.0,
+      "wer": 1.0
+    },
+    "supporting_chunks": [],
+    "generated_answer": "Three genres described in the book are Jaws (Source 1: save_the_cat.pdf, Page 32), Tremors (Source 1: save_the_cat.pdf, Page 32), and Alien (Source 1: save_the_cat.pdf, Page 32).\n\nThe three genres described in the book are:\n1. \"Monster Movies\" (Source 2, Page 22): Examples include Jaws, Alien, The Pvorcist, Fatal Attraction, and Panic Room.\n2. \"Buddy Road Trip Movies\" (Source 2, Page 22): Examples include Wars; The Wizard of Oz; Planes, Trains and Automobiles; Back To Viture; and most “heist movies.”\n3. [The context does not provide a specific name for the third genre, but it is mentioned that there are ten new genres in total (Source 5, Page 31)].",
+    "retrieved_ids": [
+      "save_the_cat.pdf::32",
+      "save_the_cat.pdf::22",
+      "save_the_cat.pdf::4",
+      "save_the_cat.pdf::103",
+      "save_the_cat.pdf::31"
+    ],
+    "citations": [
+      {
+        "source": "save_the_cat.pdf",
+        "page": 32,
+        "score": 0.939,
+        "chunk": 1
+      },
+      {
+        "source": "save_the_cat.pdf",
+        "page": 22,
+        "score": 0.255,
+        "chunk": 2
+      },
+      {
+        "source": "save_the_cat.pdf",
+        "page": 4,
+        "score": 0.2532,
+        "chunk": 3
+      },
+      {
+        "source": "save_the_cat.pdf",
+        "page": 103,
+        "score": 0.0162,
+        "chunk": 4
+      },
+      {
+        "source": "save_the_cat.pdf",
+        "page": 31,
+        "score": 0.0137,
+        "chunk": 5
+      }
+    ],
+    "retrieved_count": 8,
+    "final_count": 5,
+    "retrieval": {
+      "precision_at_k": null,
+      "recall_at_k": null,
+      "mrr": null,
+      "ndcg_at_k": null
+    },
+    "answer": {
+      "exact_match": 0.0,
+      "token_f1": {
+        "precision": 0.037037,
+        "recall": 0.4,
+        "f1": 0.067797
+      },
+      "bert_score_f1": null,
+      "rouge_l": null
+    },
+    "reliability": {
+      "faithfulness_score": 0,
+      "citation_accuracy": 0.0,
+      "sr": null,
+      "sc": 0.0,
+      "ss": null,
+      "ebcs": 0.29542
+    },
+    "latency_s": 38.7879,
+    "chunk_id": "",
+    "chunk_type": "genres",
+    "chunk_title": "Movie Genres",
+    "metadata": {
+      "source_file": "save_the_cat.pdf",
+      "document_type": "book",
+      "page_start": 24,
+      "page_end": 40,
+      "language": "en",
+      "token_count": 0
+    },
+    "entities": [],
+    "keywords": [
+      "genres"
+    ]
+  },
+  {
+    "question": "What are the four elements of a good logline according to the book?",
+    "ground_truth": "Irony, a compelling mental picture, audience and cost, and a killer title.",
+    "domain": "screenwriting",
+    "question_type": "list",
+    "document_id": "save_the_cat",
+    "ocr": {
+      "cer": 1.0,
+      "wer": 1.0
+    },
+    "supporting_chunks": [],
+    "generated_answer": "According to Source 2: save_the_cat.pdf, Page 104, a good logline must contain irony and should resonate in our brains as if it were pee : (peeing). It is described as the coin of the realm in Hollywood that can be traded like currency with those who appreciate it.\n\nThe four elements of a good logline, according to the book, are as follows:\n1. Type of hero (that means a type of person plus an adjective that describes him) - Source 2, Page 104\n2. Antagonist (ditto) - Source 2, Page 104\n3. The situation or the problem at hand (the \"havoc\" or the \"prima ge r\") - Source 2, Page 104\n4. Irony and a punchline that captures attention (\"must bloom in our brains with pee : A good logline is...\") - Source 2, Page 104\n\nAdditionally, the logline should also provide information about what's at stake for the hero and who he is up against, as well as serve as a touchstone for both the writer and the audience. - Sources 3 & 4 combined, Pages 41 & 42\n\nLastly, the logline should contain a couple of adjectives that help create audience stand-ins that resonate with the target market. - Source 5, Page 34",
+    "retrieved_ids": [
+      "save_the_cat.pdf::13",
+      "save_the_cat.pdf::104",
+      "save_the_cat.pdf::41",
+      "save_the_cat.pdf::34"
+    ],
+    "citations": [
+      {
+        "source": "save_the_cat.pdf",
+        "page": 13,
+        "score": 0.7219,
+        "chunk": 1
+      },
+      {
+        "source": "save_the_cat.pdf",
+        "page": 104,
+        "score": 0.5189,
+        "chunk": 2
+      },
+      {
+        "source": "save_the_cat.pdf",
+        "page": 41,
+        "score": 0.2194,
+        "chunk": 3
+      },
+      {
+        "source": "save_the_cat.pdf",
+        "page": 41,
+        "score": 0.1925,
+        "chunk": 4
+      },
+      {
+        "source": "save_the_cat.pdf",
+        "page": 34,
+        "score": 0.0244,
+        "chunk": 5
+      }
+    ],
+    "retrieved_count": 8,
+    "final_count": 5,
+    "retrieval": {
+      "precision_at_k": null,
+      "recall_at_k": null,
+      "mrr": null,
+      "ndcg_at_k": null
+    },
+    "answer": {
+      "exact_match": 0.0,
+      "token_f1": {
+        "precision": 0.030769,
+        "recall": 0.5,
+        "f1": 0.057971
+      },
+      "bert_score_f1": null,
+      "rouge_l": null
+    },
+    "reliability": {
+      "faithfulness_score": 0,
+      "citation_accuracy": 0.0,
+      "sr": null,
+      "sc": 0.0,
+      "ss": null,
+      "ebcs": 0.33542
+    },
+    "latency_s": 52.6628,
+    "chunk_id": "",
+    "chunk_type": "logline",
+    "chunk_title": "Elements of a Good Logline",
+    "metadata": {
+      "source_file": "save_the_cat.pdf",
+      "document_type": "book",
+      "page_start": 6,
+      "page_end": 15,
+      "language": "en",
+      "token_count": 0
+    },
+    "entities": [],
+    "keywords": [
+      "logline"
+    ]
+  },
+  {
+    "question": "What is meant by the term 'high concept'?",
+    "ground_truth": "A movie idea that can be easily pitched and understood, often expressed in a compelling one-line premise.",
+    "domain": "screenwriting",
+    "question_type": "definition",
+    "document_id": "save_the_cat",
+    "ocr": {
+      "cer": 1.0,
+      "wer": 1.0
+    },
+    "supporting_chunks": [],
+    "generated_answer": "According to Source 3: save_the_cat.pdf, Page 103, 'high concept' refers to movies that are easy to understand or sell based on their premise alone without needing extensive backstory details. The term is used for films like \"English Patient\" and \"Under the Tuscan Sun,\" which do not fit into this category as they require more contextual information beyond just a simple idea presented in one sentence, often with an unusual setting or situation that demands explanation through dialogue rather than exposition alone.\n\nThe term 'high concept' refers to movies that are easy to understand and market internationally. It was made famous by Jeffrey Katzenberg and Michael Eisner in their time as young gurus running Disney (Source 4, Page 17). In my opinion, thinking about 'high concept' is a way of putting oneself in the shoes of the customer who pays money to watch the film (Source 5, Page 17).",
+    "retrieved_ids": [
+      "save_the_cat.pdf::18",
+      "save_the_cat.pdf::103",
+      "save_the_cat.pdf::17"
+    ],
+    "citations": [
+      {
+        "source": "save_the_cat.pdf",
+        "page": 18,
+        "score": 0.9993,
+        "chunk": 1
+      },
+      {
+        "source": "save_the_cat.pdf",
+        "page": 18,
+        "score": 0.9985,
+        "chunk": 2
+      },
+      {
+        "source": "save_the_cat.pdf",
+        "page": 103,
+        "score": 0.9979,
+        "chunk": 3
+      },
+      {
+        "source": "save_the_cat.pdf",
+        "page": 17,
+        "score": 0.9956,
+        "chunk": 4
+      },
+      {
+        "source": "save_the_cat.pdf",
+        "page": 17,
+        "score": 0.9931,
+        "chunk": 5
+      }
+    ],
+    "retrieved_count": 8,
+    "final_count": 5,
+    "retrieval": {
+      "precision_at_k": null,
+      "recall_at_k": null,
+      "mrr": null,
+      "ndcg_at_k": null
+    },
+    "answer": {
+      "exact_match": 0.0,
+      "token_f1": {
+        "precision": 0.054054,
+        "recall": 0.470588,
+        "f1": 0.09697
+      },
+      "bert_score_f1": null,
+      "rouge_l": null
+    },
+    "reliability": {
+      "faithfulness_score": 0,
+      "citation_accuracy": 0.0,
+      "sr": null,
+      "sc": 0.0,
+      "ss": null,
+      "ebcs": 0.99688
+    },
+    "latency_s": 39.1892,
+    "chunk_id": "",
+    "chunk_type": "concept",
+    "chunk_title": "High Concept",
+    "metadata": {
+      "source_file": "save_the_cat.pdf",
+      "document_type": "book",
+      "page_start": 14,
+      "page_end": 18,
+      "language": "en",
+      "token_count": 0
+    },
+    "entities": [],
+    "keywords": [
+      "high concept"
+    ]
+  },
+  {
+    "question": "Summarize the purpose of the Blake Snyder Beat Sheet.",
+    "ground_truth": "The Beat Sheet provides a structured framework of fifteen story beats to help writers organize and develop a screenplay.",
+    "domain": "screenwriting",
+    "question_type": "summary",
+    "document_id": "save_the_cat",
+    "ocr": {
+      "cer": 1.0,
+      "wer": 1.0
+    },
+    "supporting_chunks": [],
+    "generated_answer": "The Blake Snyder Beat Sheet is designed as \"an in-depth discussion of each of the 15 beats found in a successful movie,\" specifically tailored for screenwriters to structure their stories effectively (Source 2, Page 46). It serves as a tool that helps writers organize and pitch their scenes beat by beat.\n\nThe purpose of the Blake Snyder Beat Sheet is to provide a structure for screenplays, as described in Source 4 (page 44) where it states that Blake Snyder developed his own beat sheet based on what he had seen in movies and read about in screenplay books. He wrote out 15 beats and managed to squeeze them all into a one-page document. The purpose of this structure is to help with the organization of a screenplay, as mentioned in Source 5 (page 44) where it states that the beat sheet helps with the measure-twice/cut-once calculation that saves time, allows for pitching \"beat for beat,\" and builds the foundation and ironwork of a screenplay.\n\nSource: [Source 4: save_the_cat.pdf, Page 44] and [Source 5: save_the_cat.pdf, Page 44]",
+    "retrieved_ids": [
+      "save_the_cat.pdf::45",
+      "save_the_cat.pdf::46",
+      "save_the_cat.pdf::4",
+      "save_the_cat.pdf::44"
+    ],
+    "citations": [
+      {
+        "source": "save_the_cat.pdf",
+        "page": 45,
+        "score": 0.9839,
+        "chunk": 1
+      },
+      {
+        "source": "save_the_cat.pdf",
+        "page": 46,
+        "score": 0.9652,
+        "chunk": 2
+      },
+      {
+        "source": "save_the_cat.pdf",
+        "page": 4,
+        "score": 0.9638,
+        "chunk": 3
+      },
+      {
+        "source": "save_the_cat.pdf",
+        "page": 44,
+        "score": 0.9446,
+        "chunk": 4
+      },
+      {
+        "source": "save_the_cat.pdf",
+        "page": 44,
+        "score": 0.7736,
+        "chunk": 5
+      }
+    ],
+    "retrieved_count": 8,
+    "final_count": 5,
+    "retrieval": {
+      "precision_at_k": null,
+      "recall_at_k": null,
+      "mrr": null,
+      "ndcg_at_k": null
+    },
+    "answer": {
+      "exact_match": 0.0,
+      "token_f1": {
+        "precision": 0.073864,
+        "recall": 0.684211,
+        "f1": 0.133333
+      },
+      "bert_score_f1": null,
+      "rouge_l": null
+    },
+    "reliability": {
+      "faithfulness_score": 0,
+      "citation_accuracy": 0.0,
+      "sr": null,
+      "sc": 0.0,
+      "ss": null,
+      "ebcs": 0.92622
+    },
+    "latency_s": 55.1302,
+    "chunk_id": "",
+    "chunk_type": "summary",
+    "chunk_title": "Beat Sheet Purpose",
+    "metadata": {
+      "source_file": "save_the_cat.pdf",
+      "document_type": "book",
+      "page_start": 70,
+      "page_end": 91,
+      "language": "en",
+      "token_count": 0
+    },
+    "entities": [],
+    "keywords": [
+      "beat sheet"
+    ]
+  },
+  {
+    "question": "What is the role of the Opening Image in the Beat Sheet?",
+    "ground_truth": "The Opening Image establishes the tone, mood, and world of the story and provides a snapshot of the protagonist's life before change.",
+    "domain": "screenwriting",
+    "question_type": "definition",
+    "document_id": "save_the_cat",
+    "ocr": {
+      "cer": 1.0,
+      "wer": 1.0
+    },
+    "supporting_chunks": [],
+    "generated_answer": "The opening image sets the tone, mood, style of the movie, introduces the main character by showing a \"before\" snapshot, and is designed to make audiences excited about the story (Source 1: save_the_cat.pdf, Page 46). It also serves as one of the bookends that showcase change throughout the film with an opposing final image representing significant emotional upheaval or transformation in characters' lives (Sources 2 and 3: save_the_cat.pdf, Pages 46-47; Source 5: save_the_cat.pdf, Page 46).\n\nThe role of the Opening Image in the Beat Sheet is to set the tone, mood, and style of the movie, introduce the main character, show a \"before\" snapshot of them, and get the audience excited for the film (Source 4). It also serves as a bookend with the Final Image, showing change so dramatic that it documents the emotional upheaval the movie represents (Source 5).",
+    "retrieved_ids": [
+      "save_the_cat.pdf::46"
+    ],
+    "citations": [
+      {
+        "source": "save_the_cat.pdf",
+        "page": 46,
+        "score": 0.996,
+        "chunk": 1
+      },
+      {
+        "source": "save_the_cat.pdf",
+        "page": 46,
+        "score": 0.9876,
+        "chunk": 2
+      },
+      {
+        "source": "save_the_cat.pdf",
+        "page": 46,
+        "score": 0.8419,
+        "chunk": 3
+      },
+      {
+        "source": "save_the_cat.pdf",
+        "page": 46,
+        "score": 0.8089,
+        "chunk": 4
+      },
+      {
+        "source": "save_the_cat.pdf",
+        "page": 46,
+        "score": 0.515,
+        "chunk": 5
+      }
+    ],
+    "retrieved_count": 8,
+    "final_count": 5,
+    "retrieval": {
+      "precision_at_k": null,
+      "recall_at_k": null,
+      "mrr": null,
+      "ndcg_at_k": null
+    },
+    "answer": {
+      "exact_match": 0.0,
+      "token_f1": {
+        "precision": 0.120567,
+        "recall": 0.772727,
+        "f1": 0.208589
+      },
+      "bert_score_f1": null,
+      "rouge_l": null
+    },
+    "reliability": {
+      "faithfulness_score": 0,
+      "citation_accuracy": 0.0,
+      "sr": null,
+      "sc": 0.0,
+      "ss": null,
+      "ebcs": 0.82988
+    },
+    "latency_s": 48.4263,
+    "chunk_id": "",
+    "chunk_type": "beat",
+    "chunk_title": "Opening Image",
+    "metadata": {
+      "source_file": "save_the_cat.pdf",
+      "document_type": "book",
+      "page_start": 72,
+      "page_end": 74,
+      "language": "en",
+      "token_count": 0
+    },
+    "entities": [],
+    "keywords": [
+      "opening image"
+    ]
+  },
+  {
+    "question": "According to the book, why is genre important in screenwriting?",
+    "ground_truth": "Genre provides a storytelling framework and helps writers understand audience expectations and narrative conventions.",
+    "domain": "screenwriting",
+    "question_type": "definition",
+    "document_id": "save_the_cat",
+    "ocr": {
+      "cer": 1.0,
+      "wer": 1.0
+    },
+    "supporting_chunks": [],
+    "generated_answer": "According to Source 1 [Source 1: save_the_cat.pdf, Page 7], genre is important in screenwriting because it helps writers strike a balance between art and commerce for success in this business. The book emphasizes the significance of understanding both halves of the whole process when writing scripts.\n\nNot found in provided documents. The context does not contain information about why genre is important in screenwriting.",
+    "retrieved_ids": [
+      "save_the_cat.pdf::7",
+      "save_the_cat.pdf::8",
+      "save_the_cat.pdf::4",
+      "save_the_cat.pdf::3"
+    ],
+    "citations": [
+      {
+        "source": "save_the_cat.pdf",
+        "page": 7,
+        "score": 0.9592,
+        "chunk": 1
+      },
+      {
+        "source": "save_the_cat.pdf",
+        "page": 8,
+        "score": 0.9405,
+        "chunk": 2
+      },
+      {
+        "source": "save_the_cat.pdf",
+        "page": 4,
+        "score": 0.9326,
+        "chunk": 3
+      },
+      {
+        "source": "save_the_cat.pdf",
+        "page": 3,
+        "score": 0.3234,
+        "chunk": 4
+      },
+      {
+        "source": "save_the_cat.pdf",
+        "page": 7,
+        "score": 0.2809,
+        "chunk": 5
+      }
+    ],
+    "retrieved_count": 8,
+    "final_count": 5,
+    "retrieval": {
+      "precision_at_k": null,
+      "recall_at_k": null,
+      "mrr": null,
+      "ndcg_at_k": null
+    },
+    "answer": {
+      "exact_match": 0.0,
+      "token_f1": {
+        "precision": 0.078125,
+        "recall": 0.357143,
+        "f1": 0.128205
+      },
+      "bert_score_f1": null,
+      "rouge_l": null
+    },
+    "reliability": {
+      "faithfulness_score": 0,
+      "citation_accuracy": 0.0,
+      "sr": null,
+      "sc": 0.0,
+      "ss": null,
+      "ebcs": 0.68732
+    },
+    "latency_s": 33.331,
+    "chunk_id": "",
+    "chunk_type": "genre",
+    "chunk_title": "Importance of Genre",
+    "metadata": {
+      "source_file": "save_the_cat.pdf",
+      "document_type": "book",
+      "page_start": 21,
+      "page_end": 43,
+      "language": "en",
+      "token_count": 0
+    },
+    "entities": [],
+    "keywords": [
+      "genre"
+    ]
+  },
+  {
+    "question": "Who should use the Save the Cat method according to Blake Snyder?",
+    "ground_truth": "Screenwriters and storytellers seeking a practical framework for developing and structuring stories.",
+    "domain": "screenwriting",
+    "question_type": "summary",
+    "document_id": "save_the_cat",
+    "ocr": {
+      "cer": 1.0,
+      "wer": 1.0
+    },
+    "supporting_chunks": [],
+    "generated_answer": "According to Source 1 on page 62 and Source 2 on page 71 of \"save_the_cat.pdf,\" Blake Snyder suggests that anyone who wants their screenplay or story structure to be effective should use the Save the Cat method (SAVE THE CAT ~ blake snyder).\n\nAccording to Blake Snyder, the Save the Cat method should be used by screenwriters (Source 1: save_the_cat.pdf, Page 62).",
+    "retrieved_ids": [
+      "save_the_cat.pdf::62",
+      "save_the_cat.pdf::71"
+    ],
+    "citations": [
+      {
+        "source": "save_the_cat.pdf",
+        "page": 62,
+        "score": 0.9856,
+        "chunk": 1
+      },
+      {
+        "source": "save_the_cat.pdf",
+        "page": 71,
+        "score": 0.979,
+        "chunk": 2
+      }
+    ],
+    "retrieved_count": 2,
+    "final_count": 2,
+    "retrieval": {
+      "precision_at_k": null,
+      "recall_at_k": null,
+      "mrr": null,
+      "ndcg_at_k": null
+    },
+    "answer": {
+      "exact_match": 0.0,
+      "token_f1": {
+        "precision": 0.032787,
+        "recall": 0.166667,
+        "f1": 0.054795
+      },
+      "bert_score_f1": null,
+      "rouge_l": null
+    },
+    "reliability": {
+      "faithfulness_score": 0,
+      "citation_accuracy": 0.0,
+      "sr": null,
+      "sc": 0.0,
+      "ss": null,
+      "ebcs": 0.9823
+    },
+    "latency_s": 40.4388,
+    "chunk_id": "",
+    "chunk_type": "audience",
+    "chunk_title": "Target Audience",
+    "metadata": {
+      "source_file": "save_the_cat.pdf",
+      "document_type": "book",
+      "page_start": 6,
+      "page_end": 10,
+      "language": "en",
+      "token_count": 0
+    },
+    "entities": [
+      "Blake Snyder"
+    ],
+    "keywords": [
+      "screenwriters"
+    ]
+  }
+]

@@ -1,0 +1,20 @@
+{
+    "experiment": "E3",
+    "question": "Describe Article 370 in detail?",
+    "sources": [
+        {
+            "source": "Constitution.pdf",
+            "page": 404
+        },
+        {
+            "source": "Constitution.pdf",
+            "page": 263
+        },
+        {
+            "source": "Constitution.pdf",
+            "page": 238
+        }
+    ],
+    "answer_phi3": "Article 370 of the Indian Constitution originally provided special autonomy to Jammu and Kashmir (J&K). However, on August 5th, 2019, President Ram Nath Kovind declared that all clauses of Article 370 shall cease to be operative except for a few specified provisions. These exceptions include the continuance of existing laws in force in J&K before the abrogation of this special status and any other law made by or under the authority of the State Government, which is not inconsistent with the Constitution of India (Source 1: Constitution.pdf, Page 404). Additionally, Article 370 allows for laws to be enacted in J&K without following the procedure laid down in Articles 288 and 289 regarding other states but only after Presidential assent as per a modification made on November 17th, 1952 (Source 4: Constitution.pdf, Page 263). The specifics of this exception are not detailed within the provided context sections; hence further information would be required to elaborate fully on Article 370's details post-August 5th, 2019 abrogation announcement (Not found in provided documents for complete detail after August 5th, 2declaration).",
+    "answer_mistral": "The provided documents do not contain a detailed description of Article 370. However, they provide information about changes made to Article 370 over time. As per the context (Source 1, Page 404), on August 6, 2019, all clauses of Article 370 ceased to be operative except for the following:\n\n\"All provisions of this Constitution, as amended from time to time, without any modifications or exceptions, shall apply to the State of Jammu and Kashmir notwithstanding anything contrary contained in article 152 or article 308 or any other article of this Constitution or any other provision of the Constitution of Jammu and Kashmir or any law, document, judgment, ordinance, order, by-law, rule, regulation, notification, custom or usage having the force of law in the territory of Jammu and Kashmir.\"\n\nThis indicates that after August 6, 2019, all provisions of the amended Constitution apply to Jammu and Kashmir without any exceptions. (Source 3, Page 263)\n\nHowever, the context does not provide a detailed explanation or original text of Article 370 before the changes made on August 6, 2019.\n\nFor more information about the original Article 370 and its history, further research outside these provided documents would be necessary.\n\nNot found in provided documents (before August 6, 2019)."
+}

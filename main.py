@@ -1,6 +1,14 @@
 """
 SecureDocAI v2.0 - CLI Entry Point
-Experiment-aware 4-option menu. No domains. Drop files → process → ask.
+Experiment-aware 6-option menu. No domains. Drop files → process → ask.
+
+Menu:
+    1. Upload Document
+    2. Process All Documents
+    3. Ask Question
+    4. Bulk Parse (Testing)   ← NEW: benchmark evaluation layer
+    5. System Status
+    6. Exit
 
 Usage:
     python main.py
@@ -356,6 +364,61 @@ def menu_ask():
             console.print(f"  [red]Failed to save Q&A: {e}[/red]")
 
 
+def menu_bulk_parse():
+    """Bulk benchmark evaluation — option 4.
+
+    Prompts for a JSON evaluation file, runs the full RAG pipeline on every
+    question, computes all metrics, and writes results/ output files.
+    Only a Rich progress bar is shown during the run — no answers are printed.
+    """
+    header("BULK PARSE (TESTING)")
+
+    if not _ensure_vectorstore():
+        return
+    if not _ensure_slm():
+        return
+
+    # Pre-build BM25 index if needed (mirrors menu_ask behaviour)
+    if USE_BM25 and S.all_chunks and not S.bm25_ready:
+        from backend.rag_pipeline import build_bm25_index
+        build_bm25_index(S.all_chunks)
+        S.bm25_ready = True
+
+    print("\n  Provide the path to a JSON evaluation file.")
+    print("  Each item must have at least a 'question' field.")
+    print("  See README for the full supported schema.\n")
+
+    eval_path_str = ask("Evaluation JSON file path")
+    if not eval_path_str:
+        info("No file provided — returning to menu.")
+        return
+
+    from pathlib import Path as _Path
+    eval_path = _Path(eval_path_str.strip('"').strip("'"))
+    if not eval_path.exists():
+        err(f"File not found: {eval_path}")
+        return
+    if eval_path.suffix.lower() != ".json":
+        err(f"Expected a .json file, got: {eval_path.suffix}")
+        return
+
+    print(f"\n  📂 Loaded: {eval_path.name}")
+    print(f"  🧪 Experiment: {EXPERIMENT_MODE}")
+    print("  Starting evaluation... (no answers will be printed)\n")
+
+    try:
+        from evaluation.runner import run_bulk_evaluation
+        run_bulk_evaluation(
+            eval_file_path = eval_path,
+            vectorstore    = S.vectorstore,
+            all_chunks     = S.all_chunks if USE_BM25 else [],
+            slm            = S.slm,
+        )
+    except Exception as e:
+        err(f"Bulk evaluation failed: {e}")
+        import traceback; traceback.print_exc()
+
+
 def menu_status():
     """Show system status including active experiment configuration."""
     header("SYSTEM STATUS")
@@ -399,8 +462,9 @@ MENU = {
     "1": ("Upload Document",        menu_upload),
     "2": ("Process All Documents",  menu_process),
     "3": ("Ask Question",           menu_ask),
-    "4": ("System Status",          menu_status),
-    "5": ("Exit",                   None),
+    "4": ("Bulk Parse (Testing)",   menu_bulk_parse),
+    "5": ("System Status",          menu_status),
+    "6": ("Exit",                   None),
 }
 
 
@@ -454,7 +518,7 @@ def run_cli():
             print("  Invalid option."); time.sleep(0.8); continue
 
         label, handler = MENU[choice]
-        if choice == "5":
+        if choice == "6":
             clear()
             print(f"\n  👋 Goodbye!\n")
             sys.exit(0)
