@@ -12,3 +12,7 @@ models/
 .idea/
 
 *.log
+
+# Raw documents
+data/raw_docs/
+*.pdf
