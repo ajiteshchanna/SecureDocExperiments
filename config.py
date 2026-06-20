@@ -160,7 +160,7 @@ IMAGE_EXTENSIONS    = [".jpg", ".jpeg", ".png"]
 #  E7  Qdrant Evaluation     — E4 pipeline with Qdrant replacing FAISS
 # ═══════════════════════════════════════════════════════════════════════════════
 
-EXPERIMENT_MODE = "E3"   # ← Change to "E2", "E3", "E4" for future experiments
+EXPERIMENT_MODE = "E2"   # ← Change to "E2", "E3", "E4" for future experiments
 
 EXPERIMENTS = {
     "E1": {

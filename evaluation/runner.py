@@ -19,7 +19,7 @@ Each item (all fields except "question" and "ground_truth" are optional):
 
 {
   "question":        str,          ← required
-  "ground_truth":    str,          ← required for answer metrics
+  "ground_truth_answer":    str,          ← required for answer metrics
   "document_id":     str,
   "domain":          str,
   "question_type":   str,          ← "summary" triggers ROUGE-L
@@ -177,10 +177,10 @@ def _evaluate_item(
     from evaluation.metrics.reliability_metrics import compute_reliability_metrics
 
     question       = item.get("question", "")
-    ground_truth   = item.get("ground_truth", "")
+    ground_truth   = item.get("ground_truth_answer", "")
     question_type  = item.get("question_type", "")
     domain         = item.get("domain", "")
-    ocr_flag       = bool(item.get("ocr", False))
+    ocr_flag       = bool(item.get("OCR_document", False))
     supporting     = item.get("supporting_chunks", [])
 
     answer_payload = result.get("answer", "")
@@ -206,11 +206,11 @@ def _evaluate_item(
     record: dict[str, Any] = {
         # Identity
         "question":       question,
-        "ground_truth":   ground_truth,
+        "ground_truth_answer":   ground_truth,
         "domain":         domain,
         "question_type":  question_type,
         "document_id":    item.get("document_id", ""),
-        "ocr":            ocr_flag,
+        "OCR_document":            ocr_flag,
         "supporting_chunks": supporting,
 
         # Pipeline outputs
