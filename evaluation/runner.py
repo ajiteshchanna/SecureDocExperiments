@@ -1,5 +1,5 @@
 """
-SecureDocAI — Bulk Evaluation Runner (Orchestrator)
+SecureDocAI -- Bulk Evaluation Runner (Orchestrator)
 Runs the full RAG pipeline against every item in a structured JSON eval file,
 computes per-question metrics, and writes results to the results/ directory.
 
@@ -12,38 +12,23 @@ CLI output during run:
   - NO answers, NO metric values printed during the run
   - Final summary line after all questions complete
 
-Eval JSON format
-----------------
-Top-level: list of items OR dict with any top-level key → list of items.
-Each item (all fields except "question" and "ground_truth" are optional):
+Eval JSON format (robust field mapping supported)
+-------------------------------------------------
+Top-level: list of items OR dict with any top-level key -> list of items.
+Each item (all fields except question and ground_truth are optional):
 
 {
-  "question":        str,          ← required
-  "ground_truth_answer":    str,          ← required for answer metrics
-  "document_id":     str,
-  "domain":          str,
-  "question_type":   str,          ← "summary" triggers ROUGE-L
-  "supporting_chunks": [str, ...], ← required for retrieval metrics
-  "ocr":             bool,         ← true → compute CER + WER
-
-  "chunk_id":        str,
-  "chunk_type":      str,
-  "chunk_title":     str,
-  "text":            str,
-  "parent_chunk_id": str | null,
-  "child_chunk_ids": [str, ...],
-
-  "metadata": {
-    "source_file":    str,
-    "document_type":  str,
-    "page_start":     int,
-    "page_end":       int,
-    "language":       str,
-    "token_count":    int
-  },
-
-  "entities":  [str, ...],
-  "keywords":  [str, ...]
+  "question"         or "Question"              : str,   -- required
+  "ground_truth_answer" or "ground_truth"
+                     or "Ground_Truth_Answer"    : str,
+  "question_type"    or "Question_Type"          : str,
+  "document_id"      or "Document_ID"            : str,
+  "domain"                                       : str,
+  "ocr"              or "OCR_document"           : bool,
+  "supporting_chunks"                            : [str, ...],
+  "gold_citations"                               : [{document, page}, ...],
+  "ocr_reference_text"                           : str,   -- for CER/WER
+  ...
 }
 """
 
@@ -58,15 +43,85 @@ from typing import Any, Optional
 logger = logging.getLogger(__name__)
 
 
-# ─── EVAL FILE LOADER ─────────────────────────────────────────────────────────
+# ============================================================
+# FIELD MAPPING HELPERS
+# ============================================================
 
-def _load_eval_file(path: str | Path) -> list[dict]:
+def _get_field(item: dict, *keys: str, default=None):
+    """
+    Return the value of the first key found in item (case-insensitive fallback).
+    """
+    for key in keys:
+        if key in item:
+            return item[key]
+    # Case-insensitive fallback
+    lower_map = {k.lower(): v for k, v in item.items()}
+    for key in keys:
+        val = lower_map.get(key.lower())
+        if val is not None:
+            return val
+    return default
+
+
+def _get_question(item: dict) -> str:
+    return str(_get_field(item, "question", "Question") or "").strip()
+
+
+def _get_ground_truth(item: dict) -> str:
+    return str(
+        _get_field(
+            item,
+            "ground_truth_answer",
+            "ground_truth",
+            "Ground_Truth_Answer",
+            "GroundTruthAnswer",
+        ) or ""
+    ).strip()
+
+
+def _get_question_type(item: dict) -> str:
+    return str(
+        _get_field(item, "question_type", "Question_Type", "QuestionType") or ""
+    ).strip()
+
+
+def _get_document_id(item: dict) -> str:
+    return str(
+        _get_field(item, "document_id", "Document_ID", "DocumentID") or ""
+    ).strip()
+
+
+def _get_ocr_flag(item: dict) -> bool:
+    val = _get_field(item, "ocr", "OCR_document", "OCR", "is_ocr")
+    if val is None:
+        return False
+    if isinstance(val, bool):
+        return val
+    return str(val).strip().lower() in ("true", "1", "yes")
+
+
+def _get_ocr_reference(item: dict) -> str:
+    return str(
+        _get_field(item, "ocr_reference_text", "ocr_reference", "reference_text") or ""
+    ).strip()
+
+
+def _get_gold_citations(item: dict) -> list:
+    val = _get_field(item, "gold_citations", "citations_gold", "gold_citation") or []
+    return val if isinstance(val, list) else []
+
+
+# ============================================================
+# EVAL FILE LOADER
+# ============================================================
+
+def _load_eval_file(path) -> list:
     """
     Load and normalise the evaluation JSON file.
 
     Accepts:
-      - A JSON list at the root level → used directly.
-      - A JSON dict → values are flattened into a single list
+      - A JSON list at the root level -> used directly.
+      - A JSON dict -> values are flattened into a single list
         (supports any nesting depth one level deep).
 
     Raises:
@@ -80,7 +135,6 @@ def _load_eval_file(path: str | Path) -> list[dict]:
     with open(file_path, "r", encoding="utf-8") as f:
         raw = json.load(f)
 
-    # Normalise to flat list
     if isinstance(raw, list):
         items = raw
     elif isinstance(raw, dict):
@@ -93,15 +147,23 @@ def _load_eval_file(path: str | Path) -> list[dict]:
     else:
         raise ValueError("Eval file must be a JSON list or a JSON object at the root.")
 
-    # Filter to only items that have a non-empty question field
-    valid = [item for item in items if isinstance(item, dict) and item.get("question", "").strip()]
+    # Filter to only items that have a non-empty question
+    valid = [
+        item for item in items
+        if isinstance(item, dict) and _get_question(item)
+    ]
     if not valid:
-        raise ValueError("No valid evaluation items found (each item must have a non-empty 'question').")
+        raise ValueError(
+            "No valid evaluation items found "
+            "(each item must have a non-empty 'question' / 'Question' field)."
+        )
 
     return valid
 
 
-# ─── ANSWER EXTRACTOR ─────────────────────────────────────────────────────────
+# ============================================================
+# ANSWER EXTRACTOR
+# ============================================================
 
 def _extract_answer_str(answer_payload: Any) -> str:
     """
@@ -109,7 +171,7 @@ def _extract_answer_str(answer_payload: Any) -> str:
 
     Handles:
       - Plain str (E1/E2)
-      - Dict {"phi3": ..., "mistral": ...} (E3–E7) → concatenate both answers
+      - Dict {"phi3": ..., "mistral": ...} (E3-E7) -> concatenate both answers
     """
     if isinstance(answer_payload, str):
         return answer_payload.strip()
@@ -123,22 +185,21 @@ def _extract_answer_str(answer_payload: Any) -> str:
     return str(answer_payload).strip()
 
 
-# ─── RETRIEVED IDS EXTRACTOR ─────────────────────────────────────────────────
+# ============================================================
+# RETRIEVED IDS EXTRACTOR
+# ============================================================
 
-def _extract_retrieved_ids(result: dict) -> list[str]:
+def _extract_retrieved_ids(result: dict) -> list:
     """
     Build an ordered list of source identifiers from the pipeline result.
 
-    Uses the ``sources`` list from result — each entry has a ``source`` key
-    (filename) and optionally a ``page`` key. We use ``source::page`` as the
+    Uses the sources list from result -- each entry has a source key
+    (filename) and optionally a page key. We use source::page as the
     chunk identifier for retrieval metric matching.
-
-    This matches how supporting_chunks are typically specified (by source file
-    and page range). Falls back to just source filename when page is absent.
     """
     sources = result.get("sources", [])
-    ids: list[str] = []
-    seen: set[str] = set()
+    ids: list = []
+    seen: set = set()
     for s in sources:
         src  = str(s.get("source", "")).strip()
         page = s.get("page", "")
@@ -149,16 +210,35 @@ def _extract_retrieved_ids(result: dict) -> list[str]:
     return ids
 
 
-def _extract_context_chunks(result: dict) -> list[str]:
+def _extract_context_chunks(result: dict) -> list:
     """
-    Extract context chunk texts from result sources for faithfulness scoring.
+    Extract context chunk texts from result sources for reliability scoring.
     Falls back to source file names when chunk text is unavailable.
     """
     sources = result.get("sources", [])
     return [str(s.get("chunk_text", s.get("source", ""))) for s in sources]
 
 
-# ─── SINGLE QUESTION EVALUATOR ────────────────────────────────────────────────
+def _extract_raw_scores(result: dict) -> list:
+    """
+    Extract raw retrieval/reranker scores from sources[].score.
+    Returns a list of floats (empty list if none available).
+    """
+    sources = result.get("sources", [])
+    scores = []
+    for s in sources:
+        sc = s.get("score")
+        if sc is not None:
+            try:
+                scores.append(float(sc))
+            except (TypeError, ValueError):
+                pass
+    return scores
+
+
+# ============================================================
+# SINGLE QUESTION EVALUATOR
+# ============================================================
 
 def _evaluate_item(
     item: dict,
@@ -171,52 +251,64 @@ def _evaluate_item(
 
     Returns a fully populated per-question result dict.
     """
-    from evaluation.metrics.ocr_metrics       import compute_ocr_metrics
-    from evaluation.metrics.retrieval_metrics import compute_retrieval_metrics
-    from evaluation.metrics.answer_metrics    import compute_answer_metrics
-    from evaluation.metrics.reliability_metrics import compute_reliability_metrics
+    from evaluation.metrics.ocr_metrics          import compute_ocr_metrics
+    from evaluation.metrics.retrieval_metrics    import compute_retrieval_metrics
+    from evaluation.metrics.answer_metrics       import compute_answer_metrics
+    from evaluation.metrics.reliability_metrics  import compute_reliability_metrics
 
-    question       = item.get("question", "")
-    ground_truth   = item.get("ground_truth_answer", "")
-    question_type  = item.get("question_type", "")
-    domain         = item.get("domain", "")
-    ocr_flag       = bool(item.get("OCR_document", False))
-    supporting     = item.get("supporting_chunks", [])
+    # -- Extract benchmark fields (robust multi-name mapping) -----------------
+    question       = _get_question(item)
+    ground_truth   = _get_ground_truth(item)
+    question_type  = _get_question_type(item)
+    document_id    = _get_document_id(item)
+    domain         = str(item.get("domain", "")).strip()
+    ocr_flag       = _get_ocr_flag(item)
+    ocr_reference  = _get_ocr_reference(item)
+    supporting     = item.get("supporting_chunks", []) or []
+    gold_citations = _get_gold_citations(item)
+    question_id    = str(item.get("question_id", item.get("id", ""))).strip()
 
-    answer_payload = result.get("answer", "")
-    answer_str     = _extract_answer_str(answer_payload)
-    citations      = result.get("sources", [])
-    retrieved_ids  = _extract_retrieved_ids(result)
-    context_chunks = _extract_context_chunks(result)
+    # -- Extract pipeline outputs ---------------------------------------------
+    answer_payload   = result.get("answer", "")
+    answer_str       = _extract_answer_str(answer_payload)
+    generated_cits   = result.get("sources", [])
+    retrieved_ids    = _extract_retrieved_ids(result)
+    context_chunks   = _extract_context_chunks(result)
+    raw_scores       = _extract_raw_scores(result)
 
-    # ── Metric computation ────────────────────────────────────────────────────
-    ocr_m        = compute_ocr_metrics(answer_str, ground_truth, ocr_flag)
-    retrieval_m  = compute_retrieval_metrics(retrieved_ids, supporting, k=k)
-    answer_m     = compute_answer_metrics(answer_str, ground_truth, question_type)
+    # -- Metric computation ---------------------------------------------------
+    ocr_m = compute_ocr_metrics(
+        hypothesis = answer_str,
+        reference  = ocr_reference,
+        ocr_flag   = ocr_flag,
+    )
+    retrieval_m = compute_retrieval_metrics(retrieved_ids, supporting, k=k)
+    answer_m    = compute_answer_metrics(answer_str, ground_truth, question_type)
     reliability_m = compute_reliability_metrics(
-        answer      = answer_str,
-        citations   = citations,
-        retrieved_ids = retrieved_ids,
-        supporting_chunks = supporting,
-        context_chunks = context_chunks,
-        result_dict  = result,
+        answer             = answer_str,
+        generated_citations = generated_cits,
+        raw_scores         = raw_scores,
+        gold_citations     = gold_citations,
+        context_chunks     = context_chunks,
     )
 
-    # ── Build output record ───────────────────────────────────────────────────
-    record: dict[str, Any] = {
+    # -- Build output record --------------------------------------------------
+    record: dict = {
         # Identity
-        "question":       question,
-        "ground_truth_answer":   ground_truth,
-        "domain":         domain,
-        "question_type":  question_type,
-        "document_id":    item.get("document_id", ""),
-        "OCR_document":            ocr_flag,
-        "supporting_chunks": supporting,
+        "question_id":          question_id,
+        "question":             question,
+        "ground_truth_answer":  ground_truth,
+        "domain":               domain,
+        "question_type":        question_type,
+        "document_id":          document_id,
+        "OCR_document":         ocr_flag,
+        "supporting_chunks":    supporting,
+        "gold_citations":       gold_citations,
 
         # Pipeline outputs
         "generated_answer": answer_str,
         "retrieved_ids":    retrieved_ids,
-        "citations":        citations,
+        "citations":        generated_cits,
         "retrieved_count":  result.get("retrieved", 0),
         "final_count":      result.get("final", 0),
 
@@ -230,21 +322,23 @@ def _evaluate_item(
         "latency_s": round(latency, 4),
 
         # Chunk metadata (pass-through from eval item)
-        "chunk_id":        item.get("chunk_id", ""),
-        "chunk_type":      item.get("chunk_type", ""),
-        "chunk_title":     item.get("chunk_title", ""),
-        "metadata":        item.get("metadata", {}),
-        "entities":        item.get("entities", []),
-        "keywords":        item.get("keywords", []),
+        "chunk_id":    item.get("chunk_id", ""),
+        "chunk_type":  item.get("chunk_type", ""),
+        "chunk_title": item.get("chunk_title", ""),
+        "metadata":    item.get("metadata", {}),
+        "entities":    item.get("entities", []),
+        "keywords":    item.get("keywords", []),
     }
 
     return record
 
 
-# ─── MAIN ORCHESTRATOR ────────────────────────────────────────────────────────
+# ============================================================
+# MAIN ORCHESTRATOR
+# ============================================================
 
 def run_bulk_evaluation(
-    eval_file_path: str | Path,
+    eval_file_path,
     vectorstore,
     all_chunks: list,
     slm,
@@ -261,14 +355,16 @@ def run_bulk_evaluation(
         k:               Cut-off rank K for @K retrieval metrics (default 5).
 
     Side-effects:
-        Writes four files to results/:
+        Writes six files to results/:
           <experiment>_results.json
           <experiment>_results.csv
           <experiment>_results.xlsx
           <experiment>_summary.json
+          <experiment>_summary_metrics.json
+          <experiment>_experiment_report.json
 
     CLI output:
-        - Rich progress bar (question count + ETA) — NO answers printed.
+        - Rich progress bar (question count + ETA) -- NO answers printed.
         - Final summary line after completion.
     """
     from rich.progress import (
@@ -282,37 +378,73 @@ def run_bulk_evaluation(
 
     console = Console()
 
-    # ── Load eval file ────────────────────────────────────────────────────────
+    # -- Load eval file -------------------------------------------------------
     try:
         items = _load_eval_file(eval_file_path)
     except (FileNotFoundError, ValueError, json.JSONDecodeError) as e:
-        console.print(f"\n  [bold red]❌ Failed to load eval file:[/bold red] {e}")
+        console.print(f"\n  [bold red]Failed to load eval file:[/bold red] {e}")
         return
 
     total = len(items)
     if total == 0:
-        console.print("\n  [yellow]⚠  Eval file contains no valid questions.[/yellow]")
+        console.print("\n  [yellow]Eval file contains no valid questions.[/yellow]")
         return
 
-    # ── Derive experiment name from filename ──────────────────────────────────
-    stem       = Path(eval_file_path).stem   # e.g. "E3_legal_eval"
+    # -- Derive experiment name from filename ---------------------------------
+    stem       = Path(eval_file_path).stem
     experiment = f"{config.EXPERIMENT_MODE}_{stem}"
 
-    # ── Output directory ──────────────────────────────────────────────────────
+    # -- Output directory -----------------------------------------------------
     results_dir = Path(__file__).resolve().parent.parent / "results"
     results_dir.mkdir(parents=True, exist_ok=True)
 
     console.print(
-        f"\n  [bold cyan]🧪 Bulk Evaluation[/bold cyan]  "
+        f"\n  [bold cyan]Bulk Evaluation[/bold cyan]  "
         f"[dim]Experiment: {config.EXPERIMENT_MODE}  |  "
         f"Questions: {total}  |  K={k}[/dim]"
     )
-    console.print(f"  [dim]Output → results/{experiment}_results.*[/dim]\n")
+    console.print(f"  [dim]Output -> results/{experiment}_results.*[/dim]\n")
 
-    per_question_results: list[dict] = []
-    errors: list[dict] = []
+    # -- Benchmark validation (Section 8) -------------------------------------
+    try:
+        from evaluation.benchmark_validator import validate_benchmark
+        bv_report = validate_benchmark(
+            benchmark_path = eval_file_path,
+            results_dir    = results_dir,
+        )
+        invalid_ct  = bv_report.get("invalid_items", 0)
+        total_ct    = bv_report.get("total_items", 0)
+        impact      = bv_report.get("metric_impact_summary", {})
+        console.print("  [bold]Benchmark Validation:[/bold]")
+        console.print(
+            f"    Items: {total_ct} total | "
+            f"[{'red' if invalid_ct else 'green'}]{invalid_ct} invalid[/{'red' if invalid_ct else 'green'}]"
+        )
+        console.print(
+            f"    Retrieval metrics at risk : "
+            f"{impact.get('retrieval_metrics_at_risk', '?')} items (missing supporting_chunks)"
+        )
+        console.print(
+            f"    Citation metrics at risk  : "
+            f"{impact.get('citation_metrics_at_risk', '?')} items (missing gold_citations)"
+        )
+        console.print(
+            f"    OCR metrics at risk       : "
+            f"{impact.get('ocr_metrics_at_risk', '?')} items (missing ocr_reference_text)"
+        )
+        console.print()
+    except Exception as e:
+        logger.warning("Benchmark validation failed (non-critical): %s", e)
 
-    # ── Progress bar ──────────────────────────────────────────────────────────
+    # -- Initialise evaluation model manager (triggers cache discovery) -------
+    from evaluation.model_manager import EvalModelManager
+    eval_manager = EvalModelManager()
+    eval_manager.print_model_status(console=console)
+
+    per_question_results: list = []
+    errors: list = []
+
+    # -- Progress bar ---------------------------------------------------------
     with Progress(
         TextColumn("  [bold green]{task.description}[/bold green]"),
         BarColumn(bar_width=40),
@@ -327,9 +459,9 @@ def run_bulk_evaluation(
         task = progress.add_task("Evaluating", total=total)
 
         for idx, item in enumerate(items, 1):
-            question = item.get("question", "").strip()
+            question = _get_question(item)
 
-            # ── Run RAG pipeline as black box ──────────────────────────────
+            # -- Run RAG pipeline as black box --------------------------------
             t0 = time.perf_counter()
             try:
                 result = run_rag(
@@ -340,9 +472,8 @@ def run_bulk_evaluation(
                 )
             except Exception as e:
                 latency = time.perf_counter() - t0
-                logger.error(f"[Q{idx}] RAG pipeline error: {e}")
+                logger.error("[Q%d] RAG pipeline error: %s", idx, e)
                 errors.append({"index": idx, "question": question, "error": str(e)})
-                # Record a null result so downstream metrics still run with empty values
                 result = {
                     "question": question, "answer": "",
                     "sources": [], "retrieved": 0, "final": 0,
@@ -350,21 +481,21 @@ def run_bulk_evaluation(
 
             latency = time.perf_counter() - t0
 
-            # ── Compute metrics ────────────────────────────────────────────
+            # -- Compute metrics ----------------------------------------------
             try:
                 record = _evaluate_item(item, result, latency, k=k)
             except Exception as e:
-                logger.error(f"[Q{idx}] Metric computation error: {e}")
+                logger.error("[Q%d] Metric computation error: %s", idx, e)
                 record = {
-                    "question": question,
-                    "error":    str(e),
+                    "question":  question,
+                    "error":     str(e),
                     "latency_s": round(latency, 4),
                 }
 
             per_question_results.append(record)
             progress.advance(task)
 
-    # ── Write all output files ────────────────────────────────────────────────
+    # -- Write all output files -----------------------------------------------
     console.print("\n  [dim]Writing results...[/dim]")
     try:
         summary = write_results(
@@ -373,11 +504,43 @@ def run_bulk_evaluation(
             results_dir          = results_dir,
         )
     except Exception as e:
-        console.print(f"\n  [bold red]❌ Failed to write results:[/bold red] {e}")
+        console.print(f"\n  [bold red]Failed to write results:[/bold red] {e}")
         logger.exception("write_results failed")
         return
 
-    # ── Final summary ─────────────────────────────────────────────────────────
+    # -- Write evaluation environment log -------------------------------------
+    try:
+        env_log_path = eval_manager.write_environment_log(results_dir, experiment)
+        logger.info("Evaluation environment log written -> %s", env_log_path)
+    except Exception as e:
+        logger.warning("Failed to write evaluation_environment.json: %s", e)
+
+    # -- Result validation (Section 9) ----------------------------------------
+    validation_report: dict = {}
+    try:
+        from evaluation.result_validator import validate_results
+        validation_report = validate_results(
+            per_question_results = per_question_results,
+            results_dir          = results_dir,
+            experiment           = experiment,
+        )
+        rv_status  = validation_report.get("results_validation_status", "unknown")
+        rv_anomaly = validation_report.get("anomaly_counts", {})
+        console.print("\n  [bold]Result Validation:[/bold]")
+        if rv_status == "passed":
+            console.print("    [green]All results passed consistency checks.[/green]")
+        else:
+            console.print(
+                f"    [yellow]Status: {rv_status}[/yellow]  "
+                f"| EBCS>1: {rv_anomaly.get('ebcs_exceeds_1', 0)} "
+                f"| NaN: {rv_anomaly.get('nan_value', 0)} "
+                f"| Negative: {rv_anomaly.get('negative_score', 0)} "
+                f"| Missing fields: {rv_anomaly.get('missing_required_field', 0)}"
+            )
+    except Exception as e:
+        logger.warning("Result validation failed (non-critical): %s", e)
+
+    # -- Final summary --------------------------------------------------------
     agg   = summary.get("aggregate_metrics", {})
     f1    = agg.get("answer__token_f1__f1",     {}).get("mean")
     p_at_k = agg.get("retrieval__precision_at_k", {}).get("mean")
@@ -385,7 +548,7 @@ def run_bulk_evaluation(
     ebcs  = agg.get("reliability__ebcs",        {}).get("mean")
 
     console.print(
-        f"\n  [bold green]✅ Evaluation complete[/bold green]  "
+        f"\n  [bold green]Evaluation complete[/bold green]  "
         f"[dim]{total} questions | {len(errors)} errors[/dim]"
     )
     console.print(f"\n  [bold]Quick Summary:[/bold]")
@@ -393,14 +556,19 @@ def run_bulk_evaluation(
     console.print(f"    Precision@{k} (mean): {p_at_k:.4f}" if p_at_k is not None else f"    Precision@{k} (mean): N/A")
     console.print(f"    EBCS (mean)        : {ebcs:.4f}"  if ebcs  is not None else "    EBCS (mean)        : N/A")
     console.print(f"    Latency (mean)     : {lat:.2f}s"  if lat   is not None else "    Latency (mean)     : N/A")
-    console.print(f"\n  [dim]📁 Results saved to:[/dim]")
+    console.print(f"\n  [dim]Results saved to:[/dim]")
     console.print(f"    results/{experiment}_results.json")
     console.print(f"    results/{experiment}_results.csv")
     console.print(f"    results/{experiment}_results.xlsx")
     console.print(f"    results/{experiment}_summary.json")
+    console.print(f"    results/{experiment}_summary_metrics.json")
+    console.print(f"    results/{experiment}_experiment_report.json")
+    console.print(f"    results/{experiment}_evaluation_environment.json")
+    console.print(f"    results/{Path(eval_file_path).stem}_benchmark_validation.json")
+    console.print(f"    results/{experiment}_results_validation.json")
 
     if errors:
         console.print(
-            f"\n  [yellow]⚠  {len(errors)} question(s) encountered pipeline errors "
-            f"— check logs for details.[/yellow]"
+            f"\n  [yellow]{len(errors)} question(s) encountered pipeline errors "
+            f"-- check logs for details.[/yellow]"
         )

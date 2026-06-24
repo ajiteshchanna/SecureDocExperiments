@@ -1,275 +1,423 @@
 """
-SecureDocAI — Reliability Metrics
+SecureDocAI -- Reliability Metrics (v2 -- Publication-Ready)
 Computes Faithfulness, Citation Accuracy, Sr, Sc, Ss, and EBCS.
 
-All metrics reason over retrieved context and citations — no external dependencies.
-
-Metric Definitions
-------------------
-Faithfulness Score (0–2):
-    Heuristic relevance of the answer to the retrieved context.
-    0 = no overlap, 1 = partial overlap, 2 = strong overlap.
+Metric Definitions (v2)
+-----------------------
+Faithfulness Score (0.0-1.0):
+    Offline-safe hierarchy via EvalModelManager:
+      1. NLI entailment: cross-encoder/nli-deberta-v3-base  (local cache)
+      2. NLI entailment: microsoft/deberta-v3-base-mnli      (local cache)
+      3. cosine_similarity(all-MiniLM-L6-v2)                (always available)
+    Never returns None unless answer or context is empty.
 
 Citation Accuracy:
-    Fraction of cited sources that appear in ground-truth supporting_chunks.
-    Measures whether the system cites the right sources.
+    Fraction of gold_citations (from benchmark) that are covered by the
+    generated citations.  Returns None when no gold citations exist.
 
-Sr (Source Recall):
-    Fraction of ground-truth relevant sources that appear in retrieved chunks.
-    Measures retrieval completeness for sources.
+Sr -- Retrieval Relevance Score (0.0-1.0):
+    Average min-max normalised retrieval score of the final retrieved chunks.
+    Derived from sources[].score in the pipeline result.
 
-Sc (Source Coverage):
-    Fraction of retrieved sources that are cited in the answer.
-    Measures how well the system utilises what it retrieved.
+Sc -- Context Coverage Score (0.0-1.0):
+    Offline-safe hierarchy via EvalModelManager:
+      1. BERTScore F1 (answer vs. combined context)
+      2. cosine_similarity(all-MiniLM-L6-v2)   (always available)
+    Never returns None unless answer or context is empty.
 
-Ss (Source Score):
-    Harmonic mean of Sr and Sc — balanced source utilisation score.
+Ss -- Source Consistency Score (0.0-1.0):
+    Average pairwise cosine similarity across retrieved context chunks.
+    Measures agreement / coherence of the evidence set.
 
-EBCS (Evidence-Based Confidence Score):
-    Weighted mean of reranker scores for the cited chunks.
-    Sourced from result["confidence"] when USE_CONFIDENCE=True,
-    otherwise derived from the citation score list.
+EBCS -- Evidence-Based Confidence Score (0.0-1.0):
+    EBCS = 0.5 * Sr + 0.3 * Sc + 0.2 * Ss
+    Returns None and logs a warning when any component is unavailable.
+    Because Sc now always returns a value, EBCS is unavailable only when
+    Sr or Ss are missing (e.g. pipeline returned no retrieval scores / < 2 chunks).
 
 Functions
 ---------
-faithfulness_score(answer, context_chunks)        -> int (0|1|2)
-citation_accuracy(cited_sources, supporting)       -> float | None
-source_recall(retrieved_sources, supporting)       -> float | None
-source_coverage(cited_sources, retrieved_sources)  -> float | None
-source_score(sr, sc)                               -> float | None
-ebcs_from_result(result_dict)                      -> float | None
-compute_reliability_metrics(answer, citations, retrieved_ids,
-                            supporting_chunks, context, result_dict) -> dict
+faithfulness_score(answer, context_chunks)           -> (float | None, dict)
+citation_accuracy(generated_cits, gold_cits)         -> float | None
+retrieval_relevance_score(raw_scores)                -> float | None
+context_coverage_score(answer, context_chunks)       -> (float | None, dict)
+source_consistency_score(context_chunks)             -> float | None
+compute_ebcs(sr, sc, ss)                             -> float | None
+compute_reliability_metrics(answer, generated_cits,
+    raw_scores, gold_citations, context_chunks)      -> dict
 """
 
 from __future__ import annotations
-import re
-import math
 import logging
+import math
 from typing import Optional
 
 logger = logging.getLogger(__name__)
 
 
-# ─── NORMALISATION HELPERS ────────────────────────────────────────────────────
+# ============================================================
+# FAITHFULNESS SCORE  (NLI-based with offline fallback, 0.0 - 1.0)
+# ============================================================
 
-def _normalise(text: str) -> str:
-    """Lower-case and collapse whitespace."""
-    return re.sub(r"\s+", " ", str(text).lower()).strip()
-
-
-def _token_set(text: str) -> set[str]:
-    """Return the set of unique lowercase words in text."""
-    return set(_normalise(text).split())
-
-
-def _to_source_set(items) -> set:
-    """Normalise a list of source identifiers to a lowercase frozenset."""
-    return {_normalise(str(x)) for x in (items or [])}
-
-
-# ─── FAITHFULNESS SCORE (0–2) ─────────────────────────────────────────────────
-
-def faithfulness_score(answer: str, context_chunks: list[str]) -> int:
+def faithfulness_score(
+    answer: str,
+    context_chunks: list,
+) -> tuple:
     """
-    Heuristic faithfulness of the answer w.r.t. retrieved context.
+    Offline-safe faithfulness of the generated answer w.r.t. retrieved context.
 
-    Strategy: measure token overlap between the answer and the concatenated
-    context text.
+    Delegates to EvalModelManager which implements the full fallback hierarchy:
+      1. cross-encoder/nli-deberta-v3-base  (local cache, NLI entailment)
+      2. microsoft/deberta-v3-base-mnli      (local cache, NLI entailment)
+      3. cosine_similarity(all-MiniLM-L6-v2) (always available in SecureDocAI)
 
-      overlap_ratio = |answer_tokens ∩ context_tokens| / |answer_tokens|
+    Logs a WARNING for every fallback step (no silent failures).
 
-    Thresholds (chosen to reflect SQuAD-style overlap intuition):
-      ≥ 0.50 → 2  (strong grounding)
-      ≥ 0.20 → 1  (partial grounding)
-      < 0.20 → 0  (weak / hallucinated)
-
-    Returns 0 when answer or context is empty.
+    Returns
+    -------
+    (score, metadata)
+        score    : float in [0, 1], or None when answer/context empty.
+        metadata : dict with 'metric_type' and 'model_used' keys.
     """
     if not answer or not context_chunks:
-        return 0
+        return None, {"metric_type": "nli_entailment", "model_used": "none_empty_input"}
 
-    context_text   = " ".join(str(c) for c in context_chunks)
-    answer_tokens  = _token_set(answer)
-    context_tokens = _token_set(context_text)
+    context_text = " ".join(str(c) for c in context_chunks if c)
+    if not context_text.strip():
+        return None, {"metric_type": "nli_entailment", "model_used": "none_empty_input"}
 
-    if not answer_tokens:
-        return 0
-
-    common         = answer_tokens & context_tokens
-    overlap_ratio  = len(common) / len(answer_tokens)
-
-    if overlap_ratio >= 0.50:
-        return 2
-    elif overlap_ratio >= 0.20:
-        return 1
-    return 0
+    from evaluation.model_manager import get_manager  # type: ignore
+    return get_manager().faithfulness_score(answer, context_text)
 
 
-# ─── CITATION ACCURACY ────────────────────────────────────────────────────────
+# ============================================================
+# CITATION ACCURACY  (0.0 - 1.0 or None)
+# ============================================================
+
+def _normalise_citation(cit: dict) -> str:
+    """
+    Normalise a citation dict to a canonical string for comparison.
+    Handles {document, page} (gold) and {source, page} (generated).
+    """
+    doc = str(
+        cit.get("document", "") or
+        cit.get("source", "") or
+        cit.get("doc", "")
+    ).strip().lower()
+    page = str(cit.get("page", "")).strip()
+    return f"{doc}::{page}" if page else doc
+
 
 def citation_accuracy(
-    cited_sources: list[str],
-    supporting_chunks: list[str],
+    generated_citations: list,
+    gold_citations: list,
 ) -> Optional[float]:
     """
-    Fraction of cited sources that appear in ground-truth supporting chunks.
+    Fraction of gold citations covered by the generated citations.
 
-    citation_accuracy = |cited ∩ supporting| / |cited|
+    citation_accuracy = |gold_set intersect generated_set| / |gold_set|
 
-    Returns None when cited_sources is empty (system cited nothing).
+    Returns None when gold_citations is empty or absent (no ground truth).
+    Returns 0.0 when gold exists but none are matched.
+
+    Args:
+        generated_citations: List of citation dicts from the pipeline
+                             (each has at least 'source' and 'page').
+        gold_citations:      List of gold citation dicts from the benchmark
+                             (each has 'document' and 'page').
     """
-    if not cited_sources:
+    if not gold_citations:
         return None
-    cited_set = _to_source_set(cited_sources)
-    supp_set  = _to_source_set(supporting_chunks)
-    hits = len(cited_set & supp_set)
-    return round(hits / len(cited_set), 6)
+
+    gold_set = {_normalise_citation(c) for c in gold_citations}
+    gen_set  = {_normalise_citation(c) for c in (generated_citations or [])}
+
+    hits = len(gold_set & gen_set)
+    return round(hits / len(gold_set), 6)
 
 
-# ─── SOURCE RECALL (Sr) ───────────────────────────────────────────────────────
+# ============================================================
+# Sr -- RETRIEVAL RELEVANCE SCORE  (0.0 - 1.0 or None)
+# ============================================================
 
-def source_recall(
-    retrieved_sources: list[str],
-    supporting_chunks: list[str],
-) -> Optional[float]:
+def retrieval_relevance_score(raw_scores: list) -> Optional[float]:
     """
-    Fraction of ground-truth relevant sources that appear in retrieved chunks.
+    Average min-max normalised retrieval score of the final retrieved chunks.
 
-    Sr = |retrieved ∩ supporting| / |supporting|
+    Args:
+        raw_scores: List of float scores from sources[].score.
 
-    Returns None when supporting_chunks is empty (no ground truth).
+    Returns:
+        Normalised mean score in [0, 1], or None if no scores available.
     """
-    if not supporting_chunks:
+    if not raw_scores:
         return None
-    ret_set  = _to_source_set(retrieved_sources)
-    supp_set = _to_source_set(supporting_chunks)
-    hits = len(ret_set & supp_set)
-    return round(hits / len(supp_set), 6)
 
-
-# ─── SOURCE COVERAGE (Sc) ─────────────────────────────────────────────────────
-
-def source_coverage(
-    cited_sources: list[str],
-    retrieved_sources: list[str],
-) -> Optional[float]:
-    """
-    Fraction of retrieved sources that are cited in the answer.
-
-    Sc = |cited ∩ retrieved| / |retrieved|
-
-    Returns None when retrieved_sources is empty.
-    """
-    if not retrieved_sources:
+    try:
+        scores = [float(s) for s in raw_scores if s is not None]
+    except (TypeError, ValueError):
         return None
-    cited_set = _to_source_set(cited_sources)
-    ret_set   = _to_source_set(retrieved_sources)
-    hits = len(cited_set & ret_set)
-    return round(hits / len(ret_set), 6)
+
+    if not scores:
+        return None
+
+    if len(scores) == 1:
+        # Single score: clamp to [0,1]
+        return round(min(max(float(scores[0]), 0.0), 1.0), 6)
+
+    min_s = min(scores)
+    max_s = max(scores)
+
+    if abs(max_s - min_s) < 1e-12:
+        # All scores identical -- normalise to 1.0 if positive, else 0.0
+        return 1.0 if min_s > 0 else 0.0
+
+    normalised = [(s - min_s) / (max_s - min_s) for s in scores]
+    return round(sum(normalised) / len(normalised), 6)
 
 
-# ─── SOURCE SCORE (Ss) ────────────────────────────────────────────────────────
+# ============================================================
+# Sc -- CONTEXT COVERAGE SCORE  (offline-safe, 0.0 - 1.0)
+# ============================================================
 
-def source_score(
+def context_coverage_score(
+    answer: str,
+    context_chunks: list,
+) -> tuple:
+    """
+    Context Coverage Score (Sc) — offline-safe via EvalModelManager.
+
+    Delegates to EvalModelManager.bert_score_f1() which implements:
+      1. BERTScore F1 (distilbert-base-uncased, local cache)
+      2. BERTScore F1 (bert-base-uncased, local cache)
+      3. cosine_similarity(all-MiniLM-L6-v2)  (always available in SecureDocAI)
+
+    Measures how much of the answer is grounded in the retrieved context.
+
+    Returns
+    -------
+    (score, metadata)
+        score    : float in [0, 1], or None when answer/context empty.
+        metadata : dict with 'metric_type' and 'model_used' keys.
+    """
+    if not answer or not context_chunks:
+        return None, {"metric_type": "bertscore", "model_used": "none_empty_input"}
+
+    combined_context = " ".join(str(c) for c in context_chunks if c)
+    if not combined_context.strip():
+        return None, {"metric_type": "bertscore", "model_used": "none_empty_input"}
+
+    from evaluation.model_manager import get_manager  # type: ignore
+    score, meta = get_manager().bert_score_f1(answer, combined_context)
+    # BERTScore can be slightly negative for very dissimilar texts; clamp to 0
+    if score is not None:
+        score = round(max(score, 0.0), 6)
+    return score, meta
+
+
+# ============================================================
+# Ss -- SOURCE CONSISTENCY SCORE  (pairwise similarity, 0.0 - 1.0 or None)
+# ============================================================
+
+def source_consistency_score(context_chunks: list) -> Optional[float]:
+    """
+    Average pairwise cosine similarity across retrieved context chunks.
+
+    Uses EvalModelManager's shared embedder (backed by backend.embeddings)
+    to embed each chunk, then computes the mean of all pairwise cosine
+    similarities. Normalised to [0, 1].
+
+    Returns None when:
+      - Fewer than 2 chunks available
+      - Embedding model unavailable
+      - Any runtime error
+    """
+    if not context_chunks or len(context_chunks) < 2:
+        return None
+
+    valid_chunks = [str(c).strip() for c in context_chunks if c and str(c).strip()]
+    if len(valid_chunks) < 2:
+        return None
+
+    try:
+        import numpy as np  # type: ignore
+
+        from evaluation.model_manager import get_manager  # type: ignore
+        manager = get_manager()
+
+        # Truncate chunks to avoid OOM
+        MAX_CHARS = 512
+        truncated = [c[:MAX_CHARS] for c in valid_chunks]
+        embeddings_list = manager._get_text_embeddings(truncated)
+        embeddings = np.array(embeddings_list, dtype=float)
+
+        # L2-normalise (HuggingFaceEmbeddings normalises by default, but ensure)
+        norms = np.linalg.norm(embeddings, axis=1, keepdims=True)
+        norms = np.where(norms < 1e-10, 1.0, norms)
+        embeddings = embeddings / norms
+
+        # Pairwise cosine similarity (L2-normalised -> dot product)
+        n = len(embeddings)
+        sims = []
+        for i in range(n):
+            for j in range(i + 1, n):
+                sim = float(np.dot(embeddings[i], embeddings[j]))
+                sims.append(sim)
+
+        if not sims:
+            return None
+
+        avg_sim = sum(sims) / len(sims)
+        # Cosine similarity is in [-1, 1]; shift to [0, 1]
+        normalised = (avg_sim + 1.0) / 2.0
+        return round(min(max(normalised, 0.0), 1.0), 6)
+
+    except ImportError:
+        logger.warning(
+            "numpy not installed -- Ss (source consistency) skipped."
+        )
+        return None
+    except Exception as e:
+        logger.warning("Source consistency score failed: %s", e)
+        return None
+
+
+# ============================================================
+# EBCS -- Evidence-Based Confidence Score  (0.0 - 1.0 or None)
+# ============================================================
+
+def compute_ebcs(
     sr: Optional[float],
     sc: Optional[float],
-) -> Optional[float]:
+    ss: Optional[float],
+) -> tuple:
     """
-    Harmonic mean of Source Recall (Sr) and Source Coverage (Sc).
+    Evidence-Based Confidence Score with strict validation.
 
-    Ss = 2 * Sr * Sc / (Sr + Sc)
+    EBCS = 0.5 * Sr + 0.3 * Sc + 0.2 * Ss
 
-    Returns None when either input is None or the denominator is zero.
+    Validation:
+      - Asserts each component is within [0, 1] before computation.
+      - Clamps the final value to [0, 1] as a safety net.
+      - Returns a (value, status) tuple for full research traceability.
+
+    Requirements:
+      - All three components must be non-None.
+      - Returns (None, "missing_component") when any component is unavailable.
+
+    Returns
+    -------
+    (ebcs_value, ebcs_validation_status)
+        ebcs_value             : float in [0, 1] or None
+        ebcs_validation_status : str  one of:
+                                   "valid"             -- computed cleanly, no clamping needed
+                                   "clamped"           -- result was outside [0,1], clamped
+                                   "missing_component" -- one or more inputs are None
     """
-    if sr is None or sc is None:
-        return None
-    denom = sr + sc
-    if denom < 1e-12:
-        return 0.0
-    return round(2 * sr * sc / denom, 6)
+    if sr is None or sc is None or ss is None:
+        missing = [name for name, val in [("Sr", sr), ("Sc", sc), ("Ss", ss)] if val is None]
+        logger.debug(
+            "EBCS cannot be computed -- missing components: %s",
+            ", ".join(missing),
+        )
+        return None, "missing_component"
+
+    try:
+        sr_f = float(sr)
+        sc_f = float(sc)
+        ss_f = float(ss)
+    except (TypeError, ValueError) as e:
+        logger.warning("EBCS computation error (type conversion): %s", e)
+        return None, "missing_component"
+
+    # Strict component-level bounds assertion
+    for name, val in [("Sr", sr_f), ("Sc", sc_f), ("Ss", ss_f)]:
+        if not (0.0 <= val <= 1.0):
+            logger.warning(
+                "EBCS component %s = %.6f is outside [0, 1]. "
+                "Clamping component before EBCS computation.",
+                name, val,
+            )
+
+    # Clamp components defensively to [0, 1]
+    sr_f = min(max(sr_f, 0.0), 1.0)
+    sc_f = min(max(sc_f, 0.0), 1.0)
+    ss_f = min(max(ss_f, 0.0), 1.0)
+
+    ebcs_raw = 0.5 * sr_f + 0.3 * sc_f + 0.2 * ss_f
+    ebcs_clamped = min(max(ebcs_raw, 0.0), 1.0)
+
+    # Determine validation status
+    if abs(ebcs_clamped - ebcs_raw) > 1e-9:
+        status = "clamped"
+        logger.warning(
+            "EBCS raw value %.6f was outside [0, 1] and was clamped to %.6f.",
+            ebcs_raw, ebcs_clamped,
+        )
+    else:
+        status = "valid"
+
+    return round(ebcs_clamped, 6), status
 
 
-# ─── EBCS ─────────────────────────────────────────────────────────────────────
-
-def ebcs_from_result(result_dict: dict) -> Optional[float]:
-    """
-    Evidence-Based Confidence Score.
-
-    Priority:
-      1. Use ``result["confidence"]`` (already computed by rag_pipeline EBCS
-         stage, range [0, 1]) when present.
-      2. Fall back to mean of citation scores from ``result["sources"]``.
-      3. Return None when no score data is available.
-    """
-    # Priority 1: pipeline-computed confidence
-    conf = result_dict.get("confidence")
-    if conf is not None:
-        try:
-            return round(float(conf), 6)
-        except (TypeError, ValueError):
-            pass
-
-    # Priority 2: mean of citation scores
-    sources = result_dict.get("sources", [])
-    scores  = []
-    for s in sources:
-        sc = s.get("score")
-        if sc is not None:
-            try:
-                scores.append(float(sc))
-            except (TypeError, ValueError):
-                pass
-
-    if scores:
-        return round(sum(scores) / len(scores), 6)
-
-    return None
-
-
-# ─── AGGREGATE ENTRY POINT ────────────────────────────────────────────────────
+# ============================================================
+# AGGREGATE ENTRY POINT
+# ============================================================
 
 def compute_reliability_metrics(
     answer: str,
-    citations: list[dict],
-    retrieved_ids: list[str],
-    supporting_chunks: list[str],
-    context_chunks: list[str],
-    result_dict: dict,
+    generated_citations: list,
+    raw_scores: list,
+    gold_citations: list,
+    context_chunks: list,
 ) -> dict:
     """
     Compute all reliability metrics for a single evaluation item.
 
     Args:
-        answer:             Model-generated answer string.
-        citations:          List of citation dicts from run_rag() result["sources"].
-                            Each dict has at least ``source`` and optionally ``score``.
-        retrieved_ids:      Ordered list of retrieved chunk IDs / source strings.
-        supporting_chunks:  Ground-truth relevant chunk IDs from eval JSON.
-        context_chunks:     List of context chunk text strings used in generation.
-        result_dict:        Full result dict from run_rag() — used for EBCS.
+        answer:               Model-generated answer string.
+        generated_citations:  List of citation dicts from run_rag() result["sources"].
+                              Each dict has at least "source" and optionally "page".
+        raw_scores:           List of float scores from sources[].score (retrieval scores).
+        gold_citations:       List of gold citation dicts from the benchmark item.
+                              Each dict has "document" and "page". Empty list -> None.
+        context_chunks:       List of context chunk text strings used in generation.
 
     Returns:
         Dict with keys:
-          faithfulness_score  int   0 | 1 | 2
-          citation_accuracy   float | None
-          sr                  float | None
-          sc                  float | None
-          ss                  float | None
-          ebcs                float | None
+          faithfulness_score        float | None  NLI/semantic score [0,1]; None only if inputs empty
+          faithfulness_method       str           provenance: model used or "semantic_similarity_fallback"
+          citation_accuracy         float | None  gold citation recall [0,1]
+          citation_status           str           "computed" or "missing_gold_citations"
+          sr                        float | None  retrieval relevance score [0,1]
+          sc                        float | None  context coverage [0,1]; None only if inputs empty
+          sc_method                 str           provenance: model used or "semantic_similarity_fallback"
+          ss                        float | None  source consistency (pairwise sim) [0,1]
+          ebcs                      float | None  0.5*Sr + 0.3*Sc + 0.2*Ss [0,1]
+          ebcs_validation_status    str           "valid", "clamped", or "missing_component"
     """
-    # Extract cited source strings from citation list
-    cited_sources = [c.get("source", "") for c in (citations or [])]
+    sr = retrieval_relevance_score(raw_scores)
 
-    sr = source_recall(retrieved_ids, supporting_chunks)
-    sc = source_coverage(cited_sources, retrieved_ids)
-    ss = source_score(sr, sc)
+    sc_val, sc_meta    = context_coverage_score(answer, context_chunks)
+    faith_val, f_meta  = faithfulness_score(answer, context_chunks)
+    ss                 = source_consistency_score(context_chunks)
+
+    # Citation accuracy with explicit status
+    cit_acc = citation_accuracy(generated_citations, gold_citations)
+    cit_status = "computed" if gold_citations else "missing_gold_citations"
+
+    # EBCS with strict validation (returns (value, status) tuple)
+    ebcs_val, ebcs_status = compute_ebcs(sr, sc_val, ss)
 
     return {
-        "faithfulness_score": faithfulness_score(answer, context_chunks),
-        "citation_accuracy":  citation_accuracy(cited_sources, supporting_chunks),
-        "sr":                 sr,
-        "sc":                 sc,
-        "ss":                 ss,
-        "ebcs":               ebcs_from_result(result_dict),
+        "faithfulness_score":     faith_val,
+        "faithfulness_method":    f_meta.get("model_used", ""),
+        "citation_accuracy":      cit_acc,
+        "citation_status":        cit_status,
+        "sr":                     sr,
+        "sc":                     sc_val,
+        "sc_method":              sc_meta.get("model_used", ""),
+        "ss":                     ss,
+        "ebcs":                   ebcs_val,
+        "ebcs_validation_status": ebcs_status,
     }

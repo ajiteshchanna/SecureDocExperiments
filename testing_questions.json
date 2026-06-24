@@ -1,0 +1,3077 @@
+{
+  "benchmark_questions": [
+    {
+      "question_id": "Q_001",
+      "document_id": "DOC-NITI-AR-2025-26",
+      "question_type": "Fact Retrieval",
+      "question": "Who was appointed as a full-time Member of NITI Aayog with effect from 26th March 2025, and whose tenure as Chief Executive Officer was extended?",
+      "ground_truth_answer": "Shri Rajiv Gauba was appointed as a full-time Member with effect from 26th March 2025. The tenure of Shri B V R Subrahmanyam as Chief Executive Officer was extended for a period of one year beyond 24th February 2025.",
+      "source_section": "Section 1 (NITI AAYOG: FRAMEWORK) -> APPOINTMENTS",
+      "difficulty": "Easy",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "26",
+        "2025,",
+        "2025.",
+        "24",
+        "1",
+        "Member",
+        "NITI Aayog",
+        "March",
+        "Chief Executive Officer",
+        "Shri Rajiv Gauba"
+      ],
+      "evidence_type": "Text",
+      "evaluation_tags": [
+        "retrieval",
+        "factoid"
+      ]
+    },
+    {
+      "question_id": "Q_002",
+      "document_id": "DOC-NITI-AR-2025-26",
+      "question_type": "Section Retrieval",
+      "question": "Under which section and specific heading are the initiatives related to Carbon Capture, Utilisation & Storage (CCUS) discussed?",
+      "ground_truth_answer": "The details are discussed under Section 4: SECTORAL ACHIEVEMENTS, specifically under the heading \"GREEN TRANSITION, ENERGY, CLIMATE & ENVIRONMENT\".",
+      "source_section": "Section 4 -> GREEN TRANSITION, ENERGY, CLIMATE & ENVIRONMENT",
+      "difficulty": "Easy",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "GREEN TRANSITION, ENERGY, CLIMATE & ENVIRONMENT",
+        "4",
+        "Carbon Capture",
+        "Utilisation",
+        "Storage",
+        "CCUS",
+        "Section",
+        "SECTORAL ACHIEVEMENTS",
+        "GREEN TRANSITION",
+        "ENERGY"
+      ],
+      "evidence_type": "Text",
+      "evaluation_tags": [
+        "retrieval",
+        "section_lookup"
+      ]
+    },
+    {
+      "question_id": "Q_003",
+      "document_id": "DOC-NITI-AR-2025-26",
+      "question_type": "Reasoning",
+      "question": "Why did NITI Aayog establish the NITI Frontier Tech Hub (NITI-FTH), and how does the Frontier Tech Repository support its objectives?",
+      "ground_truth_answer": "NITI-FTH was established in 2024 to anticipate emerging technologies and chart India's strategic course in frontier tech. The Frontier Tech Repository supports this by acting as a living knowledge commons that documents how frontier technologies are transforming lives and livelihoods, enabling continuous expansion through contributions from states, startups, and partners.",
+      "source_section": "Section 4 -> INFORMATION TECHNOLOGY AND TELECOMMUNICATIONS",
+      "difficulty": "Medium",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "2024",
+        "4",
+        "NITI Aayog",
+        "NITI Frontier Tech Hub",
+        "NITI-FTH",
+        "Frontier Tech Repository",
+        "India",
+        "The Frontier Tech Repository",
+        "Section",
+        "INFORMATION TECHNOLOGY AND TELECOMMUNICATIONS"
+      ],
+      "evidence_type": "Multi-Section",
+      "evaluation_tags": [
+        "reasoning",
+        "grounded_qa"
+      ]
+    },
+    {
+      "question_id": "Q_004",
+      "document_id": "DOC-NITI-AR-2025-26",
+      "question_type": "Table/Image/Chart Understanding",
+      "question": "Based on the table \"SECTOR-WISE NUMBER AND COSTS OF EFC/PIB PROPOSALS APPRAISED IN PFPA\", which sector had the highest number of proposals appraised between 1st April 2025 to 31st December 2025, and what was its total cost?",
+      "ground_truth_answer": "The Transport sector had the highest number of proposals appraised (65 proposals), with a total cost of ₹2,727,449 Crore (61.35%).",
+      "source_section": "Annexure 1 -> SECTOR-WISE NUMBER AND COSTS OF EFC/PIB PROPOSALS APPRAISED IN PFPA",
+      "difficulty": "Medium",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "SECTOR-WISE NUMBER AND COSTS OF EFC/PIB PROPOSALS APPRAISED IN PFPA",
+        "1",
+        "2025",
+        "31",
+        "2025,",
+        "65",
+        "₹2,727,449",
+        "61.35%",
+        "Based",
+        "SECTOR-WISE NUMBER AND COSTS OF"
+      ],
+      "evidence_type": "Table",
+      "evaluation_tags": [
+        "table_understanding"
+      ]
+    },
+    {
+      "question_id": "Q_005",
+      "document_id": "DOC-NITI-AR-2025-26",
+      "question_type": "Multi-Hop Reasoning",
+      "question": "How does the Aspirational Blocks Programme (ABP) build upon the Aspirational Districts Programme (ADP), and what specific initiative was launched between July and September 2024 to accelerate their key performance indicators?",
+      "ground_truth_answer": "The ABP builds upon the ADP by targeting 513 blocks across 27 States and 4 UTs to improve governance and quality of life at a more localized level, measuring progress across 40 indicators. To accelerate this, the \"Sampoornata Abhiyan\" initiative was launched between July and September 2024 to achieve saturation in six critical Key Performance Indicators (KPIs) in a time-bound manner.",
+      "source_section": "Section 2 -> NITI FOR STATES -> ASPIRATIONAL BLOCKS PROGRAMME",
+      "difficulty": "Hard",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "Sampoornata Abhiyan",
+        "2024",
+        "513",
+        "27",
+        "4",
+        "40",
+        "2",
+        "Aspirational Blocks Programme",
+        "ABP",
+        "Aspirational Districts Programme"
+      ],
+      "evidence_type": "Multi-Section",
+      "evaluation_tags": [
+        "multi_hop",
+        "reasoning",
+        "grounded_qa"
+      ]
+    },
+    {
+      "question_id": "Q_001",
+      "document_id": "DOC-CONST-IND",
+      "question_type": "Fact Retrieval",
+      "question": "What is the minimum age qualification required for a person to be eligible for election as the President of India?",
+      "ground_truth_answer": "Thirty-five years.",
+      "source_section": "Part V -> Chapter I. The Executive -> Article 58(1)(b)",
+      "difficulty": "Easy",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "58",
+        "1",
+        "President",
+        "India",
+        "Thirty-five",
+        "Part V",
+        "Chapter I",
+        "The Executive",
+        "Article"
+      ],
+      "evidence_type": "Text",
+      "evaluation_tags": [
+        "retrieval",
+        "factoid"
+      ]
+    },
+    {
+      "question_id": "Q_002",
+      "document_id": "DOC-CONST-IND",
+      "question_type": "Section Retrieval",
+      "question": "Which Article of the Constitution confers upon the President of India the power to grant pardons, reprieves, respites or remissions of punishment?",
+      "ground_truth_answer": "Article 72.",
+      "source_section": "Part V -> Chapter I. The Executive -> Article 72",
+      "difficulty": "Easy",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "72.",
+        "72",
+        "Which Article",
+        "Constitution",
+        "President",
+        "India",
+        "Article",
+        "Part V",
+        "Chapter I",
+        "The Executive"
+      ],
+      "evidence_type": "Text",
+      "evaluation_tags": [
+        "retrieval",
+        "section_lookup"
+      ]
+    },
+    {
+      "question_id": "Q_003",
+      "document_id": "DOC-CONST-IND",
+      "question_type": "Reasoning",
+      "question": "If an ordinary Bill is passed by the House of the People and transmitted to the Council of States, what are the specific circumstances under which the President may summon a joint sitting of both Houses?",
+      "ground_truth_answer": "The President may summon a joint sitting if: (a) the Bill is rejected by the Council of States; (b) the Houses finally disagree on the amendments to be made; or (c) more than six months elapse from the date of the Bill's reception by the Council of States without the Bill being passed by it.",
+      "source_section": "Part V -> Chapter II. Parliament -> Article 108(1)",
+      "difficulty": "Medium",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "108",
+        "1",
+        "Bill",
+        "House",
+        "People",
+        "Council",
+        "States",
+        "President",
+        "Houses",
+        "The President"
+      ],
+      "evidence_type": "Multi-Section",
+      "evaluation_tags": [
+        "reasoning",
+        "grounded_qa"
+      ]
+    },
+    {
+      "question_id": "Q_004",
+      "document_id": "DOC-CONST-IND",
+      "question_type": "Table/Image/Chart Understanding",
+      "question": "Based on the Table for the allocation of seats in the Council of States, how many seats are allotted to the state of Maharashtra?",
+      "ground_truth_answer": "19 seats.",
+      "source_section": "Fourth Schedule -> Table",
+      "difficulty": "Medium",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "19",
+        "Based",
+        "Table",
+        "Council",
+        "States",
+        "Maharashtra",
+        "Fourth Schedule"
+      ],
+      "evidence_type": "Table",
+      "evaluation_tags": [
+        "table_understanding"
+      ]
+    },
+    {
+      "question_id": "Q_005",
+      "document_id": "DOC-CONST-IND",
+      "question_type": "Multi-Hop Reasoning",
+      "question": "If a Member of the Legislative Assembly of a State submits a written resignation addressed to the Speaker, under what condition must the Speaker refuse to accept it, and who is authorized to perform the duties of the Speaker if the office subsequently becomes vacant?",
+      "ground_truth_answer": "The Speaker shall not accept the resignation if, after making an inquiry or based on information received, they are satisfied that the resignation is not voluntary or genuine. If the office of the Speaker becomes vacant, the duties of the office shall be performed by the Deputy Speaker, or if the Deputy Speaker's office is also vacant, by a member of the Assembly appointed by the Governor for that purpose.",
+      "source_section": "Part VI -> Chapter III. The State Legislature -> Article 190(3) Proviso & Article 180(1)",
+      "difficulty": "Hard",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "190",
+        "3",
+        "180",
+        "1",
+        "Member",
+        "Legislative Assembly",
+        "State",
+        "Speaker",
+        "The Speaker",
+        "Deputy Speaker"
+      ],
+      "evidence_type": "Multi-Section",
+      "evaluation_tags": [
+        "multi_hop",
+        "reasoning",
+        "grounded_qa"
+      ]
+    },
+    {
+      "question_id": "Q_001",
+      "document_id": "DOC-NITI-SESI",
+      "question_type": "Fact Retrieval",
+      "question": "According to the UDISE+ 2024-25 data presented in the report, how many schools and students are there in India's school education system?",
+      "ground_truth_answer": "According to UDISE+ 2024-25, India's school education system has more than 14.71 lakh schools serving nearly 24.69 crore students.",
+      "source_section": "Chapter III -> 3.1 Overview",
+      "difficulty": "Easy",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "2024",
+        "25",
+        "25,",
+        "14.71",
+        "24.69",
+        "3.1",
+        "According",
+        "UDISE",
+        "India",
+        "Chapter III"
+      ],
+      "evidence_type": "Text",
+      "evaluation_tags": [
+        "retrieval",
+        "factoid"
+      ]
+    },
+    {
+      "question_id": "Q_002",
+      "document_id": "DOC-NITI-SESI",
+      "question_type": "Section Retrieval",
+      "question": "Under which specific chapter and subsection are the challenges related to \"Inadequate Integration of Digital Infrastructure in Pedagogy\" discussed?",
+      "ground_truth_answer": "This is discussed under Chapter IV - Challenges and Bottlenecks, subsection 4.1.2 Infrastructure Gaps.",
+      "source_section": "Chapter IV -> 4.1 Systemic Challenges -> 4.1.2 Infrastructure Gaps",
+      "difficulty": "Easy",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "Inadequate Integration of Digital Infrastructure in Pedagogy",
+        "4.1.2",
+        "4.1",
+        "Inadequate Integration",
+        "Digital Infrastructure",
+        "Pedagogy",
+        "Chapter IV",
+        "Challenges",
+        "Bottlenecks",
+        "Infrastructure Gaps"
+      ],
+      "evidence_type": "Text",
+      "evaluation_tags": [
+        "retrieval",
+        "section_lookup"
+      ]
+    },
+    {
+      "question_id": "Q_003",
+      "document_id": "DOC-NITI-SESI",
+      "question_type": "Reasoning",
+      "question": "Why has the total number of schools shown a consistent decline from 2018-19 onwards despite the government's focus on expanding access?",
+      "ground_truth_answer": "The decline is not indicative of reduced access but reflects a consolidation of schooling infrastructure through school rationalisation, merging of under-enrolled institutions, and resource optimisation efforts under schemes like Samagra Shiksha aimed at improving quality, efficiency, and sustainability.",
+      "source_section": "Chapter III -> 3.2 Access -> 3.2.1 School Distribution and Institutional Landscape",
+      "difficulty": "Medium",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "2018",
+        "19",
+        "3.2",
+        "3.2.1",
+        "Samagra Shiksha",
+        "Chapter III",
+        "Access",
+        "School Distribution",
+        "Institutional Landscape"
+      ],
+      "evidence_type": "Multi-Section",
+      "evaluation_tags": [
+        "reasoning",
+        "grounded_qa"
+      ]
+    },
+    {
+      "question_id": "Q_004",
+      "document_id": "DOC-NITI-SESI",
+      "question_type": "Table/Image/Chart Understanding",
+      "question": "Based on \"Table 3.4: Transition Rates in India (2024-25)\", what is the transition rate for girls from Secondary to Higher Secondary (Grades 10 to 11)?",
+      "ground_truth_answer": "The transition rate for girls from Secondary to Higher Secondary (Grades 10 to 11) is 77.9%.",
+      "source_section": "Chapter III -> 3.2.3 Retention and Continuity -> Table 3.4",
+      "difficulty": "Medium",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "Table 3.4: Transition Rates in India (2024-25)",
+        "3.4",
+        "2024",
+        "25",
+        "10",
+        "11",
+        "77.9%",
+        "3.2.3",
+        "Based",
+        "Table"
+      ],
+      "evidence_type": "Table",
+      "evaluation_tags": [
+        "table_understanding"
+      ]
+    },
+    {
+      "question_id": "Q_005",
+      "document_id": "DOC-NITI-SESI",
+      "question_type": "Multi-Hop Reasoning",
+      "question": "In the context of resolving fragmented schooling structures, what policy initiative did Rajasthan implement to address its high percentage of under-enrolled schools, and what type of schools were introduced as a result?",
+      "ground_truth_answer": "Rajasthan implemented the \"School Rationalisation Programme\" to consolidate primary and upper primary schools into larger, better-resourced institutions. As a result, they introduced \"Adarsh Vidyalayas,\" which are composite schools offering Classes 1 to 12 at the Gram Panchayat level to ensure vertical progression and improve retention.",
+      "source_section": "Chapter V -> 5.1 Systemic Recommendations -> 5.1.1 Reform School System and Ensure Structural Continuity -> State Good Practice",
+      "difficulty": "Hard",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "School Rationalisation Programme",
+        "Adarsh Vidyalayas,",
+        "1",
+        "12",
+        "5.1",
+        "5.1.1",
+        "Rajasthan",
+        "Adarsh Vidyalayas",
+        "Classes",
+        "Gram Panchayat"
+      ],
+      "evidence_type": "Multi-Section",
+      "evaluation_tags": [
+        "multi_hop",
+        "reasoning",
+        "grounded_qa"
+      ]
+    },
+    {
+      "question_id": "Q_001",
+      "document_id": "DOC-NITI-SDG-2018",
+      "question_type": "Fact Retrieval",
+      "question": "What is the national target value for 2030 for the percentage of households using clean cooking fuel under SDG 7?",
+      "ground_truth_answer": "100 percent.",
+      "source_section": "SDG 7: Affordable and Clean Energy -> National Indicators Used",
+      "difficulty": "Easy",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "2030",
+        "7",
+        "100",
+        "SDG",
+        "Affordable",
+        "Clean Energy",
+        "National Indicators Used"
+      ],
+      "evidence_type": "Text",
+      "evaluation_tags": [
+        "retrieval",
+        "factoid"
+      ]
+    },
+    {
+      "question_id": "Q_002",
+      "document_id": "DOC-NITI-SDG-2018",
+      "question_type": "Section Retrieval",
+      "question": "Under which specific section is the \"Methodology For Index Construction\" detailed, and what are the three main stages involved?",
+      "ground_truth_answer": "It is detailed under \"V. SDG India Index 2018 Methodology\". The three main stages are: Stage 1: SDGs and Targets, Stage 2: National Priority Indicators list, and Stage 3: Computing the SDG India Index Scores.",
+      "source_section": "Introducing the SDG India Index -> V. SDG India Index 2018 Methodology",
+      "difficulty": "Easy",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "Methodology For Index Construction",
+        "V. SDG India Index 2018 Methodology",
+        "2018",
+        "1",
+        "2",
+        "3",
+        "SDG India Index",
+        "Methodology",
+        "Stage",
+        "SDGs"
+      ],
+      "evidence_type": "Text",
+      "evaluation_tags": [
+        "retrieval",
+        "section_lookup"
+      ]
+    },
+    {
+      "question_id": "Q_003",
+      "document_id": "DOC-NITI-SDG-2018",
+      "question_type": "Reasoning",
+      "question": "Why might the equal weightage assigned to all schematic indicators in the SDG India Index lead to a skewed perception of performance for States like Punjab and Haryana?",
+      "ground_truth_answer": "Assigning equal weightage might skew perceptions because indicators like the Mahatma Gandhi National Rural Employment Guarantee Act (MGNREGA) and Pradhan Mantri Gram Sadak Yojana (PMGSY) have less relevance in States like Punjab and Haryana, which are already performing well on these targets. Thus, their progress seems less in comparison to other States, even though it does not signify they are poor performers.",
+      "source_section": "Introducing the SDG India Index -> Limitation of the SDG India Index 2018",
+      "difficulty": "Medium",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "2018",
+        "SDG India Index",
+        "States",
+        "Punjab",
+        "Haryana",
+        "Assigning",
+        "Mahatma Gandhi National Rural Employment",
+        "Guarantee Act",
+        "MGNREGA",
+        "Pradhan Mantri Gram Sadak Yojana"
+      ],
+      "evidence_type": "Multi-Section",
+      "evaluation_tags": [
+        "reasoning",
+        "grounded_qa"
+      ]
+    },
+    {
+      "question_id": "Q_004",
+      "document_id": "DOC-NITI-SDG-2018",
+      "question_type": "Table/Image/Chart Understanding",
+      "question": "According to \"TABLE 3.1-PERFORMANCE OF STATES AND UTS ON INDICATOR FOR SDG 3\", what is the Maternal Mortality Ratio for the state of Assam, and what is its corresponding index score for that specific indicator?",
+      "ground_truth_answer": "The Maternal Mortality Ratio for Assam is 237.00, and its corresponding index score for that indicator is 0.",
+      "source_section": "SDG 3: Good Health and Well-being -> TABLE 3.1",
+      "difficulty": "Medium",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "TABLE 3.1-PERFORMANCE OF STATES AND UTS ON INDICATOR FOR SDG 3",
+        "3.1",
+        "3",
+        "237.00,",
+        "0.",
+        "According",
+        "TABLE",
+        "PERFORMANCE OF STATES AND UTS",
+        "ON INDICATOR FOR SDG",
+        "Maternal Mortality Ratio"
+      ],
+      "evidence_type": "Table",
+      "evaluation_tags": [
+        "table_understanding"
+      ]
+    },
+    {
+      "question_id": "Q_005",
+      "document_id": "DOC-NITI-SDG-2018",
+      "question_type": "Multi-Hop Reasoning",
+      "question": "How does the SDG Index categorize states based on their composite scores, and based on this classification, into which category does the state of Uttar Pradesh fall for its overall Composite SDG India Index 2018 score?",
+      "ground_truth_answer": "The SDG Index categorizes states into four categories: Achiever (score = 100), Front Runner (score 65-99), Performer (score 50-64), and Aspirant (score 0-49). Based on this, Uttar Pradesh, with a Composite SDG India Index score of 42, falls into the \"Aspirant\" category.",
+      "source_section": "Introducing the SDG India Index -> Stage 3: Computing the SDG India Index Scores & V. Composite SDG India Index, 2018 -> Figure 3",
+      "difficulty": "Hard",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "Aspirant",
+        "2018",
+        "100",
+        "65",
+        "99",
+        "50",
+        "64",
+        "0",
+        "49",
+        "42,"
+      ],
+      "evidence_type": "Multi-Section",
+      "evaluation_tags": [
+        "multi_hop",
+        "reasoning",
+        "grounded_qa"
+      ]
+    },
+    {
+      "question_id": "Q_001",
+      "document_id": "DOC-IT-ACT-2000",
+      "question_type": "Fact Retrieval",
+      "question": "What is the maximum fee prescribed by the Central Government that must accompany an application for the issue of an Electronic Signature Certificate?",
+      "ground_truth_answer": "Twenty-five thousand rupees.",
+      "source_section": "Chapter VII -> Section 35(2)",
+      "difficulty": "Easy",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "35",
+        "2",
+        "Central Government",
+        "Electronic Signature Certificate",
+        "Twenty-five",
+        "Chapter VII",
+        "Section"
+      ],
+      "evidence_type": "Text",
+      "evaluation_tags": [
+        "retrieval",
+        "factoid"
+      ]
+    },
+    {
+      "question_id": "Q_002",
+      "document_id": "DOC-IT-ACT-2000",
+      "question_type": "Section Retrieval",
+      "question": "Under which Chapter and Section is the penalty for \"identity theft\" defined, and what is the maximum punishment prescribed?",
+      "ground_truth_answer": "It is defined under Chapter XI (Offences), Section 66C. The maximum punishment is imprisonment for a term which may extend to three years and a fine which may extend to rupees one lakh.",
+      "source_section": "Chapter XI -> Section 66C",
+      "difficulty": "Easy",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "identity theft",
+        "66",
+        "Chapter",
+        "Section",
+        "Chapter XI",
+        "Offences"
+      ],
+      "evidence_type": "Text",
+      "evaluation_tags": [
+        "retrieval",
+        "section_lookup"
+      ]
+    },
+    {
+      "question_id": "Q_003",
+      "document_id": "DOC-IT-ACT-2000",
+      "question_type": "Reasoning",
+      "question": "If an intermediary receives a notification from the appropriate Government that a communication link they host is being used to commit an unlawful act, but they fail to expeditiously disable access to it, can they still claim exemption from liability under the IT Act?",
+      "ground_truth_answer": "No. Under Section 79(3)(b), the exemption from liability does not apply if the intermediary fails to expeditiously remove or disable access to the material upon receiving actual knowledge or being notified by the appropriate Government or its agency.",
+      "source_section": "Chapter XII -> Section 79(3)(b)",
+      "difficulty": "Medium",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "79",
+        "3",
+        "Government",
+        "IT Act",
+        "Under Section",
+        "Chapter XII",
+        "Section"
+      ],
+      "evidence_type": "Multi-Section",
+      "evaluation_tags": [
+        "reasoning",
+        "grounded_qa"
+      ]
+    },
+    {
+      "question_id": "Q_004",
+      "document_id": "DOC-IT-ACT-2000",
+      "question_type": "Table/Image/Chart Understanding",
+      "question": "According to the table in \"THE FIRST SCHEDULE\", list any three examples of documents or transactions to which the Information Technology Act shall not apply.",
+      "ground_truth_answer": "1. A negotiable instrument (other than a cheque). 2. A power-of-attorney. 3. A trust. 4. A will (including any other testamentary disposition). 5. Any contract for the sale or conveyance of immovable property. (Any three of these).",
+      "source_section": "THE FIRST SCHEDULE -> DOCUMENTS OR TRANSACTIONS TO WHICH THE ACT SHALL NOT APPLY",
+      "difficulty": "Medium",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "THE FIRST SCHEDULE",
+        "1.",
+        "2.",
+        "3.",
+        "4.",
+        "5.",
+        "According",
+        "Information Technology Act",
+        "DOCUMENTS OR TRANSACTIONS TO WHICH",
+        "THE ACT SHALL NOT APPLY"
+      ],
+      "evidence_type": "Table",
+      "evaluation_tags": [
+        "table_understanding"
+      ]
+    },
+    {
+      "question_id": "Q_005",
+      "document_id": "DOC-IT-ACT-2000",
+      "question_type": "Multi-Hop Reasoning",
+      "question": "If the Certifying Authority's private key is compromised, what action may the Authority take regarding a subscriber's Digital Signature Certificate, and what specific procedural requirement must be fulfilled before finalizing this action?",
+      "ground_truth_answer": "If the Certifying Authority's private key is compromised in a manner materially affecting the certificate's reliability, the Authority may revoke the Digital Signature Certificate. However, this certificate shall not be revoked unless the subscriber has been given an opportunity of being heard in the matter.",
+      "source_section": "Chapter VII -> Section 38(2)(c) & Section 38(3)",
+      "difficulty": "Hard",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "38",
+        "2",
+        "3",
+        "Certifying Authority",
+        "Authority",
+        "Digital Signature Certificate",
+        "However",
+        "Chapter VII",
+        "Section"
+      ],
+      "evidence_type": "Multi-Section",
+      "evaluation_tags": [
+        "multi_hop",
+        "reasoning",
+        "grounded_qa"
+      ]
+    },
+    {
+      "question_id": "Q_001",
+      "document_id": "DOC-WEISS-DSA",
+      "question_type": "Fact Retrieval",
+      "question": "Who is the author of \"Data Structures and Algorithm Analysis in C++\", and which edition is this document?",
+      "ground_truth_answer": "The author is Mark Allen Weiss, and it is the Fourth Edition.",
+      "source_section": "Title Page",
+      "difficulty": "Easy",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "Data Structures and Algorithm Analysis in C++",
+        "Data Structures",
+        "Algorithm Analysis",
+        "Mark Allen Weiss",
+        "Fourth Edition",
+        "Title Page"
+      ],
+      "evidence_type": "Text",
+      "evaluation_tags": [
+        "retrieval",
+        "factoid"
+      ]
+    },
+    {
+      "question_id": "Q_002",
+      "document_id": "DOC-WEISS-DSA",
+      "question_type": "Section Retrieval",
+      "question": "In which pages does the index indicate the discussion on \"topological sorts\" for graphs can be found?",
+      "ground_truth_answer": "Pages 379–380.",
+      "source_section": "Index -> T -> topological sorts",
+      "difficulty": "Easy",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "topological sorts",
+        "379",
+        "380.",
+        "Pages",
+        "Index"
+      ],
+      "evidence_type": "Text",
+      "evaluation_tags": [
+        "retrieval",
+        "section_lookup"
+      ]
+    },
+    {
+      "question_id": "Q_003",
+      "document_id": "DOC-WEISS-DSA",
+      "question_type": "Reasoning",
+      "question": "Based on the index, how does the document categorize or refer to the \"Huffman algorithm,\" and what parameter does it utilize?",
+      "ground_truth_answer": "The Huffman algorithm utilizes \"Weights,\" specifically discussed on pages 455-456, indicating its application in weighted data compression or tree optimization.",
+      "source_section": "Index -> W -> Weights -> in Huffman algorithm",
+      "difficulty": "Medium",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "Huffman algorithm,",
+        "Weights,",
+        "455",
+        "456,",
+        "Based",
+        "Huffman",
+        "The Huffman",
+        "Weights",
+        "Index"
+      ],
+      "evidence_type": "Multi-Section",
+      "evaluation_tags": [
+        "reasoning",
+        "grounded_qa"
+      ]
+    },
+    {
+      "question_id": "Q_004",
+      "document_id": "DOC-WEISS-DSA",
+      "question_type": "Table/Image/Chart Understanding",
+      "question": "(Cross-Reference) According to the copyright page details, who is the publisher of this fourth edition, and what are the copyright years listed?",
+      "ground_truth_answer": "The publisher is Pearson Education, Inc., and the listed copyright years are 2014, 2006, 1999.",
+      "source_section": "Copyright Page",
+      "difficulty": "Medium",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "2014,",
+        "2006,",
+        "1999.",
+        "Cross-Reference",
+        "According",
+        "Pearson Education",
+        "Inc",
+        "Copyright Page"
+      ],
+      "evidence_type": "Table",
+      "evaluation_tags": [
+        "table_understanding"
+      ]
+    },
+    {
+      "question_id": "Q_005",
+      "document_id": "DOC-WEISS-DSA",
+      "question_type": "Multi-Hop Reasoning",
+      "question": "If a reader needs to understand \"Visibility in classes\" and \"weightedNegative function\", which pages must they cross-reference according to the index, and who holds the copyright for this content?",
+      "ground_truth_answer": "The reader must reference page 12 for \"Visibility in classes\" and page 401 for the \"weightedNegative function\". The copyright is held by Pearson Education, Inc.",
+      "source_section": "Index -> V & W, and Copyright Page",
+      "difficulty": "Hard",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "Visibility in classes",
+        "weightedNegative function",
+        "12",
+        "401",
+        "Visibility",
+        "Pearson Education",
+        "Inc",
+        "Index",
+        "Copyright Page"
+      ],
+      "evidence_type": "Multi-Section",
+      "evaluation_tags": [
+        "multi_hop",
+        "reasoning",
+        "grounded_qa"
+      ]
+    },
+    {
+      "question_id": "Q_001",
+      "document_id": "DOC-NLP-BOOK",
+      "question_type": "Fact Retrieval",
+      "question": "Who are the authors of the third edition draft of \"Speech and Language Processing\", and what is the specific date of the draft?",
+      "ground_truth_answer": "Daniel Jurafsky and James H. Martin. The draft date is January 6, 2026.",
+      "source_section": "Title Page",
+      "difficulty": "Easy",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "Speech and Language Processing",
+        "6,",
+        "2026.",
+        "Speech",
+        "Language Processing",
+        "Daniel Jurafsky",
+        "James H",
+        "Martin",
+        "January",
+        "Title Page"
+      ],
+      "evidence_type": "Text",
+      "evaluation_tags": [
+        "retrieval",
+        "factoid"
+      ]
+    },
+    {
+      "question_id": "Q_002",
+      "document_id": "DOC-NLP-BOOK",
+      "question_type": "Section Retrieval",
+      "question": "In the table of contents, under which chapter number and starting page is the topic of \"Post-training: Instruction Tuning, Alignment, and Test-Time Compute\" covered?",
+      "ground_truth_answer": "Chapter 10, starting on page 218.",
+      "source_section": "Summary of Contents",
+      "difficulty": "Easy",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "Post-training: Instruction Tuning, Alignment, and Test-Time Compute",
+        "10,",
+        "218.",
+        "Post-training",
+        "Instruction Tuning",
+        "Alignment",
+        "Test-Time Compute",
+        "Chapter",
+        "Summary",
+        "Contents"
+      ],
+      "evidence_type": "Text",
+      "evaluation_tags": [
+        "retrieval",
+        "section_lookup"
+      ]
+    },
+    {
+      "question_id": "Q_003",
+      "document_id": "DOC-NLP-BOOK",
+      "question_type": "Reasoning",
+      "question": "Based on the index entries, in what specific modeling contexts or search techniques is the Viterbi algorithm discussed in the book?",
+      "ground_truth_answer": "It is discussed in the context of \"beam search\" (page 269) and \"inference in CRF\" (page 400), alongside general references on pages 32 and 393.",
+      "source_section": "Index -> V -> Viterbi",
+      "difficulty": "Medium",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "beam search",
+        "inference in CRF",
+        "269",
+        "400",
+        "32",
+        "393.",
+        "Based",
+        "Viterbi",
+        "CRF",
+        "Index"
+      ],
+      "evidence_type": "Multi-Section",
+      "evaluation_tags": [
+        "reasoning",
+        "grounded_qa"
+      ]
+    },
+    {
+      "question_id": "Q_004",
+      "document_id": "DOC-NLP-BOOK",
+      "question_type": "Table/Image/Chart Understanding",
+      "question": "(Cross-Reference) According to the index, on which page can you find information about the \"Wall Street Journal\" specifically in the context of \"speech recognition\"?",
+      "ground_truth_answer": "Page 363.",
+      "source_section": "Index -> W -> Wall Street Journal",
+      "difficulty": "Medium",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "Wall Street Journal",
+        "speech recognition",
+        "363.",
+        "Cross-Reference",
+        "According",
+        "Page",
+        "Index"
+      ],
+      "evidence_type": "Table",
+      "evaluation_tags": [
+        "table_understanding"
+      ]
+    },
+    {
+      "question_id": "Q_005",
+      "document_id": "DOC-NLP-BOOK",
+      "question_type": "Multi-Hop Reasoning",
+      "question": "If a reader wants to sequentially study \"Large Language Models\", followed by \"Masked Language Models\", and then \"Retrieval-based Models\", which chapters must they read and what are their respective starting pages?",
+      "ground_truth_answer": "They should read Chapter 7 (\"Large Language Models\") starting on page 146, Chapter 9 (\"Masked Language Models\") starting on page 199, and Chapter 11 (\"Retrieval-based Models\") starting on page 235.",
+      "source_section": "Summary of Contents",
+      "difficulty": "Hard",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "Large Language Models",
+        "Masked Language Models",
+        "Retrieval-based Models",
+        "7",
+        "146,",
+        "9",
+        "199,",
+        "11",
+        "235.",
+        "Chapter"
+      ],
+      "evidence_type": "Multi-Section",
+      "evaluation_tags": [
+        "multi_hop",
+        "reasoning",
+        "grounded_qa"
+      ]
+    },
+    {
+      "question_id": "Q_001",
+      "document_id": "DOC-OREILLY-IMLP",
+      "question_type": "Fact Retrieval",
+      "question": "According to Chapter 1, what are the two other Python packages that scikit-learn depends on?",
+      "ground_truth_answer": "NumPy and SciPy.",
+      "source_section": "Chapter 1 -> Installing scikit-learn",
+      "difficulty": "Easy",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "1,",
+        "1",
+        "According",
+        "Chapter",
+        "Python",
+        "NumPy",
+        "SciPy",
+        "Installing"
+      ],
+      "evidence_type": "Text",
+      "evaluation_tags": [
+        "retrieval",
+        "factoid"
+      ]
+    },
+    {
+      "question_id": "Q_002",
+      "document_id": "DOC-OREILLY-IMLP",
+      "question_type": "Section Retrieval",
+      "question": "Under which chapter and specific section is the concept of \"One-Hot-Encoding (Dummy Variables)\" detailed?",
+      "ground_truth_answer": "Chapter 4 (Representing Data and Engineering Features), specifically under the \"Categorical Variables\" -> \"One-Hot-Encoding (Dummy Variables)\" section.",
+      "source_section": "Chapter 4 -> Categorical Variables -> One-Hot-Encoding (Dummy Variables)",
+      "difficulty": "Easy",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "One-Hot-Encoding (Dummy Variables)",
+        "Categorical Variables",
+        "4",
+        "One-Hot-Encoding",
+        "Dummy Variables",
+        "Chapter",
+        "Representing Data",
+        "Engineering Features"
+      ],
+      "evidence_type": "Text",
+      "evaluation_tags": [
+        "retrieval",
+        "section_lookup"
+      ]
+    },
+    {
+      "question_id": "Q_003",
+      "document_id": "DOC-OREILLY-IMLP",
+      "question_type": "Reasoning",
+      "question": "Why might treating categorical features that are encoded as integers directly as continuous variables lead to poor performance in a machine learning model, and how can this be resolved?",
+      "ground_truth_answer": "Treating integer-encoded categorical variables as continuous falsely assumes a mathematical ordering and continuity between distinct, unrelated states (e.g., employment types). This can be resolved by converting the numeric columns to strings and explicitly representing them using one-hot encoding (dummy variables) via tools like pandas' get_dummies or scikit-learn's OneHotEncoder.",
+      "source_section": "Chapter 4 -> Categorical Variables -> Numbers Can Encode Categoricals",
+      "difficulty": "Medium",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "4",
+        "Treating",
+        "OneHotEncoder",
+        "Chapter",
+        "Categorical Variables",
+        "Numbers Can Encode Categoricals"
+      ],
+      "evidence_type": "Multi-Section",
+      "evaluation_tags": [
+        "reasoning",
+        "grounded_qa"
+      ]
+    },
+    {
+      "question_id": "Q_004",
+      "document_id": "DOC-OREILLY-IMLP",
+      "question_type": "Table/Image/Chart Understanding",
+      "question": "Based on \"Figure 2-1. Trade-off of model complexity against training and test accuracy\", what happens to the training accuracy and the generalization accuracy when model complexity surpasses the \"sweet spot\" and enters the overfitting regime?",
+      "ground_truth_answer": "As model complexity surpasses the sweet spot into the overfitting regime, the training accuracy continues to increase, but the generalization (test) accuracy begins to decline.",
+      "source_section": "Chapter 2 -> Generalization, Overfitting, and Underfitting -> Figure 2-1",
+      "difficulty": "Medium",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "Figure 2-1. Trade-off of model complexity against training and test accuracy",
+        "sweet spot",
+        "2",
+        "1.",
+        "1",
+        "Based",
+        "Figure",
+        "Trade-off",
+        "Chapter",
+        "Generalization"
+      ],
+      "evidence_type": "Figure",
+      "evaluation_tags": [
+        "figure_understanding"
+      ]
+    },
+    {
+      "question_id": "Q_005",
+      "document_id": "DOC-OREILLY-IMLP",
+      "question_type": "Multi-Hop Reasoning",
+      "question": "To prevent information leakage during cross-validation when simultaneously applying data scaling and hyperparameter tuning, what specific scikit-learn class must be used to combine the steps, and what is the required syntax for formatting the keys in the parameter grid for the search?",
+      "ground_truth_answer": "The Pipeline class must be used to encapsulate the preprocessing and modeling steps to ensure data scaling is applied within the cross-validation loop. For the parameter grid, the required syntax is the string name of the pipeline step, followed by a double underscore (__), and then the parameter name (e.g., svm__C).",
+      "source_section": "Chapter 6 -> Building Pipelines & Using Pipelines in Grid Searches",
+      "difficulty": "Hard",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "6",
+        "The Pipeline",
+        "Chapter",
+        "Building Pipelines",
+        "Using Pipelines",
+        "Grid Searches"
+      ],
+      "evidence_type": "Multi-Section",
+      "evaluation_tags": [
+        "multi_hop",
+        "reasoning",
+        "grounded_qa"
+      ]
+    },
+    {
+      "question_id": "Q_001",
+      "document_id": "DOC-ELSEVIER-MLT",
+      "question_type": "Fact Retrieval",
+      "question": "Who are the authors of the book \"Machine Learning for Transportation Research and Applications\"?",
+      "ground_truth_answer": "Yinhai Wang, Zhiyong Cui, and Ruimin Ke.",
+      "source_section": "Title Page",
+      "difficulty": "Easy",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "Machine Learning for Transportation Research and Applications",
+        "Machine Learning",
+        "Transportation Research",
+        "Applications",
+        "Yinhai Wang",
+        "Zhiyong Cui",
+        "Ruimin Ke",
+        "Title Page"
+      ],
+      "evidence_type": "Text",
+      "evaluation_tags": [
+        "retrieval",
+        "factoid"
+      ]
+    },
+    {
+      "question_id": "Q_002",
+      "document_id": "DOC-ELSEVIER-MLT",
+      "question_type": "Section Retrieval",
+      "question": "According to the index, on which pages is the topic of \"Validation dataset\" discussed?",
+      "ground_truth_answer": "Pages 50 and 51.",
+      "source_section": "Index -> V -> Validation dataset",
+      "difficulty": "Easy",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "Validation dataset",
+        "50",
+        "51.",
+        "According",
+        "Validation",
+        "Pages",
+        "Index"
+      ],
+      "evidence_type": "Text",
+      "evaluation_tags": [
+        "retrieval",
+        "section_lookup"
+      ]
+    },
+    {
+      "question_id": "Q_003",
+      "document_id": "DOC-ELSEVIER-MLT",
+      "question_type": "Reasoning",
+      "question": "Based on the index, how are \"Unmanned aerial vehicles\" abbreviated in the text, and on what pages can information about their sensing data be found?",
+      "ground_truth_answer": "They are abbreviated as UAV. Information about \"UAV sensing data\" can be found on page 18.",
+      "source_section": "Index -> U -> Unmanned aerial vehicle (UAV) & UAV sensing data",
+      "difficulty": "Medium",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "Unmanned aerial vehicles",
+        "UAV sensing data",
+        "18.",
+        "Based",
+        "Unmanned",
+        "UAV",
+        "Information",
+        "Index"
+      ],
+      "evidence_type": "Multi-Section",
+      "evaluation_tags": [
+        "reasoning",
+        "grounded_qa"
+      ]
+    },
+    {
+      "question_id": "Q_004",
+      "document_id": "DOC-ELSEVIER-MLT",
+      "question_type": "Table/Image/Chart Understanding",
+      "question": "(Cross-Reference) Who is the publisher of this book, and what is the copyright year listed on the copyright page?",
+      "ground_truth_answer": "The publisher is Elsevier Inc., and the copyright year is 2023.",
+      "source_section": "Copyright Page",
+      "difficulty": "Medium",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "2023.",
+        "Cross-Reference",
+        "Elsevier Inc",
+        "Copyright Page"
+      ],
+      "evidence_type": "Table",
+      "evaluation_tags": [
+        "table_understanding"
+      ]
+    },
+    {
+      "question_id": "Q_005",
+      "document_id": "DOC-ELSEVIER-MLT",
+      "question_type": "Multi-Hop Reasoning",
+      "question": "If a researcher is interested in studying how machine learning handles situations where there are unequal numbers of examples across classes, which two specific index terms should they cross-reference, and on which pages?",
+      "ground_truth_answer": "They should cross-reference \"Unbalanced data training\" on page 122 and \"Unbalanced dataset\" on page 177.",
+      "source_section": "Index -> U -> Unbalanced data training & Unbalanced dataset",
+      "difficulty": "Hard",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "Unbalanced data training",
+        "Unbalanced dataset",
+        "122",
+        "177.",
+        "Unbalanced",
+        "Index"
+      ],
+      "evidence_type": "Multi-Section",
+      "evaluation_tags": [
+        "multi_hop",
+        "reasoning",
+        "grounded_qa"
+      ]
+    },
+    {
+      "question_id": "Q_001",
+      "document_id": "DOC-DPDP-ACT-2023",
+      "question_type": "Fact Retrieval",
+      "question": "What is the maximum monetary penalty that can be imposed for a breach in observing the obligation of a Data Fiduciary to take reasonable security safeguards to prevent a personal data breach?",
+      "ground_truth_answer": "May extend to two hundred and fifty crore rupees.",
+      "source_section": "THE SCHEDULE -> Sl. No. 1",
+      "difficulty": "Easy",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "1",
+        "Data Fiduciary",
+        "THE SCHEDULE"
+      ],
+      "evidence_type": "Text",
+      "evaluation_tags": [
+        "retrieval",
+        "factoid"
+      ]
+    },
+    {
+      "question_id": "Q_002",
+      "document_id": "DOC-DPDP-ACT-2023",
+      "question_type": "Section Retrieval",
+      "question": "Under which specific chapter and section are the duties of a Data Principal explicitly defined?",
+      "ground_truth_answer": "Chapter III, Section 15.",
+      "source_section": "Chapter III -> Section 15",
+      "difficulty": "Easy",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "15.",
+        "15",
+        "Data Principal",
+        "Chapter III",
+        "Section"
+      ],
+      "evidence_type": "Text",
+      "evaluation_tags": [
+        "retrieval",
+        "section_lookup"
+      ]
+    },
+    {
+      "question_id": "Q_003",
+      "document_id": "DOC-DPDP-ACT-2023",
+      "question_type": "Reasoning",
+      "question": "If an individual makes their personal data publicly available on their own blog or social media, do the provisions of the Digital Personal Data Protection Act, 2023 apply to the processing of that specific data?",
+      "ground_truth_answer": "No, the provisions of the Act do not apply to personal data that is made or caused to be made publicly available by the Data Principal to whom such personal data relates.",
+      "source_section": "Chapter I -> Section 3(c)(ii)(A)",
+      "difficulty": "Medium",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "2023",
+        "3",
+        "Digital Personal Data Protection Act",
+        "Act",
+        "Data Principal",
+        "Chapter I",
+        "Section"
+      ],
+      "evidence_type": "Multi-Section",
+      "evaluation_tags": [
+        "reasoning",
+        "grounded_qa"
+      ]
+    },
+    {
+      "question_id": "Q_004",
+      "document_id": "DOC-DPDP-ACT-2023",
+      "question_type": "Table/Image/Chart Understanding",
+      "question": "Based on \"THE SCHEDULE\", what is the prescribed monetary penalty for a breach in the observance of duties under section 15 by a Data Principal?",
+      "ground_truth_answer": "The penalty may extend to ten thousand rupees.",
+      "source_section": "THE SCHEDULE -> Sl. No. 5",
+      "difficulty": "Medium",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "THE SCHEDULE",
+        "15",
+        "5",
+        "Based",
+        "Data Principal"
+      ],
+      "evidence_type": "Table",
+      "evaluation_tags": [
+        "table_understanding"
+      ]
+    },
+    {
+      "question_id": "Q_005",
+      "document_id": "DOC-DPDP-ACT-2023",
+      "question_type": "Multi-Hop Reasoning",
+      "question": "If the Board accepts a voluntary undertaking from a person but the person later fails to adhere to its terms, what are the legal consequences, and how is the maximum penalty for this breach determined?",
+      "ground_truth_answer": "Failing to adhere to a voluntary undertaking is deemed a breach of the Act, allowing the Board to proceed under section 33 after providing an opportunity to be heard. The penalty for this breach can be up to the extent applicable for the underlying breach for which the proceedings under section 28 were originally instituted.",
+      "source_section": "Chapter VII -> Section 32(5) & THE SCHEDULE -> Sl. No. 6",
+      "difficulty": "Hard",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "33",
+        "28",
+        "32",
+        "5",
+        "6",
+        "Board",
+        "Failing",
+        "Act",
+        "Chapter VII",
+        "Section"
+      ],
+      "evidence_type": "Multi-Section",
+      "evaluation_tags": [
+        "multi_hop",
+        "reasoning",
+        "grounded_qa"
+      ]
+    },
+    {
+      "question_id": "Q_001",
+      "document_id": "DOC-GOI-NLP-2022",
+      "question_type": "Fact Retrieval",
+      "question": "According to the document, how many EXIM containers have been tracked using RFID technology under the Logistics Data Bank (LDB) Project since its launch in July 2016?",
+      "ground_truth_answer": "858.8 lakhs EXIM containers.",
+      "source_section": "Page 2 -> Logistics Data Bank (LDB) Project",
+      "difficulty": "Easy",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "2016",
+        "858.8",
+        "2",
+        "According",
+        "EXIM",
+        "RFID",
+        "Logistics Data Bank",
+        "LDB",
+        "Project",
+        "July"
+      ],
+      "evidence_type": "Text",
+      "evaluation_tags": [
+        "retrieval",
+        "factoid"
+      ]
+    },
+    {
+      "question_id": "Q_002",
+      "document_id": "DOC-GOI-NLP-2022",
+      "question_type": "Section Retrieval",
+      "question": "Under which specific section or page are the details regarding the number of recognized startups, their job creation metrics, and their tier-city distribution discussed?",
+      "ground_truth_answer": "Page 6, under the section titled \"STARTUP ECOSYSTEM IN INDIA\".",
+      "source_section": "Page 6 -> STARTUP ECOSYSTEM IN INDIA",
+      "difficulty": "Easy",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "STARTUP ECOSYSTEM IN INDIA",
+        "6,",
+        "6",
+        "Page"
+      ],
+      "evidence_type": "Text",
+      "evaluation_tags": [
+        "retrieval",
+        "section_lookup"
+      ]
+    },
+    {
+      "question_id": "Q_003",
+      "document_id": "DOC-GOI-NLP-2022",
+      "question_type": "Reasoning",
+      "question": "How did the Union Budget 2024-25 alter the regulatory framework to encourage investment in startups specifically regarding the 'Angel Tax'?",
+      "ground_truth_answer": "The Union Budget 2024-25 removed the Angel Tax (introduced in 2012) for all classes of investors, which was previously applicable on closely held companies including startups.",
+      "source_section": "Page 7 -> ENCOURAGING INVESTMENT IN STARTUPS",
+      "difficulty": "Medium",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "2024",
+        "25",
+        "2012",
+        "7",
+        "Union Budget",
+        "Angel Tax",
+        "The Union Budget",
+        "Page",
+        "ENCOURAGING INVESTMENT IN STARTUPS"
+      ],
+      "evidence_type": "Multi-Section",
+      "evaluation_tags": [
+        "reasoning",
+        "grounded_qa"
+      ]
+    },
+    {
+      "question_id": "Q_004",
+      "document_id": "DOC-GOI-NLP-2022",
+      "question_type": "Table/Image/Chart Understanding",
+      "question": "Based on the visual data for \"12 NEW APPROVED PROJECTS\" under the \"WORLD CLASS INDUSTRIAL SMART CITIES\" section, what is the combined total acreage allocated for the projects in Dighi (Maharashtra) and Palakkad (Kerala)?",
+      "ground_truth_answer": "7,766 acres (6,056 acres for Dighi, Maharashtra + 1,710 acres for Palakkad, Kerala).",
+      "source_section": "Page 9 -> WORLD CLASS INDUSTRIAL SMART CITIES",
+      "difficulty": "Medium",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "12 NEW APPROVED PROJECTS",
+        "WORLD CLASS INDUSTRIAL SMART CITIES",
+        "12",
+        "7,766",
+        "6,056",
+        "1,710",
+        "9",
+        "Based",
+        "NEW APPROVED PROJECTS",
+        "Dighi"
+      ],
+      "evidence_type": "Table",
+      "evaluation_tags": [
+        "table_understanding"
+      ]
+    },
+    {
+      "question_id": "Q_005",
+      "document_id": "DOC-GOI-NLP-2022",
+      "question_type": "Multi-Hop Reasoning",
+      "question": "If a Central Public Sector Enterprise (CPSE) intends to acquire unused land for a public purpose and concurrently needs to ensure regulatory compliance for dispensing Green Hydrogen, which specific guidelines and amended rules outlined in the policy must they follow?",
+      "ground_truth_answer": "They must follow the \"New Guidelines 2024\" which facilitate the transfer of precious salt lands to CPSEs for productive and public purposes, and they must comply with the \"Amendment to Gas Cylinder Rules 2016\" which facilitates the manufacture, storage, transport, and dispensing of Green Hydrogen.",
+      "source_section": "Page 12 -> UNLOCKING POTENTIAL OF SALT LANDS & Page 13 -> AMENDMENTS TO ACTS/RULES",
+      "difficulty": "Hard",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "New Guidelines 2024",
+        "Amendment to Gas Cylinder Rules 2016",
+        "2024",
+        "2016",
+        "12",
+        "13",
+        "Central Public Sector Enterprise",
+        "CPSE",
+        "Green Hydrogen",
+        "New Guidelines"
+      ],
+      "evidence_type": "Multi-Section",
+      "evaluation_tags": [
+        "multi_hop",
+        "reasoning",
+        "grounded_qa"
+      ]
+    },
+    {
+      "question_id": "Q_001",
+      "document_id": "DOC-GOI-NEP-2020",
+      "question_type": "Fact Retrieval",
+      "question": "What is the new pedagogical and curricular structure proposed to replace the extant 10+2 structure in school education?",
+      "ground_truth_answer": "A new pedagogical and curricular restructuring of 5+3+3+4 covering ages 3-18.",
+      "source_section": "Part I. SCHOOL EDUCATION -> Page 7",
+      "difficulty": "Easy",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "10",
+        "2",
+        "5",
+        "3",
+        "4",
+        "18.",
+        "7",
+        "Part I",
+        "SCHOOL EDUCATION",
+        "Page"
+      ],
+      "evidence_type": "Text",
+      "evaluation_tags": [
+        "retrieval",
+        "factoid"
+      ]
+    },
+    {
+      "question_id": "Q_002",
+      "document_id": "DOC-GOI-NEP-2020",
+      "question_type": "Section Retrieval",
+      "question": "Under which specific chapter and heading is the \"National Curriculum Framework for School Education (NCFSE)\" discussed?",
+      "ground_truth_answer": "Chapter 4 (Curriculum and Pedagogy in Schools: Learning Should be Holistic, Integrated, Enjoyable, and Engaging) under the heading \"National Curriculum Framework for School Education (NCFSE)\".",
+      "source_section": "Chapter 4 -> Page 18",
+      "difficulty": "Easy",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "National Curriculum Framework for School Education (NCFSE)",
+        "4",
+        "18",
+        "National Curriculum Framework",
+        "School Education",
+        "NCFSE",
+        "Chapter",
+        "Curriculum",
+        "Pedagogy",
+        "Schools"
+      ],
+      "evidence_type": "Text",
+      "evaluation_tags": [
+        "retrieval",
+        "section_lookup"
+      ]
+    },
+    {
+      "question_id": "Q_003",
+      "document_id": "DOC-GOI-NEP-2020",
+      "question_type": "Reasoning",
+      "question": "Why does the National Education Policy 2020 advocate for the discontinuation of single-stream Higher Education Institutions (HEIs) and what is the intermediate timeline for them to plan this transition?",
+      "ground_truth_answer": "Single-stream HEIs will be phased out to enable and encourage high-quality multidisciplinary and cross-disciplinary teaching and research across fields. All HEIs must plan to become multidisciplinary by 2030.",
+      "source_section": "Chapter 10. Institutional Restructuring and Consolidation -> 10.7 & 10.11 -> Pages 35-36",
+      "difficulty": "Medium",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "2020",
+        "2030.",
+        "10.",
+        "10.7",
+        "10.11",
+        "35",
+        "36",
+        "National Education Policy",
+        "Higher Education Institutions",
+        "HEIs"
+      ],
+      "evidence_type": "Multi-Section",
+      "evaluation_tags": [
+        "reasoning",
+        "grounded_qa"
+      ]
+    },
+    {
+      "question_id": "Q_004",
+      "document_id": "DOC-GOI-NEP-2020",
+      "question_type": "Table/Image/Chart Understanding",
+      "question": "According to the \"Abbreviations\" table at the end of the document, what does the acronym \"PARAKH\" stand for?",
+      "ground_truth_answer": "Performance Assessment, Review and Analysis of Knowledge for Holistic development.",
+      "source_section": "Abbreviations Table -> Page 65",
+      "difficulty": "Medium",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "Abbreviations",
+        "PARAKH",
+        "65",
+        "According",
+        "Performance Assessment",
+        "Review",
+        "Analysis",
+        "Knowledge",
+        "Holistic",
+        "Abbreviations Table"
+      ],
+      "evidence_type": "Table",
+      "evaluation_tags": [
+        "table_understanding"
+      ]
+    },
+    {
+      "question_id": "Q_005",
+      "document_id": "DOC-GOI-NEP-2020",
+      "question_type": "Multi-Hop Reasoning",
+      "question": "If an adult learner wishes to participate in a continuing education course focusing on critical life skills, which specific framework will dictate the curriculum outcomes, and where could they potentially attend these courses according to the policy's infrastructure sharing guidelines?",
+      "ground_truth_answer": "The outcomes will be dictated by the \"Adult Education Curriculum Framework\" (to be developed by a constituent body of NCERT). The learner could attend these courses at Adult Education Centres (AECs) which may be located within schools/school complexes (after school hours and on weekends), public library spaces, Higher Education Institutions (HEIs), or vocational training centres.",
+      "source_section": "Chapter 21. Adult Education and Lifelong Learning -> 21.5 & 21.6 -> Pages 51-52",
+      "difficulty": "Hard",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "Adult Education Curriculum Framework",
+        "21.",
+        "21.5",
+        "21.6",
+        "51",
+        "52",
+        "NCERT",
+        "Adult Education Centres",
+        "AECs",
+        "Higher Education Institutions"
+      ],
+      "evidence_type": "Multi-Section",
+      "evaluation_tags": [
+        "multi_hop",
+        "reasoning",
+        "grounded_qa"
+      ]
+    },
+    {
+      "question_id": "Q_001",
+      "document_id": "DOC-GOI-GATI-2021",
+      "question_type": "Fact Retrieval",
+      "question": "By what year is the New and Renewable Energy sector capacity targeted to increase to 225 Gigawatt under the master plan?",
+      "ground_truth_answer": "By 2024-25.",
+      "source_section": "Page 2",
+      "difficulty": "Easy",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "225",
+        "2024",
+        "25.",
+        "2",
+        "New",
+        "Renewable Energy",
+        "Gigawatt",
+        "Page"
+      ],
+      "evidence_type": "Text",
+      "evaluation_tags": [
+        "retrieval",
+        "factoid"
+      ]
+    },
+    {
+      "question_id": "Q_002",
+      "document_id": "DOC-GOI-GATI-2021",
+      "question_type": "Section Retrieval",
+      "question": "Under which specific heading are the Empowered Group of Secretaries (EGOs), Network Planning Group (NPG), and Technical Support Unit (TSU) introduced?",
+      "ground_truth_answer": "Institutional Framework.",
+      "source_section": "Page 3 -> Institutional Framework",
+      "difficulty": "Easy",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "3",
+        "Empowered Group",
+        "Secretaries",
+        "EGOs",
+        "Network Planning Group",
+        "NPG",
+        "Technical Support Unit",
+        "TSU",
+        "Institutional Framework",
+        "Page"
+      ],
+      "evidence_type": "Text",
+      "evaluation_tags": [
+        "retrieval",
+        "section_lookup"
+      ]
+    },
+    {
+      "question_id": "Q_003",
+      "document_id": "DOC-GOI-GATI-2021",
+      "question_type": "Reasoning",
+      "question": "Why was the Technical Support Unit (TSU) approved as part of the institutional framework for the PM GatiShakti plan?",
+      "ground_truth_answer": "It was approved to provide required competencies to handle the complexities involved in the overall integration of networks, enhance optimization to avoid duplication of works, and reduce logistics costs through micro-plan detailing.",
+      "source_section": "Page 4",
+      "difficulty": "Medium",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "4",
+        "Technical Support Unit",
+        "TSU",
+        "PM GatiShakti",
+        "Page"
+      ],
+      "evidence_type": "Multi-Section",
+      "evaluation_tags": [
+        "reasoning",
+        "grounded_qa"
+      ]
+    },
+    {
+      "question_id": "Q_004",
+      "document_id": "DOC-GOI-GATI-2021",
+      "question_type": "Table/Image/Chart Understanding",
+      "question": "(Cross-Reference) According to the Annexure provided at the end of the document, list exactly four ministries that are involved in the PM GatiShakti National Master Plan.",
+      "ground_truth_answer": "1. Ministry of Road Transport & Highway; 2. Ministry of Port, Shipping & Waterways; 3. Ministry of Commerce & Industries; 4. Ministry of Civil Aviation. (Or any other four listed in the Annexure).",
+      "source_section": "Page 5 -> Annexure",
+      "difficulty": "Medium",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "1.",
+        "2.",
+        "3.",
+        "4.",
+        "5",
+        "Cross-Reference",
+        "According",
+        "Annexure",
+        "PM GatiShakti National Master Plan",
+        "Ministry"
+      ],
+      "evidence_type": "Table",
+      "evaluation_tags": [
+        "table_understanding"
+      ]
+    },
+    {
+      "question_id": "Q_005",
+      "document_id": "DOC-GOI-GATI-2021",
+      "question_type": "Multi-Hop Reasoning",
+      "question": "How does the PM GatiShakti master plan propose to boost both the telecommunication and electronic manufacturing sectors by 2024-25?",
+      "ground_truth_answer": "For the telecommunication sector, it plans to lay 35,00,000 km of optical fiber cable network. For the electronics manufacturing sector, it plans to develop 38 Electronic Manufacturing Clusters (EMCs), with 23 new clusters having plug & play and CFC facilities.",
+      "source_section": "Page 2 & Page 3",
+      "difficulty": "Hard",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "2024",
+        "25",
+        "35,00,000",
+        "38",
+        "23",
+        "2",
+        "3",
+        "PM GatiShakti",
+        "Electronic Manufacturing Clusters",
+        "EMCs"
+      ],
+      "evidence_type": "Multi-Section",
+      "evaluation_tags": [
+        "multi_hop",
+        "reasoning",
+        "grounded_qa"
+      ]
+    },
+    {
+      "question_id": "Q_001",
+      "document_id": "DOC-GOI-AI-GOV",
+      "question_type": "Fact Retrieval",
+      "question": "What is the budgetary outlay for the IndiaAI Mission that was approved by the Government of India on 7th March 2024?",
+      "ground_truth_answer": "INR 10,371.92 crore.",
+      "source_section": "Page 1 -> Report on AI Governance Guidelines Development",
+      "difficulty": "Easy",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "7",
+        "2024",
+        "10,371.92",
+        "1",
+        "IndiaAI Mission",
+        "Government",
+        "India",
+        "March",
+        "INR",
+        "Page"
+      ],
+      "evidence_type": "Text",
+      "evaluation_tags": [
+        "retrieval",
+        "factoid"
+      ]
+    },
+    {
+      "question_id": "Q_002",
+      "document_id": "DOC-GOI-AI-GOV",
+      "question_type": "Section Retrieval",
+      "question": "Under which specific section and subsection are the eight proposed AI Governance principles (such as Transparency, Accountability, and Privacy & security) listed and explained?",
+      "ground_truth_answer": "Section II (GOVERNANCE OF AI), subsection A (AI Governance Principles).",
+      "source_section": "Page 4 -> II. GOVERNANCE OF AI -> A. AI Governance Principles",
+      "difficulty": "Easy",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "4",
+        "AI Governance",
+        "Transparency",
+        "Accountability",
+        "Privacy",
+        "Section II",
+        "GOVERNANCE OF AI",
+        "AI Governance Principles",
+        "Page"
+      ],
+      "evidence_type": "Text",
+      "evaluation_tags": [
+        "retrieval",
+        "section_lookup"
+      ]
+    },
+    {
+      "question_id": "Q_003",
+      "document_id": "DOC-GOI-AI-GOV",
+      "question_type": "Reasoning",
+      "question": "Why does the sub-committee argue that a conventional \"command-and-control\" governance strategy may be inadequate for the evolving AI ecosystem, and what alternative approach do they suggest?",
+      "ground_truth_answer": "A conventional strategy may be inadequate due to the complexity, rapid development, and cross-sectoral nature of AI models and applications. Instead, they suggest a \"techno-legal\" approach where legal and regulatory regimes are supplemented with appropriate technology layers (like governance tech tools, codified regulations, and tracking artifacts) to mitigate risks and automate compliance.",
+      "source_section": "Page 5-6 -> II. GOVERNANCE OF AI -> B. Considerations to operationalise the principles -> 3. Leveraging technology for governance",
+      "difficulty": "Medium",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "command-and-control",
+        "techno-legal",
+        "5",
+        "6",
+        "3.",
+        "Instead",
+        "Page",
+        "GOVERNANCE OF AI",
+        "Considerations",
+        "Leveraging"
+      ],
+      "evidence_type": "Multi-Section",
+      "evaluation_tags": [
+        "reasoning",
+        "grounded_qa"
+      ]
+    },
+    {
+      "question_id": "Q_004",
+      "document_id": "DOC-GOI-AI-GOV",
+      "question_type": "Table/Image/Chart Understanding",
+      "question": "(Cross-Reference) According to the footnotes in the report, what is the title of the document from the World Economic Forum cited as an example regarding governance technology tools (RegTech tools)?",
+      "ground_truth_answer": "\"Regulatory Technology for the 21st Century\" (2022).",
+      "source_section": "Page 6 -> Footnote 7",
+      "difficulty": "Medium",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "Regulatory Technology for the 21st Century",
+        "21",
+        "2022",
+        "6",
+        "7",
+        "Cross-Reference",
+        "According",
+        "World Economic Forum",
+        "RegTech",
+        "Regulatory Technology"
+      ],
+      "evidence_type": "Table",
+      "evaluation_tags": [
+        "table_understanding"
+      ]
+    },
+    {
+      "question_id": "Q_005",
+      "document_id": "DOC-GOI-AI-GOV",
+      "question_type": "Multi-Hop Reasoning",
+      "question": "If an entity uses AI to create a malicious synthetic media (deepfake) for identity theft, which specific sections of the Information Technology Act, 2000 and the Indian Penal Code (IPC) could be used to prosecute them according to the gap analysis?",
+      "ground_truth_answer": "They could be prosecuted under Section 66D of the IT Act (cheating by personation) and Sections 419 (cheating by personation), 463, and 465 (forgery for the purpose of cheating) of the IPC (which are also retained in the BNS2).",
+      "source_section": "Page 8 -> III. GAP ANALYSIS -> A. 1. Deepfakes/fakes/ malicious content",
+      "difficulty": "Hard",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "2000",
+        "66",
+        "419",
+        "463,",
+        "465",
+        "2",
+        "8",
+        "1.",
+        "Information Technology Act",
+        "Indian Penal Code"
+      ],
+      "evidence_type": "Multi-Section",
+      "evaluation_tags": [
+        "multi_hop",
+        "reasoning",
+        "grounded_qa"
+      ]
+    },
+    {
+      "question_id": "Q_001",
+      "document_id": "DOC-PRENTICE-ASSP",
+      "question_type": "Fact Retrieval",
+      "question": "Who are the authors of the book \"Digital Processing of Speech Signals\", and what are their affiliated institutions listed on the title page?",
+      "ground_truth_answer": "The authors are Lawrence R. Rabiner (Acoustics Research Laboratory, Bell Telephone Laboratories, Murray Hill, New Jersey) and Ronald W. Schafer (School of Electrical Engineering, Georgia Institute of Technology, Atlanta, Georgia).",
+      "source_section": "Title Page",
+      "difficulty": "Easy",
+      "OCR_document": true,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "Digital Processing of Speech Signals",
+        "Digital Processing",
+        "Speech Signals",
+        "Lawrence R",
+        "Rabiner",
+        "Acoustics Research Laboratory",
+        "Bell Telephone Laboratories",
+        "Murray Hill",
+        "New Jersey",
+        "Ronald W"
+      ],
+      "evidence_type": "Text",
+      "evaluation_tags": [
+        "retrieval",
+        "factoid"
+      ]
+    },
+    {
+      "question_id": "Q_002",
+      "document_id": "DOC-PRENTICE-ASSP",
+      "question_type": "Section Retrieval",
+      "question": "In the \"Prentice-Hall Signal Processing Series\" list provided in the front matter, which book is authored by \"CROCHIERE and RABINER\"?",
+      "ground_truth_answer": "\"Multirate Digital Signal Processing\".",
+      "source_section": "PRENTICE-HALL SIGNAL PROCESSING SERIES List",
+      "difficulty": "Easy",
+      "OCR_document": true,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "Prentice-Hall Signal Processing Series",
+        "CROCHIERE and RABINER",
+        "Multirate Digital Signal Processing",
+        "CROCHIERE",
+        "RABINER",
+        "PRENTICE-HALL SIGNAL PROCESSING SERIES List"
+      ],
+      "evidence_type": "Text",
+      "evaluation_tags": [
+        "retrieval",
+        "section_lookup"
+      ]
+    },
+    {
+      "question_id": "Q_003",
+      "document_id": "DOC-PRENTICE-ASSP",
+      "question_type": "Reasoning",
+      "question": "Based on the series listing, how is Alan V. Oppenheim involved in the Prentice-Hall Signal Processing Series both editorially and as an author/contributor?",
+      "ground_truth_answer": "Alan V. Oppenheim serves as the Series Editor for the entire collection and is also listed as an author or editor on several specific books within the series, including \"Applications of Digital Signal Processing\", \"Signals and Systems\" (with Willsky and Young), and \"Digital Signal Processing\" (with Schafer).",
+      "source_section": "PRENTICE-HALL SIGNAL PROCESSING SERIES List",
+      "difficulty": "Medium",
+      "OCR_document": true,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "Applications of Digital Signal Processing",
+        "Signals and Systems",
+        "Digital Signal Processing",
+        "Based",
+        "Alan V",
+        "Oppenheim",
+        "Prentice-Hall Signal Processing Series",
+        "Series Editor",
+        "Applications",
+        "Signals"
+      ],
+      "evidence_type": "Multi-Section",
+      "evaluation_tags": [
+        "reasoning",
+        "grounded_qa"
+      ]
+    },
+    {
+      "question_id": "Q_004",
+      "document_id": "DOC-PRENTICE-ASSP",
+      "question_type": "Table/Image/Chart Understanding",
+      "question": "(Cross-Reference) Who is the publisher of this textbook, and in what city and state are they located?",
+      "ground_truth_answer": "The publisher is Prentice-Hall, Inc., located in Englewood Cliffs, New Jersey.",
+      "source_section": "Title Page",
+      "difficulty": "Medium",
+      "OCR_document": true,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "Cross-Reference",
+        "Prentice-Hall",
+        "Inc",
+        "Englewood Cliffs",
+        "New Jersey",
+        "Title Page"
+      ],
+      "evidence_type": "Table",
+      "evaluation_tags": [
+        "table_understanding"
+      ]
+    },
+    {
+      "question_id": "Q_005",
+      "document_id": "DOC-PRENTICE-ASSP",
+      "question_type": "Multi-Hop Reasoning",
+      "question": "If a reader is interested in studying signal processing related to earth sciences (seismic and geophysical applications), which two specific books from the Prentice-Hall Signal Processing Series list should they reference, and who are their respective authors?",
+      "ground_truth_answer": "They should refer to \"Seismic Applications of Homomorphic Signal Processing\" by Tribolet, and \"Geophysical Signal Analysis\" by Robinson and Treitel.",
+      "source_section": "PRENTICE-HALL SIGNAL PROCESSING SERIES List",
+      "difficulty": "Hard",
+      "OCR_document": true,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "Seismic Applications of Homomorphic Signal Processing",
+        "Geophysical Signal Analysis",
+        "Prentice-Hall Signal Processing Series",
+        "Seismic Applications",
+        "Homomorphic Signal Processing",
+        "Tribolet",
+        "Robinson",
+        "Treitel",
+        "PRENTICE-HALL SIGNAL PROCESSING SERIES List"
+      ],
+      "evidence_type": "Multi-Section",
+      "evaluation_tags": [
+        "multi_hop",
+        "reasoning",
+        "grounded_qa"
+      ]
+    },
+    {
+      "question_id": "Q_001",
+      "document_id": "DOC-SNYDER-STC",
+      "question_type": "Fact Retrieval",
+      "question": "Who is the author of the book \"Save the Cat! The Last Book On Screenwriting That You'll Ever Need\"?",
+      "ground_truth_answer": "Blake Snyder.",
+      "source_section": "Title Page",
+      "difficulty": "Easy",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "Save the Cat! The Last Book On Screenwriting That You'll Ever Need",
+        "Save",
+        "Cat",
+        "The Last Book On Screenwriting",
+        "That You",
+        "Ever Need",
+        "Blake Snyder",
+        "Title Page"
+      ],
+      "evidence_type": "Text",
+      "evaluation_tags": [
+        "retrieval",
+        "factoid"
+      ]
+    },
+    {
+      "question_id": "Q_002",
+      "document_id": "DOC-SNYDER-STC",
+      "question_type": "Section Retrieval",
+      "question": "According to the endorsements in the front matter, who produced the movie \"The Weather Man\" and what was their review of the book?",
+      "ground_truth_answer": "Todd Black. He stated, \"One of the most comprehensive and insightful how-to's out there. Save the Cat! is a must-read for both the novice and the professional screenwriter.\"",
+      "source_section": "Front Matter -> Endorsements",
+      "difficulty": "Easy",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "The Weather Man",
+        "One of the most comprehensive and insightful how-to's out there. Save the Cat! is a must-read for both the novice and the professional screenwriter.",
+        "According",
+        "Todd Black",
+        "One",
+        "Save",
+        "Cat",
+        "Front Matter",
+        "Endorsements"
+      ],
+      "evidence_type": "Text",
+      "evaluation_tags": [
+        "retrieval",
+        "section_lookup"
+      ]
+    },
+    {
+      "question_id": "Q_003",
+      "document_id": "DOC-SNYDER-STC",
+      "question_type": "Reasoning",
+      "question": "Based on the concluding text of the book, why does the author emphasize that a writer should not stop being a \"bullhead\" when dealing with studio executives?",
+      "ground_truth_answer": "Because while studio executives can buy a script, fire the writer, or rewrite it, they cannot take away the writer's ability to bounce back (\"get up off the mat\") and return better and smarter. Being a \"bullhead\" saves the writer's sanity.",
+      "source_section": "Final Chapter / Concluding Pages",
+      "difficulty": "Medium",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "bullhead",
+        "get up off the mat",
+        "Based",
+        "Because",
+        "Final Chapter",
+        "Concluding Pages"
+      ],
+      "evidence_type": "Multi-Section",
+      "evaluation_tags": [
+        "reasoning",
+        "grounded_qa"
+      ]
+    },
+    {
+      "question_id": "Q_004",
+      "document_id": "DOC-SNYDER-STC",
+      "question_type": "Table/Image/Chart Understanding",
+      "question": "(Cross-Reference) In the endorsements section, which television show and movies is David Hoberman explicitly credited with producing?",
+      "ground_truth_answer": "The Shaggy Dog (2005), Raising Helen, Walking Tall, Bringing Down the House, and Monk (TV).",
+      "source_section": "Front Matter -> Endorsements",
+      "difficulty": "Medium",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "2005",
+        "Cross-Reference",
+        "David Hoberman",
+        "The Shaggy Dog",
+        "Raising Helen",
+        "Walking Tall",
+        "Bringing Down",
+        "House",
+        "Monk",
+        "Front Matter"
+      ],
+      "evidence_type": "Table",
+      "evaluation_tags": [
+        "table_understanding"
+      ]
+    },
+    {
+      "question_id": "Q_005",
+      "document_id": "DOC-SNYDER-STC",
+      "question_type": "Multi-Hop Reasoning",
+      "question": "What specific two-word phrase does the author mention you will write for the \"hundredth time,\" and what emotional state does he suggest you should try to maintain to ensure you are on the right track when writing it?",
+      "ground_truth_answer": "The phrase is \"FADE IN:\". The author suggests you should try to \"find the fun\" in everything you write, because having fun lets you know you're on the right track and keeps you as excited as you were the first time you wrote it.",
+      "source_section": "Final Chapter / Concluding Pages",
+      "difficulty": "Hard",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "hundredth time,",
+        "FADE IN:",
+        "find the fun",
+        "FADE IN",
+        "Final Chapter",
+        "Concluding Pages"
+      ],
+      "evidence_type": "Multi-Section",
+      "evaluation_tags": [
+        "multi_hop",
+        "reasoning",
+        "grounded_qa"
+      ]
+    },
+    {
+      "question_id": "Q_001",
+      "document_id": "DOC-MO-DHSS-WATER",
+      "question_type": "Fact Retrieval",
+      "question": "What is the acceptable sample volume range for the new water bacterial testing bottles introduced by the MSPHL?",
+      "ground_truth_answer": "The sample volume must be between the two lines on the bottle, which is 100-120 mL.",
+      "source_section": "Page 1 -> NEW SAMPLE BOTTLES & Page 5 -> Two Fill Lines",
+      "difficulty": "Easy",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "100",
+        "120",
+        "1",
+        "5",
+        "MSPHL",
+        "Page",
+        "NEW SAMPLE BOTTLES",
+        "Two Fill Lines"
+      ],
+      "evidence_type": "Text",
+      "evaluation_tags": [
+        "retrieval",
+        "factoid"
+      ]
+    },
+    {
+      "question_id": "Q_002",
+      "document_id": "DOC-MO-DHSS-WATER",
+      "question_type": "Section Retrieval",
+      "question": "On which page and under what specific heading are the guidelines for completing the \"Sample Type\" field for \"Repeat\" and \"Replacement\" samples detailed?",
+      "ground_truth_answer": "Page 7, under \"INSTRUCTIONS FOR COMPLETING ENVIRONMENTAL SAMPLE COLLECTION FORM\" -> \"Sample Type:\".",
+      "source_section": "Page 7 -> Sample Type",
+      "difficulty": "Easy",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "Sample Type",
+        "Repeat",
+        "Replacement",
+        "INSTRUCTIONS FOR COMPLETING ENVIRONMENTAL SAMPLE COLLECTION FORM",
+        "Sample Type:",
+        "7,",
+        "7",
+        "Page",
+        "INSTRUCTIONS FOR COMPLETING ENVIRONMENTAL SAMPLE",
+        "COLLECTION FORM"
+      ],
+      "evidence_type": "Text",
+      "evaluation_tags": [
+        "retrieval",
+        "section_lookup"
+      ]
+    },
+    {
+      "question_id": "Q_003",
+      "document_id": "DOC-MO-DHSS-WATER",
+      "question_type": "Reasoning",
+      "question": "If a public water system is notified of a coliform-positive routine sample, what is the required time frame for collecting repeat samples, and can they be collected over multiple days?",
+      "ground_truth_answer": "Repeat samples must be taken within 24 hours of being notified of the positive sample, and all repeats must be taken on the same day.",
+      "source_section": "Page 7 -> Sample Type -> Repeat",
+      "difficulty": "Medium",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "24",
+        "7",
+        "Repeat",
+        "Page",
+        "Sample Type"
+      ],
+      "evidence_type": "Multi-Section",
+      "evaluation_tags": [
+        "reasoning",
+        "grounded_qa"
+      ]
+    },
+    {
+      "question_id": "Q_004",
+      "document_id": "DOC-MO-DHSS-WATER",
+      "question_type": "Table/Image/Chart Understanding",
+      "question": "Based on the visual instructions on page 6 for \"Bacteriological Sample Collection Procedures,\" which two specific types of water fixtures are explicitly marked with an \"X\" indicating \"DO NOT USE\"?",
+      "ground_truth_answer": "Frost-Proof Hydrant and Hot-Cold Mixing Faucet.",
+      "source_section": "Page 6 -> Bacteriological Sample Collection Procedures (Bottom Images)",
+      "difficulty": "Medium",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "Bacteriological Sample Collection Procedures,",
+        "X",
+        "DO NOT USE",
+        "6",
+        "Based",
+        "Bacteriological Sample Collection Procedures",
+        "Frost-Proof Hydrant",
+        "Hot-Cold Mixing Faucet",
+        "Page",
+        "Bottom Images"
+      ],
+      "evidence_type": "Figure",
+      "evaluation_tags": [
+        "figure_understanding"
+      ]
+    },
+    {
+      "question_id": "Q_005",
+      "document_id": "DOC-MO-DHSS-WATER",
+      "question_type": "Multi-Hop Reasoning",
+      "question": "If a facility collects a water sample on a Friday morning, why might the MSPHL reject the sample if it is shipped via the U.S. Postal Service instead of the DHSS contract courier?",
+      "ground_truth_answer": "The EPA requires samples to be received and tested within 30 hours of collection. Using the U.S. Postal Service may fail to meet this 30-hour transit requirement, and samples are explicitly instructed not to be en route to the laboratory over a weekend.",
+      "source_section": "Page 8 -> Shipping Instructions",
+      "difficulty": "Hard",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "30",
+        "8",
+        "Friday",
+        "MSPHL",
+        "Postal Service",
+        "DHSS",
+        "The EPA",
+        "Using",
+        "Page",
+        "Shipping Instructions"
+      ],
+      "evidence_type": "Multi-Section",
+      "evaluation_tags": [
+        "multi_hop",
+        "reasoning",
+        "grounded_qa"
+      ]
+    },
+    {
+      "question_id": "Q_001",
+      "document_id": "DOC-TIMES-ANNUAL-1949",
+      "question_type": "Fact Retrieval",
+      "question": "According to the advertisement in the document, what are the specific dates on which the National Bank of India, Ltd. was registered in London and originally established in Calcutta?",
+      "ground_truth_answer": "It was registered in London on the 23rd March, 1866, and established in Calcutta on the 29th September, 1863.",
+      "source_section": "Page 7 -> Advertisement for National Bank of India, Ltd.",
+      "difficulty": "Easy",
+      "OCR_document": true,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "23",
+        "1866,",
+        "29",
+        "1863.",
+        "7",
+        "According",
+        "National Bank",
+        "India",
+        "Ltd",
+        "London"
+      ],
+      "evidence_type": "Text",
+      "evaluation_tags": [
+        "retrieval",
+        "factoid"
+      ]
+    },
+    {
+      "question_id": "Q_002",
+      "document_id": "DOC-TIMES-ANNUAL-1949",
+      "question_type": "Section Retrieval",
+      "question": "In which specific story and by what author is the rivalry between two hillmen lawyers, Mohan Ram and Bhowani Dat, chronicled?",
+      "ground_truth_answer": "The story is \"Rivals No More\" authored by Philip Woodruff.",
+      "source_section": "Contents (Page 14) & Story \"Rivals No More\" (Page 15)",
+      "difficulty": "Easy",
+      "OCR_document": true,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "Rivals No More",
+        "14",
+        "15",
+        "Mohan Ram",
+        "Bhowani Dat",
+        "Philip Woodruff",
+        "Contents",
+        "Page",
+        "Story"
+      ],
+      "evidence_type": "Text",
+      "evaluation_tags": [
+        "retrieval",
+        "section_lookup"
+      ]
+    },
+    {
+      "question_id": "Q_003",
+      "document_id": "DOC-TIMES-ANNUAL-1949",
+      "question_type": "Reasoning",
+      "question": "In \"The Simplicity of Yesterday,\" why does Field-Marshal Sir Claude Auchinleck suggest that despite the primitive nature of the barracks (lacking ceilings, glass windows, and proper lighting), the sepoys were likely housed as well as or better than in their own homes?",
+      "ground_truth_answer": "He notes that the buildings were reasonably cool and weather-proof with deep verandahs, the surroundings were more hygienic than their native villages, and the lack of proper lighting mattered little since very few of the men could read or write at the time.",
+      "source_section": "\"The Simplicity of Yesterday\" -> Section discussing barracks",
+      "difficulty": "Medium",
+      "OCR_document": true,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "The Simplicity of Yesterday,",
+        "The Simplicity of Yesterday",
+        "The Simplicity",
+        "Yesterday",
+        "Field-Marshal Sir Claude Auchinleck",
+        "Section"
+      ],
+      "evidence_type": "Multi-Section",
+      "evaluation_tags": [
+        "reasoning",
+        "grounded_qa"
+      ]
+    },
+    {
+      "question_id": "Q_004",
+      "document_id": "DOC-TIMES-ANNUAL-1949",
+      "question_type": "Table/Image/Chart Understanding",
+      "question": "Based on the visual descriptions in \"Indian Art through Western Eyes,\" what is the 11th-century sandstone sculpture from Vishnupur, Gaya, Bihar depicting, and what style does it exemplify?",
+      "ground_truth_answer": "It depicts Avalokitesvara and is a typical example of the Pala style.",
+      "source_section": "\"Indian Art through Western Eyes\" -> Image Caption of Avalokitesvara",
+      "difficulty": "Medium",
+      "OCR_document": true,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "Indian Art through Western Eyes,",
+        "Indian Art through Western Eyes",
+        "11",
+        "Based",
+        "Indian Art",
+        "Western Eyes",
+        "Vishnupur",
+        "Gaya",
+        "Bihar",
+        "Avalokitesvara"
+      ],
+      "evidence_type": "Figure",
+      "evaluation_tags": [
+        "figure_understanding"
+      ]
+    },
+    {
+      "question_id": "Q_005",
+      "document_id": "DOC-TIMES-ANNUAL-1949",
+      "question_type": "Multi-Hop Reasoning",
+      "question": "In the story \"The Higher the Fewer,\" how does Mr. Harrington end up with the three Pekinese dogs, and how does the American girl he meets explain why the dogs initially jumped on her in recognition?",
+      "ground_truth_answer": "Mr. Harrington ended up with the dogs because his boss (J.G.) asked him to look after them for Mrs. Van Houten while she went to a nursing home. The girl explains that the dogs jumped on her because her father had married Mrs. Van Houten in Philadelphia the previous fall; thus, she had met the dogs when they were bought in Paris and they recognized her smell.",
+      "source_section": "\"The Higher the Fewer\" by B. L. Jacot",
+      "difficulty": "Hard",
+      "OCR_document": true,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "The Higher the Fewer,",
+        "The Higher the Fewer",
+        "The Higher",
+        "Fewer",
+        "Harrington",
+        "Pekinese",
+        "American",
+        "Mrs",
+        "Van Houten",
+        "Philadelphia"
+      ],
+      "evidence_type": "Multi-Section",
+      "evaluation_tags": [
+        "multi_hop",
+        "reasoning",
+        "grounded_qa"
+      ]
+    },
+    {
+      "question_id": "Q_001",
+      "document_id": "DOC-GOI-ES-2025-26",
+      "question_type": "Fact Retrieval",
+      "question": "According to the title pages, which specific division and department prepared the Economic Survey 2025-26?",
+      "ground_truth_answer": "The Economic Division, Department of Economic Affairs, Ministry of Finance.",
+      "source_section": "Page 2",
+      "difficulty": "Easy",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "2025",
+        "26",
+        "2",
+        "According",
+        "Economic Survey",
+        "The Economic Division",
+        "Department",
+        "Economic Affairs",
+        "Ministry",
+        "Finance"
+      ],
+      "evidence_type": "Text",
+      "evaluation_tags": [
+        "retrieval",
+        "factoid"
+      ]
+    },
+    {
+      "question_id": "Q_002",
+      "document_id": "DOC-GOI-ES-2025-26",
+      "question_type": "Section Retrieval",
+      "question": "On which page number does the section titled \"Global Economic Growth - Fragile and Diverging\" begin?",
+      "ground_truth_answer": "Page 2.",
+      "source_section": "CONTENTS (Page 4) -> Chapter 1",
+      "difficulty": "Easy",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "Global Economic Growth - Fragile and Diverging",
+        "2.",
+        "4",
+        "1",
+        "Global Economic Growth",
+        "Fragile",
+        "Diverging",
+        "Page",
+        "CONTENTS",
+        "Chapter"
+      ],
+      "evidence_type": "Text",
+      "evaluation_tags": [
+        "retrieval",
+        "section_lookup"
+      ]
+    },
+    {
+      "question_id": "Q_003",
+      "document_id": "DOC-GOI-ES-2025-26",
+      "question_type": "Reasoning",
+      "question": "Why is the re-classification of non-polluting industries as \"White Category\" significant under the tracking action PA19?",
+      "ground_truth_answer": "It simplifies regulatory compliance by easing the granting of \"Consent to Establish\" and \"Consent to Operate\" under the Air Act, 1981, and the Water Act, 1974.",
+      "source_section": "Action Tracking Table (PA19)",
+      "difficulty": "Medium",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "White Category",
+        "Consent to Establish",
+        "Consent to Operate",
+        "19",
+        "1981,",
+        "1974.",
+        "PA19",
+        "Consent",
+        "Establish",
+        "Operate"
+      ],
+      "evidence_type": "Multi-Section",
+      "evaluation_tags": [
+        "reasoning",
+        "grounded_qa"
+      ]
+    },
+    {
+      "question_id": "Q_004",
+      "document_id": "DOC-GOI-ES-2025-26",
+      "question_type": "Table/Image/Chart Understanding",
+      "question": "In the policy tracking table, what do the acronyms \"AI\" and \"UI\" denote at the bottom of the table?",
+      "ground_truth_answer": "\"AI\" stands for \"Already Implemented\" and \"UI\" stands for \"Under Implementation\".",
+      "source_section": "Policy Action Tracking Table (Footer)",
+      "difficulty": "Medium",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "AI",
+        "UI",
+        "Already Implemented",
+        "Under Implementation",
+        "Policy Action Tracking Table",
+        "Footer"
+      ],
+      "evidence_type": "Table",
+      "evaluation_tags": [
+        "table_understanding"
+      ]
+    },
+    {
+      "question_id": "Q_005",
+      "document_id": "DOC-GOI-ES-2025-26",
+      "question_type": "Multi-Hop Reasoning",
+      "question": "If a medium-risk business seeks to obtain Building Permits and Occupancy Certificates, what specific reform is indicated under action PA22, and how does action PA23 propose to streamline this process further?",
+      "ground_truth_answer": "Action PA22 indicates the introduction of \"Third Party Inspections\" for low & medium risk businesses for all approvals (like Building Permits and Occupancy Certificates). Action PA23 proposes to streamline this further by bringing all State level services into a State Single Window System and linking it to the National Single Window System (NSWS).",
+      "source_section": "Policy Action Tracking Table (PA22, PA23)",
+      "difficulty": "Hard",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "Third Party Inspections",
+        "22,",
+        "23",
+        "22",
+        "Building Permits",
+        "Occupancy Certificates",
+        "PA22",
+        "PA23",
+        "Action PA22",
+        "Action PA23"
+      ],
+      "evidence_type": "Multi-Section",
+      "evaluation_tags": [
+        "multi_hop",
+        "reasoning",
+        "grounded_qa"
+      ]
+    },
+    {
+      "question_id": "Q_001",
+      "document_id": "DOC-IRTB-2026-396",
+      "question_type": "Fact Retrieval",
+      "question": "What is the annual inland subscription charge for non-railway employees for the Indian Railway Technical Bulletin?",
+      "ground_truth_answer": "Rs. 400/- (excluding postal charges).",
+      "source_section": "Page 3 -> Subscription Table",
+      "difficulty": "Easy",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "400",
+        "3",
+        "Indian Railway Technical Bulletin",
+        "Page",
+        "Subscription Table"
+      ],
+      "evidence_type": "Text",
+      "evaluation_tags": [
+        "retrieval",
+        "factoid"
+      ]
+    },
+    {
+      "question_id": "Q_002",
+      "document_id": "DOC-IRTB-2026-396",
+      "question_type": "Section Retrieval",
+      "question": "Under which specific section is the proposal for the \"Establishment of Railway Cybersecurity Authority (RCA)\" discussed in the article on strengthening IT-OT cyber resilience?",
+      "ground_truth_answer": "Section 7.",
+      "source_section": "Article \"Strengthening IT-OT Cyber Resilience in Indian Railways...\" -> Section 7",
+      "difficulty": "Easy",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "Establishment of Railway Cybersecurity Authority (RCA)",
+        "Strengthening IT-OT Cyber Resilience in Indian Railways...",
+        "7.",
+        "7",
+        "Establishment",
+        "Railway Cybersecurity Authority",
+        "RCA",
+        "IT-OT",
+        "Section",
+        "Article"
+      ],
+      "evidence_type": "Text",
+      "evaluation_tags": [
+        "retrieval",
+        "section_lookup"
+      ]
+    },
+    {
+      "question_id": "Q_003",
+      "document_id": "DOC-IRTB-2026-396",
+      "question_type": "Reasoning",
+      "question": "Why does the Caution Order Speed Analysis Tool (COSA) provide a significant safety monitoring advantage over the traditional method of analyzing Speedometer (SPM) data?",
+      "ground_truth_answer": "The traditional method required manual downloading and visual comparison of speed graphs, which was time-consuming, prone to human error, and delayed feedback. COSA automates this by synchronizing real-time GPS-based RTIS data with kilometer masters and caution orders to quickly detect overspeed violations and generate automated reports for multiple trains simultaneously.",
+      "source_section": "Article \"COSA & BPAT...\" -> Introduction & Section 1 (Caution order Speed Analysis Tool)",
+      "difficulty": "Medium",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "COSA & BPAT...",
+        "1",
+        "Caution Order Speed Analysis Tool",
+        "COSA",
+        "Speedometer",
+        "SPM",
+        "GPS-based RTIS",
+        "Article",
+        "BPAT",
+        "Introduction"
+      ],
+      "evidence_type": "Multi-Section",
+      "evaluation_tags": [
+        "reasoning",
+        "grounded_qa"
+      ]
+    },
+    {
+      "question_id": "Q_004",
+      "document_id": "DOC-IRTB-2026-396",
+      "question_type": "Table/Image/Chart Understanding",
+      "question": "According to \"Table-2: Wheels, Defects and Condemning limits\", what is the condemning limit for the wheel diameter of a conventional locomotive?",
+      "ground_truth_answer": "1016 mm.",
+      "source_section": "Article \"A Case Study of Izzatnagar Division...\" -> Section 3 -> Table-2",
+      "difficulty": "Medium",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "Table-2: Wheels, Defects and Condemning limits",
+        "A Case Study of Izzatnagar Division...",
+        "2",
+        "1016",
+        "3",
+        "According",
+        "Table-2",
+        "Wheels",
+        "Defects",
+        "Condemning"
+      ],
+      "evidence_type": "Table",
+      "evaluation_tags": [
+        "table_understanding"
+      ]
+    },
+    {
+      "question_id": "Q_005",
+      "document_id": "DOC-IRTB-2026-396",
+      "question_type": "Multi-Hop Reasoning",
+      "question": "In the AI-driven load management framework, what specific sensors are utilized to gather coach occupancy data, and how does the reinforcement learning agent mathematically penalize the mismatch between predicted and actual coach load in its reward function?",
+      "ground_truth_answer": "Coach occupancy data is gathered using infrared (IR), pressure, or camera-based sensors. The reinforcement learning agent penalizes the mismatch in its reward function using the term: $-\\lambda\\sum_{i=1}^{N}\\{L_{i}(pred)-L_{i}(actual)\\}$, where $\\lambda$ acts as the penalty multiplier.",
+      "source_section": "Article \"An Intelligent Load Management Framework...\" -> Section 4 (Al-Based Load Distribution) & Section 5 (Data Acquisition)",
+      "difficulty": "Hard",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "An Intelligent Load Management Framework...",
+        "1",
+        "4",
+        "5",
+        "AI-driven",
+        "Coach",
+        "Article",
+        "An Intelligent Load Management Framework",
+        "Section",
+        "Al-Based Load Distribution"
+      ],
+      "evidence_type": "Multi-Section",
+      "evaluation_tags": [
+        "multi_hop",
+        "reasoning",
+        "grounded_qa"
+      ]
+    },
+    {
+      "question_id": "Q_001",
+      "document_id": "DOC-RBI-AR-2025-26",
+      "question_type": "Fact Retrieval",
+      "question": "What was the Indian Rupee (INR) depreciation percentage and the closing value of the BSE Sensex at the end of March 2026?",
+      "ground_truth_answer": "The INR closed lower by 9.9 per cent. The BSE Sensex declined by 7.1 per cent to close at 71,948 at end-March 2026.",
+      "source_section": "ECONOMIC REVIEW -> Foreign Exchange Market & Equity Market",
+      "difficulty": "Easy",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "2026",
+        "9.9",
+        "7.1",
+        "71,948",
+        "2026.",
+        "Indian Rupee",
+        "INR",
+        "BSE Sensex",
+        "March",
+        "The INR"
+      ],
+      "evidence_type": "Text",
+      "evaluation_tags": [
+        "retrieval",
+        "factoid"
+      ]
+    },
+    {
+      "question_id": "Q_002",
+      "document_id": "DOC-RBI-AR-2025-26",
+      "question_type": "Section Retrieval",
+      "question": "Under which specific section is the \"Scheme for Facilitating Accelerated Payout - Inoperative Accounts and Unclaimed Deposits\" detailed?",
+      "ground_truth_answer": "It is detailed under Chapter VI (REGULATION, SUPERVISION AND FINANCIAL STABILITY) -> Section 3 (REGULATION OF FINANCIAL INTERMEDIARIES) -> Department of Regulation.",
+      "source_section": "Chapter VI -> Section 3 -> Scheme for Facilitating Accelerated Payout - Inoperative Accounts and Unclaimed Deposits",
+      "difficulty": "Easy",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "Scheme for Facilitating Accelerated Payout - Inoperative Accounts and Unclaimed Deposits",
+        "3",
+        "Scheme",
+        "Facilitating Accelerated Payout",
+        "Inoperative Accounts",
+        "Unclaimed Deposits",
+        "Chapter VI",
+        "REGULATION",
+        "SUPERVISION AND FINANCIAL STABILITY",
+        "Section"
+      ],
+      "evidence_type": "Text",
+      "evaluation_tags": [
+        "retrieval",
+        "section_lookup"
+      ]
+    },
+    {
+      "question_id": "Q_003",
+      "document_id": "DOC-RBI-AR-2025-26",
+      "question_type": "Reasoning",
+      "question": "Why did the Reserve Bank launch the 'Scheme for Facilitating Accelerated Payout - Inoperative Accounts and Unclaimed Deposits', and how long will the scheme run?",
+      "ground_truth_answer": "The scheme was launched to encourage banks to actively pursue customers/depositors to reactivate inoperative accounts and return unclaimed amounts lying with the Depositor Education and Awareness (DEA) Fund, thereby reducing existing stock and fresh accretions. It will run for one year, from October 1, 2025, to September 30, 2026.",
+      "source_section": "Chapter VI -> Scheme for Facilitating Accelerated Payout - Inoperative Accounts and Unclaimed Deposits",
+      "difficulty": "Medium",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "1,",
+        "2025,",
+        "30,",
+        "2026.",
+        "Reserve Bank",
+        "Scheme",
+        "Facilitating Accelerated Payout",
+        "Inoperative Accounts",
+        "Unclaimed Deposits",
+        "Depositor Education"
+      ],
+      "evidence_type": "Multi-Section",
+      "evaluation_tags": [
+        "reasoning",
+        "grounded_qa"
+      ]
+    },
+    {
+      "question_id": "Q_004",
+      "document_id": "DOC-RBI-AR-2025-26",
+      "question_type": "Table/Image/Chart Understanding",
+      "question": "According to \"Table II.2.4: Agricultural Crop Production\", what was the percentage variation in the production of Sugarcane (Cane) in the 2025-26 Second Advance Estimates compared to the 2024-25 Final Estimates?",
+      "ground_truth_answer": "The production of Sugarcane (Cane) increased by 10.0 per cent.",
+      "source_section": "ECONOMIC REVIEW -> Table II.2.4: Agricultural Crop Production",
+      "difficulty": "Medium",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "Table II.2.4: Agricultural Crop Production",
+        "2.4",
+        "2025",
+        "26",
+        "2024",
+        "25",
+        "10.0",
+        "According",
+        "Table II",
+        "Agricultural Crop Production"
+      ],
+      "evidence_type": "Table",
+      "evaluation_tags": [
+        "table_understanding"
+      ]
+    },
+    {
+      "question_id": "Q_005",
+      "document_id": "DOC-RBI-AR-2025-26",
+      "question_type": "Multi-Hop Reasoning",
+      "question": "If a public sector bank seeks to deploy artificial intelligence models for near-real-time identification of mule accounts, which specific tool developed by the Reserve Bank Innovation Hub (RBIH) should they use, and under which overarching Reserve Bank framework would the governance and ethical deployment of such AI models fall?",
+      "ground_truth_answer": "The bank should use \"MuleHunter.ai™\" developed by RBIH for identifying mule accounts. The governance and ethical deployment of this AI would fall under the \"Framework for Responsible and Ethical Enablement of Artificial Intelligence (FREE-AI)\" framework.",
+      "source_section": "Chapter VI -> FinTech Department & Box VI.2: FREE-AI in the Financial Sector – Key Recommendations",
+      "difficulty": "Hard",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "MuleHunter.ai™",
+        "Framework for Responsible and Ethical Enablement of Artificial Intelligence (FREE-AI)",
+        "2",
+        "Reserve Bank Innovation Hub",
+        "RBIH",
+        "Reserve Bank",
+        "MuleHunter",
+        "Framework",
+        "Responsible",
+        "Ethical Enablement"
+      ],
+      "evidence_type": "Multi-Section",
+      "evaluation_tags": [
+        "multi_hop",
+        "reasoning",
+        "grounded_qa"
+      ]
+    },
+    {
+      "question_id": "Q_001",
+      "document_id": "DOC-RDSO-AR-2425",
+      "question_type": "Fact Retrieval",
+      "question": "What was the total amount of Miscellaneous Receipts collected by RDSO in the financial year 2023-2024?",
+      "ground_truth_answer": "Rs. 126.15 Crores.",
+      "source_section": "Page 34 -> MISC RECEIPTS PROFILE OF RDSO -> Misc. Receipts during years Table",
+      "difficulty": "Easy",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "2023",
+        "2024",
+        "126.15",
+        "34",
+        "Miscellaneous Receipts",
+        "RDSO",
+        "Crores",
+        "Page",
+        "MISC RECEIPTS PROFILE OF RDSO",
+        "Misc"
+      ],
+      "evidence_type": "Text",
+      "evaluation_tags": [
+        "retrieval",
+        "factoid"
+      ]
+    },
+    {
+      "question_id": "Q_002",
+      "document_id": "DOC-RDSO-AR-2425",
+      "question_type": "Section Retrieval",
+      "question": "Under which specific section and directorate are the details regarding the development of the \"Hydrogen Fuel Cell Based 1600 HP Diesel Electric Multiple Unit (DEMU) Train\" provided?",
+      "ground_truth_answer": "It is provided under the \"RESEARCH\" section, within the \"Research Directorate\".",
+      "source_section": "Page 60 -> RESEARCH -> Hydrogen Fuel Cell Based 1600 HP Diesel Electric Multiple Unit (DEMU) Train",
+      "difficulty": "Easy",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "Hydrogen Fuel Cell Based 1600 HP Diesel Electric Multiple Unit (DEMU) Train",
+        "RESEARCH",
+        "Research Directorate",
+        "1600",
+        "60",
+        "Hydrogen Fuel Cell Based",
+        "HP Diesel Electric Multiple Unit",
+        "DEMU",
+        "Train",
+        "Page"
+      ],
+      "evidence_type": "Text",
+      "evaluation_tags": [
+        "retrieval",
+        "section_lookup"
+      ]
+    },
+    {
+      "question_id": "Q_003",
+      "document_id": "DOC-RDSO-AR-2425",
+      "question_type": "Reasoning",
+      "question": "Why was it necessary to modify the ZDM3D NG Locomotives with an additional compressor for operations in the Kalka-Shimla section?",
+      "ground_truth_answer": "The modification was necessary to compensate for the shortage of air requirement, which caused MR pressure to drop to 5.2 kg/cm2 during down-gradient runs. This shortage was due to the higher gross weight and the additional auxiliary air-consuming equipment (like air brake systems, RMPU, and bio-vacuum toilets) fitted on the newly built Vistadome coaches.",
+      "source_section": "Page 85 -> MOTIVE POWER -> Modification in ZDM3D Locomotives by Providing an Additional Compressor to Cater to the Air Requirement for Newly Built Vistadome Coaches",
+      "difficulty": "Medium",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "3",
+        "5.2",
+        "2",
+        "85",
+        "ZDM3D NG Locomotives",
+        "Kalka-Shimla",
+        "RMPU",
+        "Vistadome",
+        "Page",
+        "MOTIVE POWER"
+      ],
+      "evidence_type": "Multi-Section",
+      "evaluation_tags": [
+        "reasoning",
+        "grounded_qa"
+      ]
+    },
+    {
+      "question_id": "Q_004",
+      "document_id": "DOC-RDSO-AR-2425",
+      "question_type": "Table/Image/Chart Understanding",
+      "question": "According to the \"Status of CAPEX up to April-2025\" table under Plan Head 18, which source of funds had the highest actual expenditure up to April 2025, and what was the exact amount?",
+      "ground_truth_answer": "The \"DF\" (Development Fund) had the highest actual expenditure up to April 2025, amounting to Rs. 12.71 Crores.",
+      "source_section": "Page 33 -> Status of CAPEX up to April-2025 -> Table",
+      "difficulty": "Medium",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "Status of CAPEX up to April-2025",
+        "DF",
+        "2025",
+        "18,",
+        "2025,",
+        "12.71",
+        "33",
+        "According",
+        "Status",
+        "CAPEX"
+      ],
+      "evidence_type": "Table",
+      "evaluation_tags": [
+        "table_understanding"
+      ]
+    },
+    {
+      "question_id": "Q_005",
+      "document_id": "DOC-RDSO-AR-2425",
+      "question_type": "Multi-Hop Reasoning",
+      "question": "Which certifying body conducted the Phase-II Certification Audit leading to RDSO's Integrated Management System (IMS) certification, and according to the reproduced certificate texts, what three specific ISO standards are covered under this IMS certification?",
+      "ground_truth_answer": "The certifying body was M/s Vexil Business Process Services Private Limited. The IMS certification covers ISO 14001:2015 (Environment Management System), ISO 45001:2018 (Occupational Health & Safety Management System), and ISO 50001:2018 (Energy Management System).",
+      "source_section": "Page 12 -> Integrated Management System (IMS) Certification of RDSO & Pages 13-14 -> VEXIL Certificates",
+      "difficulty": "Hard",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "14001",
+        "2015",
+        "45001",
+        "2018",
+        "50001",
+        "12",
+        "13",
+        "14",
+        "Phase-II Certification Audit",
+        "RDSO"
+      ],
+      "evidence_type": "Multi-Section",
+      "evaluation_tags": [
+        "multi_hop",
+        "reasoning",
+        "grounded_qa"
+      ]
+    },
+    {
+      "question_id": "Q_001",
+      "document_id": "DOC-RDSO-RES-2005",
+      "question_type": "Fact Retrieval",
+      "question": "What are the two primary design methods identified for analyzing the internal stability of reinforced soil walls?",
+      "ground_truth_answer": "The Tie-back wedge method and the Coherent Gravity method.",
+      "source_section": "Section 7.1.1 Basis for design -> Internal stability & Fig 18",
+      "difficulty": "Easy",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "7.1.1",
+        "18",
+        "The Tie-back",
+        "Coherent Gravity",
+        "Section",
+        "Basis",
+        "Internal",
+        "Fig"
+      ],
+      "evidence_type": "Text",
+      "evaluation_tags": [
+        "retrieval",
+        "factoid"
+      ]
+    },
+    {
+      "question_id": "Q_002",
+      "document_id": "DOC-RDSO-RES-2005",
+      "question_type": "Section Retrieval",
+      "question": "In which section and on what page is the equation for the spacing constant (Q) defined for steep slope design?",
+      "ground_truth_answer": "Section 8.2 (Design Chart Procedure), Step 6, on Page 36.",
+      "source_section": "Section 8.2 -> Step 6 (Page 36)",
+      "difficulty": "Easy",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "8.2",
+        "6,",
+        "36.",
+        "6",
+        "36",
+        "Section",
+        "Design Chart Procedure",
+        "Step",
+        "Page"
+      ],
+      "evidence_type": "Text",
+      "evaluation_tags": [
+        "retrieval",
+        "section_lookup"
+      ]
+    },
+    {
+      "question_id": "Q_003",
+      "document_id": "DOC-RDSO-RES-2005",
+      "question_type": "Reasoning",
+      "question": "Why is it recommended to embed the toe of a reinforced earth structure below the ground surface?",
+      "ground_truth_answer": "Embedment is recommended to avoid load failure by punching in the vicinity of the facing, to avoid the phenomenon of local soil flow (similar to piping), and to mitigate the risks associated with frost depth and scour.",
+      "source_section": "Section 7.1.2 Initial Dimension -> Embedment (Page 24)",
+      "difficulty": "Medium",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "7.1.2",
+        "24",
+        "Embedment",
+        "Section",
+        "Initial Dimension",
+        "Page"
+      ],
+      "evidence_type": "Multi-Section",
+      "evaluation_tags": [
+        "reasoning",
+        "grounded_qa"
+      ]
+    },
+    {
+      "question_id": "Q_004",
+      "document_id": "DOC-RDSO-RES-2005",
+      "question_type": "Table/Image/Chart Understanding",
+      "question": "According to \"Table 4: Values of interaction coefficient (α')\", what is the recommended interaction coefficient value range when pulverized fuel ash is used as the soil?",
+      "ground_truth_answer": "0.8 to 0.85.",
+      "source_section": "Section 7.1.5.2 -> Table 4 (Page 31)",
+      "difficulty": "Medium",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "Table 4: Values of interaction coefficient (α')",
+        "4",
+        "0.8",
+        "0.85.",
+        "7.1.5.2",
+        "31",
+        "According",
+        "Table",
+        "Values",
+        "Section"
+      ],
+      "evidence_type": "Table",
+      "evaluation_tags": [
+        "table_understanding"
+      ]
+    },
+    {
+      "question_id": "Q_005",
+      "document_id": "DOC-RDSO-RES-2005",
+      "question_type": "Multi-Hop Reasoning",
+      "question": "If a designer is calculating the safety factor for a geogrid (FS_grid) used in a crushed gravel embankment, what is the value of the partial factor for construction (FS_construction) that must be used, and what is the overarching equation to calculate FS_grid?",
+      "ground_truth_answer": "The partial factor for construction (FS_construction) for crushed gravel is 1.10. The overarching equation is: FS_grid = FS_creep * FS_construction * FS_chemical * FS_biological * FS_junction.",
+      "source_section": "Section 8.2 Design Chart Procedure -> Step 3 & Table 5 (Page 35)",
+      "difficulty": "Hard",
+      "OCR_document": false,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "1.10.",
+        "8.2",
+        "3",
+        "5",
+        "35",
+        "Section",
+        "Design Chart Procedure",
+        "Step",
+        "Table",
+        "Page"
+      ],
+      "evidence_type": "Multi-Section",
+      "evaluation_tags": [
+        "multi_hop",
+        "reasoning",
+        "grounded_qa"
+      ]
+    }
+  ]
+}

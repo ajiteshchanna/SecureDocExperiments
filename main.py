@@ -91,8 +91,107 @@ S = Session()
 
 # ─── HELPERS ──────────────────────────────────────────────────────────────────
 
+def _recover_chunks_from_vectorstore(vs) -> list:
+    """
+    Recover all Document chunks from a loaded LangChain FAISS vectorstore.
+
+    LangChain FAISS persists two artefacts:
+      index.faiss — the raw FAISS binary index (vectors only)
+      index.pkl   — a tuple of (InMemoryDocstore, index_to_docstore_id)
+
+    When load_vectorstore() succeeds, the docstore is already in memory at
+    vs.docstore._dict.  We reconstruct the chunk list in FAISS index order
+    (position 0 → ntotal-1) so that BM25 positional assumptions hold.
+
+    Returns:
+        List of Document objects in index order, or [] on any error.
+    """
+    try:
+        # index_to_docstore_id maps FAISS integer index -> UUID string
+        id_map = getattr(vs, "index_to_docstore_id", {})
+        store  = getattr(vs, "docstore", None)
+        if store is None:
+            return []
+
+        internal = getattr(store, "_dict", {})
+        if not internal:
+            return []
+
+        if id_map:
+            # Ordered recovery: respect FAISS positional order
+            chunks = []
+            for idx in range(len(id_map)):
+                uid = id_map.get(idx)
+                if uid and uid in internal:
+                    chunks.append(internal[uid])
+            # If ordered recovery succeeded, return it
+            if chunks:
+                return chunks
+
+        # Fallback: unordered recovery (order not guaranteed, still useful for BM25)
+        return list(internal.values())
+
+    except Exception as e:
+        logger.warning("Chunk recovery from vectorstore failed: %s", e)
+        return []
+
+
+def _log_vectorstore_diagnostics(vs, chunks: list) -> None:
+    """
+    Print diagnostic counts immediately after vectorstore load.
+
+    Output format:
+      FAISS vectors loaded     : 39111
+      Chunk metadata loaded    : 39111
+      Documents loaded         : 34
+      Indexed chunks available : 39111
+    """
+    try:
+        faiss_count = getattr(getattr(vs, "index", None), "ntotal", "?")
+    except Exception:
+        faiss_count = "?"
+
+    chunk_count = len(chunks)
+
+    # Count unique source documents
+    sources: set = set()
+    for c in chunks:
+        src = getattr(c, "metadata", {}).get("source", "")
+        if src:
+            sources.add(src)
+    doc_count = len(sources) if sources else "?"
+
+    print(f"\n  {'─'*44}")
+    print(f"  FAISS vectors loaded     : {faiss_count}")
+    print(f"  Chunk metadata loaded    : {chunk_count}")
+    print(f"  Documents loaded         : {doc_count}")
+    print(f"  Indexed chunks available : {chunk_count}")
+    print(f"  {'─'*44}")
+
+    # Validation: vector count must match chunk count
+    if isinstance(faiss_count, int) and chunk_count != faiss_count:
+        print(
+            f"\n  WARNING: Vector index loaded but chunk metadata mismatch."
+            f"\n           FAISS vectors: {faiss_count}  |  Chunks recovered: {chunk_count}"
+            f"\n           BM25 and citation tracking may be unreliable."
+            f"\n           Fix: re-run option 2 (Process All Documents).\n"
+        )
+        logger.warning(
+            "FAISS/chunk count mismatch: %d vectors vs %d chunks.",
+            faiss_count, chunk_count,
+        )
+
+
 def _ensure_vectorstore():
-    """Load vectorstore into session cache if not already loaded."""
+    """
+    Load vectorstore into session cache if not already loaded.
+
+    On first call after a fresh program start:
+      1. Loads FAISS index from disk (index.faiss + index.pkl)
+      2. Recovers all Document chunks from the embedded docstore
+      3. Populates S.all_chunks so BM25 and citation tracking work
+      4. Prints diagnostic counts and validates vector == chunk count
+    """
     if S.vectorstore is not None:
         return True
     from backend.vectorstore import load_vectorstore, index_exists
@@ -101,6 +200,18 @@ def _ensure_vectorstore():
         return False
     try:
         S.vectorstore = load_vectorstore()
+
+        # ── Recover chunks from the docstore embedded in the FAISS index ──────
+        # This is the fix for "Indexed chunks: 0" after a fresh program start.
+        # The Document objects are already in vs.docstore._dict — we just need
+        # to read them out.  menu_process() sets S.all_chunks directly after
+        # ingest_all(), so we only recover here if chunks are missing.
+        if not S.all_chunks:
+            S.all_chunks = _recover_chunks_from_vectorstore(S.vectorstore)
+
+        # ── Diagnostic logging ────────────────────────────────────────────────
+        _log_vectorstore_diagnostics(S.vectorstore, S.all_chunks)
+
         return True
     except Exception as e:
         err(f"Failed to load index: {e}")
@@ -118,6 +229,64 @@ def _ensure_slm():
     except Exception as e:
         err(f"SLM initialization failed: {e}")
         return False
+
+
+def _print_retrieval_health() -> None:
+    """
+    Print a retrieval health check panel before entering Q&A mode.
+
+    Checks:
+      - FAISS index in memory
+      - Embedding model loaded
+      - Chunk metadata available (all_chunks > 0)
+      - Source document count
+
+    Example output:
+      Retrieval Status:
+        FAISS Loaded       (39111 vectors)
+        Embeddings Loaded
+        Chunk Metadata     (39111 chunks)
+        Documents          (34 sources)
+    """
+    print("\n  Retrieval Status:")
+
+    # FAISS
+    if S.vectorstore is not None:
+        try:
+            n = S.vectorstore.index.ntotal
+            print(f"    [OK] FAISS Loaded       ({n:,} vectors)")
+        except Exception:
+            print("    [OK] FAISS Loaded")
+    else:
+        print("    [!!] FAISS Not Loaded")
+
+    # Embeddings
+    try:
+        from backend.embeddings import _embedder
+        if _embedder is not None:
+            print("    [OK] Embeddings Loaded")
+        else:
+            print("    [--] Embeddings Standby (loads on first query)")
+    except Exception:
+        print("    [--] Embeddings Standby")
+
+    # Chunks
+    chunk_count = len(S.all_chunks)
+    if chunk_count > 0:
+        print(f"    [OK] Chunk Metadata     ({chunk_count:,} chunks)")
+    else:
+        print("    [!!] Chunk Metadata Missing — BM25 disabled, citation tracking limited")
+
+    # Source documents
+    if S.all_chunks:
+        sources: set = set()
+        for c in S.all_chunks:
+            src = getattr(c, "metadata", {}).get("source", "")
+            if src:
+                sources.add(src)
+        if sources:
+            print(f"    [OK] Documents          ({len(sources):,} sources)")
+    print()
 
 
 def _experiment_badge() -> str:
@@ -236,11 +405,14 @@ def menu_ask():
         build_bm25_index(S.all_chunks)
         S.bm25_ready = True
 
+    # ── Retrieval health check ────────────────────────────────────────────────
+    _print_retrieval_health()
+
     model = S.slm.info().get("model", "?")
     chunks_count = len(S.all_chunks)
-    bm25_status = "✅ pre-built" if S.bm25_ready else ("⚠️ on-demand" if USE_BM25 else "OFF")
-    debug_status = "🔍 ON" if DEBUG_RETRIEVAL else "OFF"
-    print(f"\n  Model: {model}  |  Experiment: {EXPERIMENT_MODE}  |  Indexed chunks: {chunks_count}")
+    bm25_status = "pre-built" if S.bm25_ready else ("on-demand" if USE_BM25 else "OFF")
+    debug_status = "ON" if DEBUG_RETRIEVAL else "OFF"
+    print(f"  Model: {model}  |  Experiment: {EXPERIMENT_MODE}  |  Indexed chunks: {chunks_count}")
     print(f"  BM25 index: {bm25_status}  |  Debug: {debug_status}")
     print(f"  Context limit: {__import__('config').MAX_CONTEXT_CHARS} chars  |  Chunk size: {__import__('config').CHUNK_SIZE}")
     print("  Type 'quit' to return to the main menu.\n")

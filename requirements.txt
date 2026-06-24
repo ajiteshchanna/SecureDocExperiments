@@ -52,3 +52,13 @@ accelerate>=0.31.0
 numpy>=1.26.0
 tqdm>=4.66.0
 rich>=13.0.0
+
+# ─── Evaluation Framework ─────────────────────────────────────────────────────
+# Required for publication-ready metrics. Install with: pip install -r requirements.txt
+bert-score>=0.3.13          # BERTScore F1 (answer quality + context coverage Sc)
+rouge-score>=0.1.2          # ROUGE-L (summary / reasoning questions)
+scipy>=1.11.0               # Pearson, Spearman correlations; Wilcoxon test
+openpyxl>=3.1.0             # Excel (.xlsx) report export
+jiwer>=3.0.3                # WER / CER for OCR evaluation (fallback: pure Python)
+# NLI faithfulness model loaded at runtime via sentence_transformers (no extra pip):
+#   cross-encoder/nli-deberta-v3-base  (~400 MB, downloaded on first evaluation run)

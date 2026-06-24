@@ -1,9 +1,12 @@
 """
-SecureDocAI — OCR Metrics
+SecureDocAI -- OCR Metrics
 Computes Character Error Rate (CER) and Word Error Rate (WER).
 
-Both metrics are computed only when the evaluation item has ocr=True.
-Uses python-Levenshtein if installed, falls back to difflib (zero extra deps).
+Both metrics are computed only when the evaluation item has ocr=True or
+OCR_document=True.
+
+Preferred backend: jiwer (pip install jiwer) -- fast, production-grade.
+Fallback backend:  pure-Python Levenshtein DP (zero extra deps).
 
 Functions
 ---------
@@ -14,27 +17,19 @@ compute_ocr_metrics(hypothesis, reference, ocr_flag) -> dict
 
 from __future__ import annotations
 import re
+import logging
 from typing import Optional
 
+logger = logging.getLogger(__name__)
 
-# ─── EDIT DISTANCE ────────────────────────────────────────────────────────────
+
+# --- EDIT DISTANCE (pure Python fallback) ------------------------------------
 
 def _levenshtein(seq_a: list, seq_b: list) -> int:
     """
     Classic DP Levenshtein distance between two sequences.
     Works on character lists (CER) or word lists (WER).
-    Falls back to pure-Python when python-Levenshtein is unavailable.
     """
-    try:
-        import Levenshtein  # type: ignore
-        if isinstance(seq_a[0] if seq_a else "", str) and all(len(x) == 1 for x in seq_a):
-            # Character sequences — use fast C extension
-            return Levenshtein.distance("".join(seq_a), "".join(seq_b))
-        # For word sequences, fall through to DP
-    except ImportError:
-        pass
-
-    # Pure-Python DP — O(m*n) time, O(min(m,n)) space
     len_a, len_b = len(seq_a), len(seq_b)
     if len_a == 0:
         return len_b
@@ -53,21 +48,21 @@ def _levenshtein(seq_a: list, seq_b: list) -> int:
     return prev[len_b]
 
 
-# ─── NORMALISATION HELPERS ────────────────────────────────────────────────────
+# --- NORMALISATION HELPERS ---------------------------------------------------
 
 def _normalise_text(text: str) -> str:
-    """Lower-case and collapse whitespace — used before CER/WER computation."""
+    """Lower-case and collapse whitespace before CER/WER computation."""
     text = text.lower()
     text = re.sub(r"\s+", " ", text).strip()
     return text
 
 
-def _tokenise_words(text: str) -> list[str]:
+def _tokenise_words(text: str) -> list:
     """Split normalised text into word tokens."""
     return _normalise_text(text).split()
 
 
-# ─── PUBLIC API ───────────────────────────────────────────────────────────────
+# --- PUBLIC API (jiwer-preferred) -------------------------------------------
 
 def cer(hypothesis: str, reference: str) -> Optional[float]:
     """
@@ -76,12 +71,37 @@ def cer(hypothesis: str, reference: str) -> Optional[float]:
     CER = edit_distance(hyp_chars, ref_chars) / len(ref_chars)
 
     Returns None when reference is empty.
-    Clamped to [0.0, 1.0] — deletions can push raw CER above 1.
+    Clamped to [0.0, 1.0].
+
+    Prefers jiwer when available; falls back to pure-Python DP.
     """
     if not reference:
         return None
-    ref_chars = list(_normalise_text(reference))
-    hyp_chars = list(_normalise_text(hypothesis))
+
+    ref_norm = _normalise_text(reference)
+    hyp_norm = _normalise_text(hypothesis or "")
+
+    if not ref_norm:
+        return None
+
+    try:
+        import jiwer  # type: ignore
+        # jiwer >= 3.0: use process_characters
+        try:
+            result = jiwer.process_characters(ref_norm, hyp_norm)
+            raw = result.cer
+        except AttributeError:
+            # jiwer < 3.0 fallback
+            raw = jiwer.cer(ref_norm, hyp_norm)
+        return round(min(float(raw), 1.0), 6)
+    except ImportError:
+        pass  # Fall through to pure Python
+    except Exception as e:
+        logger.warning("jiwer CER computation failed: %s -- using fallback", e)
+
+    # Pure-Python fallback
+    ref_chars = list(ref_norm)
+    hyp_chars = list(hyp_norm)
     dist = _levenshtein(hyp_chars, ref_chars)
     raw  = dist / len(ref_chars)
     return round(min(raw, 1.0), 6)
@@ -95,11 +115,31 @@ def wer(hypothesis: str, reference: str) -> Optional[float]:
 
     Returns None when reference has no words.
     Clamped to [0.0, 1.0].
+
+    Prefers jiwer when available; falls back to pure-Python DP.
     """
-    ref_words = _tokenise_words(reference)
-    hyp_words = _tokenise_words(hypothesis)
+    ref_words = _tokenise_words(reference or "")
+    hyp_words = _tokenise_words(hypothesis or "")
+
     if not ref_words:
         return None
+
+    try:
+        import jiwer  # type: ignore
+        ref_str = " ".join(ref_words)
+        hyp_str = " ".join(hyp_words)
+        try:
+            result = jiwer.process_words(ref_str, hyp_str)
+            raw = result.wer
+        except AttributeError:
+            raw = jiwer.wer(ref_str, hyp_str)
+        return round(min(float(raw), 1.0), 6)
+    except ImportError:
+        pass
+    except Exception as e:
+        logger.warning("jiwer WER computation failed: %s -- using fallback", e)
+
+    # Pure-Python fallback
     dist = _levenshtein(hyp_words, ref_words)
     raw  = dist / len(ref_words)
     return round(min(raw, 1.0), 6)
@@ -115,17 +155,34 @@ def compute_ocr_metrics(
 
     Args:
         hypothesis: Model-generated answer (proxy for OCR output).
-        reference:  Ground truth string.
-        ocr_flag:   True only when the eval item has ``ocr: true``.
+        reference:  OCR reference text from the benchmark (ocr_reference_text).
+        ocr_flag:   True only when the eval item has ocr=True or
+                    OCR_document=True.
 
     Returns:
-        Dict with keys ``cer`` and ``wer``.
-        Both are None when ocr_flag is False or reference is empty.
+        Dict with keys cer, wer, and ocr_metric_status.
+        cer and wer are None when ocr_flag is False or reference is empty.
+        ocr_metric_status is one of:
+          "computed"                  -- CER and WER were computed
+          "ocr_flag_false"            -- item is not flagged as OCR
+          "missing_ocr_reference_text" -- ocr_flag is True but reference text absent
     """
-    if not ocr_flag or not reference:
-        return {"cer": None, "wer": None}
+    if not ocr_flag:
+        return {
+            "cer":               None,
+            "wer":               None,
+            "ocr_metric_status": "ocr_flag_false",
+        }
+
+    if not reference:
+        return {
+            "cer":               None,
+            "wer":               None,
+            "ocr_metric_status": "missing_ocr_reference_text",
+        }
 
     return {
-        "cer": cer(hypothesis, reference),
-        "wer": wer(hypothesis, reference),
+        "cer":               cer(hypothesis, reference),
+        "wer":               wer(hypothesis, reference),
+        "ocr_metric_status": "computed",
     }

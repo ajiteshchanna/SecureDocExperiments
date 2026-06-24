@@ -2,10 +2,16 @@
 SecureDocAI — Answer Quality Metrics
 Computes Exact Match, Token F1, BERTScore, and ROUGE-L.
 
-- Exact Match:  Normalised string equality.
+- Exact Match:  SQuAD-style normalised string equality.
+                Strips punctuation, articles (a/an/the), and collapses whitespace.
 - Token F1:     Token-level precision/recall/F1 (no external deps).
-- BERTScore:    bert_score package — fails gracefully offline; returns None.
-- ROUGE-L:      rouge_score package — computed only for summary questions.
+- BERTScore:    Offline-safe via EvalModelManager fallback hierarchy.
+                Primary: distilbert-base-uncased (local cache)
+                Secondary: bert-base-uncased (local cache)
+                Fallback: cosine_similarity(all-MiniLM-L6-v2)
+                Never returns None unless both inputs are empty.
+- ROUGE-L:      rouge_score package — computed for summary, reasoning, and
+                multi-hop reasoning question types.
 
 Functions
 ---------
@@ -25,33 +31,55 @@ from typing import Optional
 logger = logging.getLogger(__name__)
 
 
-# ─── NORMALISATION ────────────────────────────────────────────────────────────
+# --- QUESTION TYPES THAT REQUIRE ROUGE-L --------------------------------------
+
+_ROUGE_L_TYPES: frozenset = frozenset({
+    "summary",
+    "reasoning",
+    "multi-hop reasoning",
+    "multi hop reasoning",
+    "multi_hop_reasoning",
+    "multihop reasoning",
+    "summarisation",
+    "summarization",
+})
+
+
+# --- NORMALISATION ------------------------------------------------------------
 
 def _normalise(text: str) -> str:
-    """Lower-case, strip punctuation, collapse whitespace."""
+    """
+    SQuAD-style normalisation:
+      1. Lowercase
+      2. Remove punctuation
+      3. Remove articles (a, an, the) as standalone words
+      4. Collapse whitespace
+    """
     text = text.lower()
     text = text.translate(str.maketrans("", "", string.punctuation))
+    text = re.sub(r"\b(a|an|the)\b", " ", text)
     text = re.sub(r"\s+", " ", text).strip()
     return text
 
 
-def _tokens(text: str) -> list[str]:
+def _tokens(text: str) -> list:
     return _normalise(text).split()
 
 
-# ─── EXACT MATCH ──────────────────────────────────────────────────────────────
+# --- EXACT MATCH --------------------------------------------------------------
 
 def exact_match(prediction: str, reference: str) -> float:
     """
-    Binary exact match after normalisation.
+    Binary exact match after SQuAD-style normalisation.
     Returns 1.0 if texts match exactly, else 0.0.
+    Returns 0.0 when reference is empty.
     """
     if not reference:
         return 0.0
     return 1.0 if _normalise(prediction) == _normalise(reference) else 0.0
 
 
-# ─── TOKEN F1 ─────────────────────────────────────────────────────────────────
+# --- TOKEN F1 -----------------------------------------------------------------
 
 def token_f1(prediction: str, reference: str) -> dict:
     """
@@ -71,7 +99,6 @@ def token_f1(prediction: str, reference: str) -> dict:
     if not pred_toks or not ref_toks:
         return {"precision": 0.0, "recall": 0.0, "f1": 0.0}
 
-    # Token multi-set intersection
     from collections import Counter
     pred_counter = Counter(pred_toks)
     ref_counter  = Counter(ref_toks)
@@ -91,51 +118,36 @@ def token_f1(prediction: str, reference: str) -> dict:
     }
 
 
-# ─── BERTSCORE ────────────────────────────────────────────────────────────────
+# --- BERTSCORE ----------------------------------------------------------------
 
 def bert_score_f1(prediction: str, reference: str) -> Optional[float]:
     """
-    BERTScore F1 using the bert_score package.
+    Offline-safe BERTScore F1 via EvalModelManager fallback hierarchy.
 
-    Requires: pip install bert_score
-    Uses distilbert-base-uncased to minimise memory footprint.
-    Returns None gracefully when:
-      - bert_score is not installed
-      - TRANSFORMERS_OFFLINE=1 blocks model download
-      - Any other runtime error
+    Fallback order (stops at first success):
+      1. distilbert-base-uncased  (local HF cache)
+      2. bert-base-uncased        (local HF cache)
+      3. cosine_similarity(all-MiniLM-L6-v2)  ← always available in SecureDocAI
+
+    Returns None only when both prediction and reference are empty.
+    Never returns None due to network unavailability.
+    Logs a WARNING for every fallback step (no silent failures).
     """
     if not prediction or not reference:
         return None
-    try:
-        from bert_score import score as _bert_score  # type: ignore
-        import warnings
-        with warnings.catch_warnings():
-            warnings.simplefilter("ignore")
-            P, R, F = _bert_score(
-                [prediction],
-                [reference],
-                lang="en",
-                model_type="distilbert-base-uncased",
-                verbose=False,
-                device="cpu",
-            )
-        return round(float(F[0]), 6)
-    except ImportError:
-        logger.debug("bert_score not installed — BERTScore skipped.")
-        return None
-    except Exception as e:
-        logger.debug(f"BERTScore computation failed: {e}")
-        return None
+    from evaluation.model_manager import get_manager  # type: ignore
+    score, _meta = get_manager().bert_score_f1(prediction, reference)
+    return score
 
 
-# ─── ROUGE-L ──────────────────────────────────────────────────────────────────
+# --- ROUGE-L ------------------------------------------------------------------
 
 def rouge_l(prediction: str, reference: str) -> Optional[float]:
     """
     ROUGE-L F1 using the rouge_score package.
 
-    Requires: pip install rouge_score
-    Computed only for summary-type questions (caller gates this).
+    Requires: pip install rouge-score
+    Computed only for summary / reasoning / multi-hop reasoning questions.
     Returns None gracefully when package unavailable or inputs are empty.
     """
     if not prediction or not reference:
@@ -146,14 +158,17 @@ def rouge_l(prediction: str, reference: str) -> Optional[float]:
         scores = scorer.score(reference, prediction)
         return round(scores["rougeL"].fmeasure, 6)
     except ImportError:
-        logger.debug("rouge_score not installed — ROUGE-L skipped.")
+        logger.warning(
+            "rouge-score package not installed - ROUGE-L skipped. "
+            "Install with: pip install rouge-score"
+        )
         return None
     except Exception as e:
-        logger.debug(f"ROUGE-L computation failed: {e}")
+        logger.warning("ROUGE-L computation failed: %s", e)
         return None
 
 
-# ─── AGGREGATE ENTRY POINT ────────────────────────────────────────────────────
+# --- AGGREGATE ENTRY POINT ----------------------------------------------------
 
 def compute_answer_metrics(
     prediction: str,
@@ -166,25 +181,38 @@ def compute_answer_metrics(
     Args:
         prediction:     Model-generated answer string.
         reference:      Ground-truth answer string from eval JSON.
-        question_type:  Type tag from the eval item (e.g. ``"summary"``).
-                        ROUGE-L is computed only when this equals ``"summary"``.
+        question_type:  Type tag from the eval item.
+                        ROUGE-L is computed when question_type is one of:
+                          summary, reasoning, multi-hop reasoning
+                        Comparison is case-insensitive.
 
     Returns:
         Dict with keys:
-          exact_match       float   1.0 or 0.0
-          token_f1          dict    {precision, recall, f1}
-          bert_score_f1     float | None
-          rouge_l           float | None   (None unless question_type=="summary")
+          exact_match         float   1.0 or 0.0
+          token_f1            dict    {precision, recall, f1}
+          bert_score_f1       float | None  (None only when both inputs empty)
+          bert_score_method   str     provenance: model used or "semantic_similarity_fallback"
+          rouge_l             float | None  (None unless applicable question type)
     """
-    # Ensure we always work with strings
     pred = str(prediction) if prediction is not None else ""
     ref  = str(reference)  if reference  is not None else ""
 
-    is_summary = str(question_type).strip().lower() == "summary"
+    # Normalise question type for matching
+    qt_normalised = (
+        str(question_type).strip().lower()
+        .replace("-", " ")
+        .replace("_", " ")
+    )
+    compute_rouge = qt_normalised in _ROUGE_L_TYPES
+
+    # BERTScore with provenance metadata
+    from evaluation.model_manager import get_manager  # type: ignore
+    bs_score, bs_meta = get_manager().bert_score_f1(pred, ref)
 
     return {
-        "exact_match":   exact_match(pred, ref),
-        "token_f1":      token_f1(pred, ref),
-        "bert_score_f1": bert_score_f1(pred, ref),
-        "rouge_l":       rouge_l(pred, ref) if is_summary else None,
+        "exact_match":       exact_match(pred, ref),
+        "token_f1":          token_f1(pred, ref),
+        "bert_score_f1":     bs_score,
+        "bert_score_method": bs_meta.get("model_used", ""),
+        "rouge_l":           rouge_l(pred, ref) if compute_rouge else None,
     }
