@@ -1,14 +1,15 @@
 """
 SecureDocAI v2.0 - CLI Entry Point
-Experiment-aware 6-option menu. No domains. Drop files → process → ask.
+Experiment-aware 7-option menu. No domains. Drop files → process → ask.
 
 Menu:
     1. Upload Document
     2. Process All Documents
     3. Ask Question
-    4. Bulk Parse (Testing)   ← NEW: benchmark evaluation layer
+    4. Bulk Parse (Testing)        ← benchmark evaluation layer
     5. System Status
-    6. Exit
+    6. Chunk N Process             ← Benchmark Annotation Engine (NEW)
+    7. Exit
 
 Usage:
     python main.py
@@ -591,6 +592,76 @@ def menu_bulk_parse():
         import traceback; traceback.print_exc()
 
 
+def menu_chunk_n_process():
+    """Benchmark Annotation Engine — option 6.
+
+    Automatically annotates every question in testing_questions.json with:
+      • supporting_chunks   — top evidence chunks from the retrieval stack
+      • gold_citations      — deduplicated page references
+      • annotation_confidence — average CrossEncoder evidence score [0, 1]
+      • annotation_method   — "hybrid_retrieval_crossencoder"
+      • search_scope        — "document_only" | "corpus_fallback"
+
+    Writes three output files (does NOT modify testing_questions.json):
+      • final_testing.json    — research-ready annotated benchmark
+      • annotation_report.json — quality control statistics
+      • manual_review.json    — questions with confidence < 0.70
+
+    Does NOT load the SLM — annotation is retrieval-only.
+    """
+    header("CHUNK N PROCESS  [Benchmark Annotation Engine]")
+
+    # ── Requires vectorstore + chunks (no SLM needed) ─────────────────────────
+    if not _ensure_vectorstore():
+        return
+
+    # ── Pre-build BM25 index if not already ready ────────────────────────────
+    if USE_BM25 and S.all_chunks and not S.bm25_ready:
+        from backend.rag_pipeline import build_bm25_index
+        build_bm25_index(S.all_chunks)
+        S.bm25_ready = True
+    elif not USE_BM25 and S.all_chunks and not S.bm25_ready:
+        # Always pre-build BM25 for annotation regardless of experiment mode
+        # Annotation uses hybrid retrieval regardless of active experiment flags
+        from backend.rag_pipeline import build_bm25_index, _bm25_cache
+        if _bm25_cache.index is None:
+            build_bm25_index(S.all_chunks)
+        S.bm25_ready = True
+
+    # ── Confirm before running (long operation) ───────────────────────────────
+    from pathlib import Path as _Path
+    benchmark_file = BASE_DIR / "testing_questions.json"
+    if not benchmark_file.exists():
+        err(f"Benchmark file not found: {benchmark_file}")
+        info("Place testing_questions.json in the project root directory.")
+        return
+
+    print(f"\n  📂 Benchmark file : {benchmark_file.name}")
+    print(f"  📊 Corpus chunks  : {len(S.all_chunks):,}")
+    print(f"  🔧 CrossEncoder   : cross-encoder/ms-marco-MiniLM-L-6-v2")
+    print(f"  📝 Output files   : final_testing.json, annotation_report.json, manual_review.json")
+    print()
+    print("  ⚠  This will NOT modify testing_questions.json (immutable benchmark).")
+    print("  ⚠  Existing output files will be overwritten if they exist.")
+    print()
+
+    confirm = ask("Proceed with annotation? (yes/no)").lower()
+    if confirm not in ("yes", "y"):
+        info("Annotation cancelled.")
+        return
+
+    print()
+    try:
+        from evaluation.annotation_engine import run_annotation_engine
+        run_annotation_engine(
+            vectorstore = S.vectorstore,
+            all_chunks  = S.all_chunks,
+        )
+    except Exception as e:
+        err(f"Annotation engine failed: {e}")
+        import traceback; traceback.print_exc()
+
+
 def menu_status():
     """Show system status including active experiment configuration."""
     header("SYSTEM STATUS")
@@ -631,12 +702,13 @@ def menu_status():
 # ─── MAIN MENU ────────────────────────────────────────────────────────────────
 
 MENU = {
-    "1": ("Upload Document",        menu_upload),
-    "2": ("Process All Documents",  menu_process),
-    "3": ("Ask Question",           menu_ask),
-    "4": ("Bulk Parse (Testing)",   menu_bulk_parse),
-    "5": ("System Status",          menu_status),
-    "6": ("Exit",                   None),
+    "1": ("Upload Document",                          menu_upload),
+    "2": ("Process All Documents",                    menu_process),
+    "3": ("Ask Question",                             menu_ask),
+    "4": ("Bulk Parse (Testing)",                     menu_bulk_parse),
+    "5": ("System Status",                            menu_status),
+    "6": ("Chunk N Process (Benchmark Annotation)",   menu_chunk_n_process),
+    "7": ("Exit",                                     None),
 }
 
 
@@ -690,7 +762,7 @@ def run_cli():
             print("  Invalid option."); time.sleep(0.8); continue
 
         label, handler = MENU[choice]
-        if choice == "6":
+        if choice == "7":
             clear()
             print(f"\n  👋 Goodbye!\n")
             sys.exit(0)

@@ -9,9 +9,9 @@ from pathlib import Path
 # ─── OFFLINE MODE ─────────────────────────────────────────────────────────────
 # "0" = allow downloads (needed on first run to cache models)
 # "1" = fully offline (set this AFTER running download_models.py)
-os.environ["TRANSFORMERS_OFFLINE"] = "1"
-os.environ["HF_DATASETS_OFFLINE"]  = "1"
-os.environ["HF_HUB_OFFLINE"]       = "1"   # Also controls huggingface_hub
+os.environ["TRANSFORMERS_OFFLINE"] = "0"
+os.environ["HF_DATASETS_OFFLINE"]  = "0"
+os.environ["HF_HUB_OFFLINE"]       = "0"   # Also controls huggingface_hub
 
 # ─── BASE PATHS ───────────────────────────────────────────────────────────────
 
@@ -160,7 +160,7 @@ IMAGE_EXTENSIONS    = [".jpg", ".jpeg", ".png"]
 #  E7  Qdrant Evaluation     — E4 pipeline with Qdrant replacing FAISS
 # ═══════════════════════════════════════════════════════════════════════════════
 
-EXPERIMENT_MODE = "E1"   # ← Change to "E2", "E3", "E4" for future experiments
+EXPERIMENT_MODE = "E7"   # ← Change to "E2", "E3", "E4" for future experiments
 
 EXPERIMENTS = {
     "E1": {
@@ -168,7 +168,7 @@ EXPERIMENTS = {
         "description":    "Simplest possible pipeline. Single model, semantic-only retrieval, no reranking, no confidence scoring.",
         "USE_BM25":       False,
         "USE_RERANKER":   False,
-        "USE_CONFIDENCE": False,
+        "USE_CONFIDENCE": True,
         "USE_MISTRAL":    False,
         "ACTIVE_MODEL":   "phi3",
     },
@@ -177,7 +177,7 @@ EXPERIMENTS = {
         "description":    "Adds BM25 keyword search and merge/deduplication on top of E1.",
         "USE_BM25":       True,
         "USE_RERANKER":   False,
-        "USE_CONFIDENCE": False,
+        "USE_CONFIDENCE": True,
         "USE_MISTRAL":    False,
         "ACTIVE_MODEL":   "phi3",
     },
@@ -186,8 +186,8 @@ EXPERIMENTS = {
         "description":    "Adds CrossEncoder reranking and dual-model generation (Phi3 + Mistral) on top of E2.",
         "USE_BM25":       True,
         "USE_RERANKER":   True,
-        "USE_CONFIDENCE": False,
-        "USE_MISTRAL":    True,
+        "USE_CONFIDENCE": True,
+        "USE_MISTRAL":    False,
         "ACTIVE_MODEL":   "phi3+mistral",
     },
     "E4": {

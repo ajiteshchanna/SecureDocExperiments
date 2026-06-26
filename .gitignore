@@ -16,3 +16,4 @@ models/
 # Raw documents
 data/raw_docs/
 *.pdf
+results/

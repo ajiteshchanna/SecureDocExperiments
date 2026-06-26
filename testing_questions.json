@@ -3072,6 +3072,266 @@
         "reasoning",
         "grounded_qa"
       ]
+    },
+    {
+      "question_id": "Q_001",
+      "document_id": "DOC-CENGAGE-IME-3ED",
+      "question_type": "Fact Retrieval",
+      "question": "Who are the authors and what is the edition of the textbook \"An Introduction to Mechanical Engineering\"?",
+      "ground_truth_answer": "Jonathan Wickert and Kemper Lewis, Third Edition.",
+      "source_section": "Title Page",
+      "difficulty": "Easy",
+      "OCR_document": true,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "An Introduction to Mechanical Engineering",
+        "An Introduction",
+        "Mechanical Engineering",
+        "Jonathan Wickert",
+        "Kemper Lewis",
+        "Third Edition",
+        "Title Page"
+      ],
+      "evidence_type": "Text",
+      "evaluation_tags": [
+        "retrieval",
+        "factoid"
+      ]
+    },
+    {
+      "question_id": "Q_002",
+      "document_id": "DOC-CENGAGE-IME-3ED",
+      "question_type": "Section Retrieval",
+      "question": "According to the index, on which pages can a reader find information about \"Urban power infrastructures\" specifically regarding its \"conceptual design\"?",
+      "ground_truth_answer": "Pages 63–65.",
+      "source_section": "Index -> U -> Urban power infrastructures -> conceptual design",
+      "difficulty": "Easy",
+      "OCR_document": true,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "Urban power infrastructures",
+        "conceptual design",
+        "63",
+        "65.",
+        "According",
+        "Urban",
+        "Pages",
+        "Index"
+      ],
+      "evidence_type": "Text",
+      "evaluation_tags": [
+        "retrieval",
+        "section_lookup"
+      ]
+    },
+    {
+      "question_id": "Q_003",
+      "document_id": "DOC-CENGAGE-IME-3ED",
+      "question_type": "Reasoning",
+      "question": "Why might a student reading the index be directed to pages 84-91 under the \"International System of Units (SI)\" entry?",
+      "ground_truth_answer": "Because those pages discuss the general systems of units used in mechanical engineering, including both SI and USCS, providing foundational knowledge on measurement systems.",
+      "source_section": "Index -> I -> International System of Units (SI) -> systems",
+      "difficulty": "Medium",
+      "OCR_document": true,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "International System of Units (SI)",
+        "84",
+        "91",
+        "International System",
+        "Units",
+        "Because",
+        "USCS",
+        "Index"
+      ],
+      "evidence_type": "Multi-Section",
+      "evaluation_tags": [
+        "reasoning",
+        "grounded_qa"
+      ]
+    },
+    {
+      "question_id": "Q_004",
+      "document_id": "DOC-CENGAGE-IME-3ED",
+      "question_type": "Table/Image/Chart Understanding",
+      "question": "(Cross-Reference) Based on the copyright page, what URL should a reader visit for valuable information on pricing, previous editions, and changes to current editions?",
+      "ground_truth_answer": "www.cengage.com/highered",
+      "source_section": "Copyright Page",
+      "difficulty": "Medium",
+      "OCR_document": true,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "Cross-Reference",
+        "Based",
+        "URL",
+        "Copyright Page"
+      ],
+      "evidence_type": "Table",
+      "evaluation_tags": [
+        "table_understanding"
+      ]
+    },
+    {
+      "question_id": "Q_005",
+      "document_id": "DOC-CENGAGE-IME-3ED",
+      "question_type": "Multi-Hop Reasoning",
+      "question": "If a reader is researching the legal protection of inventions and the human-centric aspects of design, which two specific index entries should they cross-reference and on what pages?",
+      "ground_truth_answer": "They should look up \"Utility patents\" on page 45 and \"Usability, mechanical design and\" on page 44.",
+      "source_section": "Index -> U -> Usability & Utility patents",
+      "difficulty": "Hard",
+      "OCR_document": true,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "Utility patents",
+        "Usability, mechanical design and",
+        "45",
+        "44.",
+        "Utility",
+        "Usability",
+        "Index"
+      ],
+      "evidence_type": "Multi-Section",
+      "evaluation_tags": [
+        "multi_hop",
+        "reasoning",
+        "grounded_qa"
+      ]
+    },
+    {
+      "question_id": "Q_001",
+      "document_id": "DOC-MORI-1451843",
+      "question_type": "Fact Retrieval",
+      "question": "According to the \"Family Jewels\" memorandum, what was the stated purpose of \"Project MOCKINGBIRD\"?",
+      "ground_truth_answer": "The purpose was to identify the sources of classified information being disclosed by two Washington-based newsmen, which was accomplished by installing telephone taps on them.",
+      "source_section": "Project MOCKINGBIRD (Page 21)",
+      "difficulty": "Easy",
+      "OCR_document": true,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "Family Jewels",
+        "Project MOCKINGBIRD",
+        "21",
+        "According",
+        "Washington-based",
+        "Page"
+      ],
+      "evidence_type": "Text",
+      "evaluation_tags": [
+        "retrieval",
+        "factoid"
+      ]
+    },
+    {
+      "question_id": "Q_002",
+      "document_id": "DOC-MORI-1451843",
+      "question_type": "Section Retrieval",
+      "question": "In the attachment detailing the \"Family Jewels,\" under which numbered item is the case of Yuriy Ivanovich Nosenko discussed, and what is described as his initial condition of confinement?",
+      "ground_truth_answer": "It is discussed under Item 4. He was described as being \"confined in a specially constructed 'jail' at [redacted]\" and \"literally confined in a cell behind bars with nothing but a cot in it.\"",
+      "source_section": "\"FAMILY JEWELS\" Attachment A (Page 5)",
+      "difficulty": "Easy",
+      "OCR_document": true,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "Family Jewels,",
+        "confined in a specially constructed 'jail' at [redacted]",
+        "literally confined in a cell behind bars with nothing but a cot in it.",
+        "FAMILY JEWELS",
+        "4.",
+        "5",
+        "Yuriy Ivanovich Nosenko",
+        "Item",
+        "Attachment A",
+        "Page"
+      ],
+      "evidence_type": "Text",
+      "evaluation_tags": [
+        "retrieval",
+        "section_lookup"
+      ]
+    },
+    {
+      "question_id": "Q_003",
+      "document_id": "DOC-MORI-1451843",
+      "question_type": "Reasoning",
+      "question": "Why did the Director of Security recommend the continuation of Project TWO-FOLD?",
+      "ground_truth_answer": "The Director recommended continuation because the Agency was supporting the Bureau of Narcotics and Dangerous Drugs (BNDD) by spotting, assessing, and recruiting personnel to form an internal security unit, and recently extended this to covertly hiring Staff Agents directed against international drug traffickers.",
+      "source_section": "Project TWO-FOLD Memorandum (Page 56)",
+      "difficulty": "Medium",
+      "OCR_document": true,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "56",
+        "Director",
+        "Security",
+        "Project TWO-FOLD",
+        "The Director",
+        "Agency",
+        "Bureau",
+        "Narcotics",
+        "Dangerous Drugs",
+        "BNDD"
+      ],
+      "evidence_type": "Multi-Section",
+      "evaluation_tags": [
+        "reasoning",
+        "grounded_qa"
+      ]
+    },
+    {
+      "question_id": "Q_004",
+      "document_id": "DOC-MORI-1451843",
+      "question_type": "Table/Image/Chart Understanding",
+      "question": "(Cross-Reference) Based on the \"MATERIAL REQUISITIONED FROM LOGISTICS BY SECURITY FOR ISSUANCE TO LOCAL POLICE,\" what was the total combined quantity of Gas Mask M-9 and Gas Mask M-17 issued?",
+      "ground_truth_answer": "396 (200 Gas Mask M-9 + 196 Gas Mask M-17).",
+      "source_section": "MATERIAL REQUISITIONED FROM LOGISTICS... (Page 32)",
+      "difficulty": "Medium",
+      "OCR_document": true,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "MATERIAL REQUISITIONED FROM LOGISTICS BY SECURITY FOR ISSUANCE TO LOCAL POLICE,",
+        "9",
+        "17",
+        "396",
+        "200",
+        "196",
+        "32",
+        "Cross-Reference",
+        "Based",
+        "MATERIAL REQUISITIONED FROM LOGISTICS BY"
+      ],
+      "evidence_type": "Table",
+      "evaluation_tags": [
+        "table_understanding"
+      ]
+    },
+    {
+      "question_id": "Q_005",
+      "document_id": "DOC-MORI-1451843",
+      "question_type": "Multi-Hop Reasoning",
+      "question": "How did the Agency handle the request to polygraph suspects regarding the leak of SALT talks proposals, and who directed the government-wide investigation into this leak?",
+      "ground_truth_answer": "The Agency detailed a polygraph operator and machine to the Director of State Security (Mr. G. Marvin Gentile) so the State Department could conduct the examinations themselves, ensuring the Agency was not directly conducting them. The government-wide investigation was directed by Mr. Egil Krogh (and Mr. David Young).",
+      "source_section": "Press Allegations re Use of Agency Polygraph Memorandum (Pages 65-67)",
+      "difficulty": "Hard",
+      "OCR_document": true,
+      "supporting_chunks": [],
+      "expected_keywords": [
+        "65",
+        "67",
+        "Agency",
+        "SALT",
+        "The Agency",
+        "Director",
+        "State Security",
+        "Marvin Gentile",
+        "State Department",
+        "Egil Krogh"
+      ],
+      "evidence_type": "Multi-Section",
+      "evaluation_tags": [
+        "multi_hop",
+        "reasoning",
+        "grounded_qa"
+      ]
     }
   ]
 }

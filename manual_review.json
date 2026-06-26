@@ -1,0 +1,223 @@
+{
+  "generated_at": "2026-06-26T00:32:26.361375",
+  "review_threshold": 0.7,
+  "total_flagged": 12,
+  "flagged_questions": [
+    {
+      "question_id": "Q_004",
+      "question": "Based on the Table for the allocation of seats in the Council of States, how many seats are allotted to the state of Maharashtra?",
+      "ground_truth_answer": "19 seats.",
+      "annotation_confidence": 0.007126,
+      "search_scope": "corpus_fallback",
+      "top_candidate_chunks": [
+        {
+          "chunk_id": "Constitution of India.pdf::304",
+          "document_id": "Constitution of India.pdf",
+          "page_start": 304,
+          "page_end": 304,
+          "evidence_score": 0.007126,
+          "chunk_preview": "1[FOURTH SCHEDULE \n[Articles 4(1) and 80(2)] \nAllocation of seats in the Council of States \nTo each State or Union territory specified in the first column of  the \nfollowing table, there shall be allotted the number of seats specified in the second \ncolumn thereof opposite to that State or that Unio"
+        }
+      ],
+      "review_reason": "Low annotation confidence — ground-truth evidence may not be present in the indexed corpus for this question."
+    },
+    {
+      "question_id": "Q_004",
+      "question": "According to \"TABLE 3.1-PERFORMANCE OF STATES AND UTS ON INDICATOR FOR SDG 3\", what is the Maternal Mortality Ratio for the state of Assam, and what is its corresponding index score for that specific indicator?",
+      "ground_truth_answer": "The Maternal Mortality Ratio for Assam is 237.00, and its corresponding index score for that indicator is 0.",
+      "annotation_confidence": 0.208089,
+      "search_scope": "corpus_fallback",
+      "top_candidate_chunks": [
+        {
+          "chunk_id": "SDX_Index_India_Baseline_Report_21-12-2018.pdf::65",
+          "document_id": "SDX_Index_India_Baseline_Report_21-12-2018.pdf",
+          "page_start": 65,
+          "page_end": 65,
+          "evidence_score": 0.208089,
+          "chunk_preview": "Highlights\nMaternal Mortality Ratio:\nin India stands at 130 per 1 lakh live births. The SDG target \nper 1 lakh live births respectively.\nUnder Five Mortality Rate:  For every thousand live births \ntarget is to bring this rate down to 11 per t housand live \nbirths by 203 0. Kerala is the only State t"
+        }
+      ],
+      "review_reason": "Low annotation confidence — ground-truth evidence may not be present in the indexed corpus for this question."
+    },
+    {
+      "question_id": "Q_005",
+      "question": "If a reader needs to understand \"Visibility in classes\" and \"weightedNegative function\", which pages must they cross-reference according to the index, and who holds the copyright for this content?",
+      "ground_truth_answer": "The reader must reference page 12 for \"Visibility in classes\" and page 401 for the \"weightedNegative function\". The copyright is held by Pearson Education, Inc.",
+      "annotation_confidence": 0.000371,
+      "search_scope": "corpus_fallback",
+      "top_candidate_chunks": [
+        {
+          "chunk_id": "DataStructures.pdf::19",
+          "document_id": "DataStructures.pdf",
+          "page_start": 19,
+          "page_end": 19,
+          "evidence_score": 0.000371,
+          "chunk_preview": "asterisks.\nReferences\nReferences are placed at the end of each chapter. Generally the references either are his-\ntorical, representing the original source of the material, or they represent extensions and\nimprovements to the results given in the text. Some references represent solutions to\nexercises"
+        }
+      ],
+      "review_reason": "Low annotation confidence — ground-truth evidence may not be present in the indexed corpus for this question."
+    },
+    {
+      "question_id": "Q_004",
+      "question": "(Cross-Reference) According to the index, on which page can you find information about the \"Wall Street Journal\" specifically in the context of \"speech recognition\"?",
+      "ground_truth_answer": "Page 363.",
+      "annotation_confidence": 0.167035,
+      "search_scope": "document_only",
+      "top_candidate_chunks": [
+        {
+          "chunk_id": "NLP Book.pdf::619",
+          "document_id": "NLP Book.pdf",
+          "page_start": 619,
+          "page_end": 619,
+          "evidence_score": 0.167035,
+          "chunk_preview": "broadcast news\nspeech recognition of,\n363\nBrown corpus\noriginal tagging of, 404\nbyte-pair encoding, 14\ncalibrated, 236\nCALLHOME, 341\nCandide, 282\nCantonese, 9, 262\ncapture group, 24\ncascade\nregular expression in\nELIZA, 25\ncase\nsensitivity in regular\nexpression search,\n19\ncase frame, 483, 498\nCAT,258"
+        }
+      ],
+      "review_reason": "Low annotation confidence — ground-truth evidence may not be present in the indexed corpus for this question."
+    },
+    {
+      "question_id": "Q_002",
+      "question": "According to the index, on which pages is the topic of \"Validation dataset\" discussed?",
+      "ground_truth_answer": "Pages 50 and 51.",
+      "annotation_confidence": 0.322526,
+      "search_scope": "corpus_fallback",
+      "top_candidate_chunks": [
+        {
+          "chunk_id": "save_the_cat.pdf::105",
+          "document_id": "save_the_cat.pdf",
+          "page_start": 105,
+          "page_end": 105,
+          "evidence_score": 0.322526,
+          "chunk_preview": "sequences that exploit the premise to its maximum and are usually\nfound in the fun and games section (pages 30-55) of a screenplay.\nThis is the point where we understand fully what this movie is about."
+        }
+      ],
+      "review_reason": "Low annotation confidence — ground-truth evidence may not be present in the indexed corpus for this question."
+    },
+    {
+      "question_id": "Q_003",
+      "question": "Based on the concluding text of the book, why does the author emphasize that a writer should not stop being a \"bullhead\" when dealing with studio executives?",
+      "ground_truth_answer": "Because while studio executives can buy a script, fire the writer, or rewrite it, they cannot take away the writer's ability to bounce back (\"get up off the mat\") and return better and smarter. Being a \"bullhead\" saves the writer's sanity.",
+      "annotation_confidence": 0.461126,
+      "search_scope": "corpus_fallback",
+      "top_candidate_chunks": [
+        {
+          "chunk_id": "save_the_cat.pdf::100",
+          "document_id": "save_the_cat.pdf",
+          "page_start": 100,
+          "page_end": 100,
+          "evidence_score": 0.461126,
+          "chunk_preview": "rewrite it into oblivion, but they can’t take away your ability to get\nup off the mat and come back swinging — better and smarter than\nyou were before."
+        }
+      ],
+      "review_reason": "Low annotation confidence — ground-truth evidence may not be present in the indexed corpus for this question."
+    },
+    {
+      "question_id": "Q_002",
+      "question": "In which specific story and by what author is the rivalry between two hillmen lawyers, Mohan Ram and Bhowani Dat, chronicled?",
+      "ground_truth_answer": "The story is \"Rivals No More\" authored by Philip Woodruff.",
+      "annotation_confidence": 0.652976,
+      "search_scope": "corpus_fallback",
+      "top_candidate_chunks": [
+        {
+          "chunk_id": "OCR Book.pdf::14",
+          "document_id": "OCR Book.pdf",
+          "page_start": 14,
+          "page_end": 14,
+          "evidence_score": 0.652976,
+          "chunk_preview": "itto/ilc/ils\nR IV A L S  N O  M O R E  by Philip Woodruff ....................................... Page 4\nT H E  S IM P L IC IT Y  O F  Y E S T E R D A Y\nby Field-M arshal Sir Claude Auchinleck .. .... . .  8\nIN D IA N  A R T  T H R O U G H  W E S T E R N  E Y E S  by John Irwin .. .. 13\nT H E  S IG "
+        }
+      ],
+      "review_reason": "Low annotation confidence — ground-truth evidence may not be present in the indexed corpus for this question."
+    },
+    {
+      "question_id": "Q_001",
+      "question": "According to the title pages, which specific division and department prepared the Economic Survey 2025-26?",
+      "ground_truth_answer": "The Economic Division, Department of Economic Affairs, Ministry of Finance.",
+      "annotation_confidence": 0.689024,
+      "search_scope": "document_only",
+      "top_candidate_chunks": [
+        {
+          "chunk_id": "Annual Report of NITI Aayog 2025-26 (English).pdf::82",
+          "document_id": "Annual Report of NITI Aayog 2025-26 (English).pdf",
+          "page_start": 82,
+          "page_end": 82,
+          "evidence_score": 0.689024,
+          "chunk_preview": "63\nANNUAL REPORT 2025–26\nRelease of Deepening the Corporate Bond Market in India at NITI Aayog\nECONOMICS & FINANCE II\nThe Economics and Finance Division-II works on issues pertaining to trade, commerce and \ninternational cooperation. It serves as a knowledge hub, undertaking research, facilitating i"
+        }
+      ],
+      "review_reason": "Low annotation confidence — ground-truth evidence may not be present in the indexed corpus for this question."
+    },
+    {
+      "question_id": "Q_002",
+      "question": "On which page number does the section titled \"Global Economic Growth - Fragile and Diverging\" begin?",
+      "ground_truth_answer": "Page 2.",
+      "annotation_confidence": 0.682957,
+      "search_scope": "document_only",
+      "top_candidate_chunks": [
+        {
+          "chunk_id": "Introduction to Machine Learning with Python ( PDFDrive.com )-min.pdf::10",
+          "document_id": "Introduction to Machine Learning with Python ( PDFDrive.com )-min.pdf",
+          "page_start": 10,
+          "page_end": 10,
+          "evidence_score": 0.682957,
+          "chunk_preview": "Chapter 2, which introduce all the core concepts. Y ou can then skip to “Summary and\nOutlook” on page 127 in Chapter 2, which includes a list of all the supervised models\nthat we cover. Choose the model that best fits your needs and flip back to read the\nviii | Preface"
+        }
+      ],
+      "review_reason": "Low annotation confidence — ground-truth evidence may not be present in the indexed corpus for this question."
+    },
+    {
+      "question_id": "Q_005",
+      "question": "If a medium-risk business seeks to obtain Building Permits and Occupancy Certificates, what specific reform is indicated under action PA22, and how does action PA23 propose to streamline this process further?",
+      "ground_truth_answer": "Action PA22 indicates the introduction of \"Third Party Inspections\" for low & medium risk businesses for all approvals (like Building Permits and Occupancy Certificates). Action PA23 proposes to streamline this further by bringing all State level services into a State Single Window System and linking it to the National Single Window System (NSWS).",
+      "annotation_confidence": 0.001146,
+      "search_scope": "document_only",
+      "top_candidate_chunks": [
+        {
+          "chunk_id": "Annual Report of NITI Aayog 2025-26 (English).pdf::93",
+          "document_id": "Annual Report of NITI Aayog 2025-26 (English).pdf",
+          "page_start": 93,
+          "page_end": 93,
+          "evidence_score": 0.001146,
+          "chunk_preview": "for businesses and strengthening investment facilitation frameworks. Deliberations centred on \nsimplifying regulatory processes, reducing compliance burdens, enhancing the effectiveness of \ndigital systems, and adopting targeted approaches to investment promotion. Through the workshop, \nthe division"
+        }
+      ],
+      "review_reason": "Low annotation confidence — ground-truth evidence may not be present in the indexed corpus for this question."
+    },
+    {
+      "question_id": "Q_002",
+      "question": "Under which specific section is the proposal for the \"Establishment of Railway Cybersecurity Authority (RCA)\" discussed in the article on strengthening IT-OT cyber resilience?",
+      "ground_truth_answer": "Section 7.",
+      "annotation_confidence": 0.069235,
+      "search_scope": "corpus_fallback",
+      "top_candidate_chunks": [
+        {
+          "chunk_id": "DPDP_Act.pdf::16",
+          "document_id": "DPDP_Act.pdf",
+          "page_start": 16,
+          "page_end": 16,
+          "evidence_score": 0.069235,
+          "chunk_preview": "appeal finally within six months from the date on which the appeal is presented to it.\n(7) Where any appeal under sub-section ( 6) could not be disposed of within the\nperiod of six months, the Appellate Tribunal shall record its reasons in writing for not\ndisposing of the appeal within that period.\n"
+        }
+      ],
+      "review_reason": "Low annotation confidence — ground-truth evidence may not be present in the indexed corpus for this question."
+    },
+    {
+      "question_id": "Q_002",
+      "question": "In which section and on what page is the equation for the spacing constant (Q) defined for steep slope design?",
+      "ground_truth_answer": "Section 8.2 (Design Chart Procedure), Step 6, on Page 36.",
+      "annotation_confidence": 0.389433,
+      "search_scope": "corpus_fallback",
+      "top_candidate_chunks": [
+        {
+          "chunk_id": "concept and design of reinforced earth structures - rdso.pdf::37",
+          "document_id": "concept and design of reinforced earth structures - rdso.pdf",
+          "page_start": 37,
+          "page_end": 37,
+          "evidence_score": 0.389433,
+          "chunk_preview": "Once the geometry of the slope is defined, th e surcharge load fixed,  the geotechnical \ncharacteristics of the soil known and the design resistance ‘P’ of the grids set, we must find \nthe number, vertical position and the length of the reinforcing layers required to provide the \nequilibrium for eve"
+        }
+      ],
+      "review_reason": "Low annotation confidence — ground-truth evidence may not be present in the indexed corpus for this question."
+    }
+  ]
+}

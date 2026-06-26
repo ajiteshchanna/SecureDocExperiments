@@ -509,18 +509,37 @@ class EvalModelManager:
                 scores = model.predict([(context_trunc, answer_trunc)])
                 logits = scores[0]
                 # Softmax over [contradiction, neutral, entailment]
+                # Labels for NLI cross-encoder: 0=contradiction, 1=neutral, 2=entailment
                 max_l  = max(logits)
                 exps   = [_math.exp(l - max_l) for l in logits]
                 s      = sum(exps)
                 probs  = [e / s for e in exps]
-                val    = round(float(probs[2]), 6)  # Index 2 = entailment
+                # Faithfulness = entailment / (entailment + neutral + contradiction)
+                # Since probs already sum to 1.0, probs[2] IS the correct formula.
+                # We also store the full distribution for research traceability.
+                val = round(float(probs[2]), 6)  # entailment probability
+
+                # Faithfulness label
+                if val >= 0.70:
+                    label = "Faithful"
+                elif val >= 0.40:
+                    label = "Partially Faithful"
+                else:
+                    label = "Hallucinated"
 
                 self._faith_method_used = model_name
                 self._faith_attempted   = attempted
-                logger.debug("Faithfulness NLI computed with model: %s", model_name)
+                logger.debug("Faithfulness NLI computed with model: %s | score=%.4f | label=%s",
+                             model_name, val, label)
                 return val, {
-                    "metric_type": "nli_entailment",
-                    "model_used":  model_name,
+                    "metric_type":         "nli_entailment",
+                    "model_used":          model_name,
+                    "faithfulness_label":  label,
+                    "nli_probs": {
+                        "contradiction": round(float(probs[0]), 6),
+                        "neutral":       round(float(probs[1]), 6),
+                        "entailment":    round(float(probs[2]), 6),
+                    },
                 }
             except ImportError:
                 logger.warning(
@@ -536,28 +555,52 @@ class EvalModelManager:
                 )
                 continue
 
-        # ── Level 3: Semantic similarity fallback ──────────────────────
+        # ── Level 3: Calibrated token-overlap fallback (Issue 3 fix) ────────
+        # Replaces the previous cosine-similarity fallback which was saturating
+        # near 0.97–0.99 for all answers due to the large context window.
+        # Token overlap is bounded, interpretable, and gives realistic 0.3–0.8 range.
         logger.warning(
-            "WARNING: All faithfulness NLI models failed. "
-            "Falling back to: %s semantic similarity.",
-            _EMBEDDING_FALLBACK,
+            "WARNING: All faithfulness NLI models unavailable. "
+            "Using calibrated token-overlap fallback (not cosine similarity)."
         )
         try:
-            score = self._cosine_similarity(answer, context_text)
-            self._faith_method_used = "semantic_similarity_fallback"
+            import string as _string
+
+            def _tok(text: str) -> set:
+                t = text.lower().translate(
+                    str.maketrans("", "", _string.punctuation)
+                )
+                return {w for w in t.split() if len(w) > 1}
+
+            answer_tokens  = _tok(answer)
+            context_tokens = _tok(context_text)
+
+            if not answer_tokens:
+                score = 0.0
+            else:
+                overlap = len(answer_tokens & context_tokens)
+                score   = round(min(overlap / len(answer_tokens), 1.0), 6)
+
+            if score >= 0.70:
+                label = "Faithful"
+            elif score >= 0.40:
+                label = "Partially Faithful"
+            else:
+                label = "Hallucinated"
+
+            self._faith_method_used = "token_overlap_fallback"
             self._faith_attempted   = attempted
             return score, {
-                "metric_type": "semantic_similarity_fallback",
-                "model_used":  _EMBEDDING_FALLBACK,
+                "metric_type":        "token_overlap_fallback",
+                "model_used":         "token_overlap",
+                "faithfulness_label": label,
             }
         except Exception as e:
             logger.error(
-                "Faithfulness fallback also failed: %s. "
-                "Returning None — this should not happen in a configured SecureDocAI installation.",
-                e,
+                "Faithfulness token-overlap fallback failed: %s. Returning None.", e
             )
             self._faith_method_used = "all_failed"
-            return None, {"metric_type": "error", "model_used": "none"}
+            return None, {"metric_type": "error", "model_used": "none", "faithfulness_label": "Unknown"}
 
     # ------------------------------------------------------------------
     # Environment Log

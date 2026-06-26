@@ -665,3 +665,152 @@ def write_results(
     _write_json(results_dir / f"{experiment}_experiment_report.json", experiment_report)
 
     return summary
+
+
+# ============================================================
+# EXPERIMENT SUMMARY  (Issue 10)
+# ============================================================
+
+def write_experiment_summary(
+    experiment:           str,
+    per_question_results: list,
+    summary:              dict,
+    results_dir,
+) -> None:
+    """
+    Generate {experiment}_experiment_summary.json.
+
+    Authoritative single-file source for the Results section of the paper.
+    Includes averages, std-devs, failure counts, hallucination flags,
+    incorrect-retrieval flags, and faithfulness label distribution.
+    """
+    results_dir = Path(results_dir)
+
+    def _safe_f(val):
+        if val is None:
+            return None
+        try:
+            f = float(val)
+            return None if (isinstance(f, float) and math.isnan(f)) else f
+        except (TypeError, ValueError):
+            return None
+
+    def _nested(record, *path):
+        cur = record
+        for k in path:
+            if not isinstance(cur, dict):
+                return None
+            cur = cur.get(k)
+        return cur
+
+    _paths = {
+        "precision_at_k":    ("retrieval",   "precision_at_k"),
+        "recall_at_k":       ("retrieval",   "recall_at_k"),
+        "mrr":               ("retrieval",   "mrr"),
+        "ndcg_at_k":         ("retrieval",   "ndcg_at_k"),
+        "exact_match":       ("answer",      "exact_match"),
+        "token_f1":          ("answer",      "token_f1",  "f1"),
+        "bert_score_f1":     ("answer",      "bert_score_f1"),
+        "faithfulness":      ("reliability", "faithfulness_score"),
+        "citation_accuracy": ("reliability", "citation_accuracy"),
+        "ebcs":              ("reliability", "ebcs"),
+        "sr":                ("reliability", "sr"),
+        "sc":                ("reliability", "sc"),
+        "ss":                ("reliability", "ss"),
+        "latency_s":         ("latency_s",),
+    }
+
+    collected: dict = {k: [] for k in _paths}
+    none_ct:   dict = {k: 0  for k in _paths}
+
+    halluc_ids:    list = []
+    incorr_ids:    list = []
+    perfect_ids:   list = []
+    faith_dist: dict = {"Faithful": 0, "Partially Faithful": 0, "Hallucinated": 0, "Unknown": 0}
+
+    for rec in per_question_results:
+        qid = str(rec.get("question_id", ""))
+        for mn, path in _paths.items():
+            fv = _safe_f(_nested(rec, *path))
+            if fv is None:
+                none_ct[mn] += 1
+            else:
+                collected[mn].append(fv)
+
+        flabel = _nested(rec, "reliability", "faithfulness_label") or "Unknown"
+        lk = flabel if flabel in faith_dist else "Unknown"
+        faith_dist[lk] += 1
+        if flabel == "Hallucinated":
+            halluc_ids.append(qid)
+
+        prec = _safe_f(_nested(rec, "retrieval", "precision_at_k"))
+        rst  = _nested(rec, "retrieval", "retrieval_metric_status") or ""
+        if prec is not None and prec == 0.0 and rst == "computed":
+            incorr_ids.append(qid)
+        if prec is not None and prec == 1.0:
+            perfect_ids.append(qid)
+
+    def _avg(vals):
+        v = [x for x in vals if x is not None]
+        return round(sum(v) / len(v), 6) if v else None
+
+    def _std(vals):
+        v = [x for x in vals if x is not None]
+        if len(v) < 2:
+            return None
+        mn = sum(v) / len(v)
+        return round((sum((x - mn) ** 2 for x in v) / (len(v) - 1)) ** 0.5, 6)
+
+    avgs = {k: _avg(v) for k, v in collected.items()}
+    stds = {k: _std(v) for k, v in collected.items()}
+    ns   = {k: len(v) for k, v in collected.items()}
+    total = len(per_question_results)
+
+    exp_summary = {
+        "experiment":      experiment,
+        "total_questions": total,
+        "average_metrics": {
+            "precision_at_k":    avgs["precision_at_k"],
+            "recall_at_k":       avgs["recall_at_k"],
+            "mrr":               avgs["mrr"],
+            "ndcg_at_k":         avgs["ndcg_at_k"],
+            "exact_match":       avgs["exact_match"],
+            "token_f1":          avgs["token_f1"],
+            "bert_score_f1":     avgs["bert_score_f1"],
+            "faithfulness":      avgs["faithfulness"],
+            "citation_accuracy": avgs["citation_accuracy"],
+            "ebcs":              avgs["ebcs"],
+            "latency_s":         avgs["latency_s"],
+        },
+        "average_ebcs_components": {
+            "Sr": avgs["sr"], "Sc": avgs["sc"], "Ss": avgs["ss"],
+        },
+        "std_dev_metrics": {
+            "precision_at_k": stds["precision_at_k"],
+            "recall_at_k":    stds["recall_at_k"],
+            "mrr":            stds["mrr"],
+            "ndcg_at_k":      stds["ndcg_at_k"],
+            "exact_match":    stds["exact_match"],
+            "token_f1":       stds["token_f1"],
+            "faithfulness":   stds["faithfulness"],
+            "ebcs":           stds["ebcs"],
+        },
+        "metric_n_counts":  ns,
+        "failed_metrics":   none_ct,
+        "questions_with_hallucinations":      len(halluc_ids),
+        "questions_with_incorrect_retrieval": len(incorr_ids),
+        "questions_with_perfect_retrieval":   len(perfect_ids),
+        "hallucination_question_ids":         halluc_ids[:20],
+        "incorrect_retrieval_question_ids":   incorr_ids[:20],
+        "faithfulness_label_distribution":    faith_dist,
+        "retrieval_metric_coverage": (ns["precision_at_k"] / total) if total else 0.0,
+        "citation_metric_coverage":  (ns["citation_accuracy"] / total) if total else 0.0,
+    }
+
+    out_path = results_dir / f"{experiment}_experiment_summary.json"
+    try:
+        with open(out_path, "w", encoding="utf-8") as fh:
+            json.dump(exp_summary, fh, indent=2, ensure_ascii=False, cls=_SafeEncoder)
+        logger.info("Experiment summary written \u2192 %s", out_path)
+    except OSError as e:
+        logger.warning("Could not write experiment_summary.json: %s", e)

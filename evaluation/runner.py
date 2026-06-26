@@ -236,6 +236,44 @@ def _extract_raw_scores(result: dict) -> list:
     return scores
 
 
+def _extract_chunk_id_strings_for_debug(supporting_chunks: list) -> list:
+    """
+    Extract raw chunk_id strings from supporting_chunks for debug logging.
+    Accepts list-of-dicts (new format) or list-of-strings (legacy).
+    """
+    ids = []
+    for item in (supporting_chunks or []):
+        if isinstance(item, dict):
+            cid = item.get("chunk_id", "")
+            if cid:
+                ids.append(str(cid))
+        elif isinstance(item, str) and item.strip():
+            ids.append(item.strip())
+    return ids
+
+
+def _rank_of_first_correct(retrieved_ids: list, supporting_chunks: list) -> Optional[int]:
+    """
+    Return the 1-based rank of the first retrieved chunk that matches
+    any gold supporting chunk. Returns None when no match is found.
+    """
+    from evaluation.metrics.retrieval_metrics import (
+        _extract_chunk_id_strings,
+        _normalise_chunk_id,
+        _to_norm_set,
+        _normalise_list,
+    )
+    gold_strings = _extract_chunk_id_strings(supporting_chunks)
+    if not gold_strings or not retrieved_ids:
+        return None
+    gold_norm_set  = _to_norm_set(gold_strings)
+    retrieved_norm = _normalise_list(retrieved_ids)
+    for rank, norm_id in enumerate(retrieved_norm, 1):
+        if norm_id in gold_norm_set:
+            return rank
+    return None
+
+
 # ============================================================
 # SINGLE QUESTION EVALUATOR
 # ============================================================
@@ -282,7 +320,7 @@ def _evaluate_item(
         reference  = ocr_reference,
         ocr_flag   = ocr_flag,
     )
-    retrieval_m = compute_retrieval_metrics(retrieved_ids, supporting, k=k)
+    retrieval_m = compute_retrieval_metrics(retrieved_ids, supporting, k=k, debug=True)
     answer_m    = compute_answer_metrics(answer_str, ground_truth, question_type)
     reliability_m = compute_reliability_metrics(
         answer             = answer_str,
@@ -291,6 +329,24 @@ def _evaluate_item(
         gold_citations     = gold_citations,
         context_chunks     = context_chunks,
     )
+
+    # Build per-question retrieval debug record (Issue 8)
+    retrieval_debug_record = {
+        "question_id":           question_id,
+        "question":              question[:200],
+        "gold_chunk_ids":        _extract_chunk_id_strings_for_debug(supporting),
+        "retrieved_chunk_ids":   retrieved_ids[:10],
+        "gold_chunk_ids_norm":   retrieval_m.get("gold_chunk_ids_norm", []),
+        "retrieved_ids_norm":    retrieval_m.get("retrieved_ids_norm", []),
+        "matched_chunk_ids":     retrieval_m.get("matched_chunk_ids", []),
+        "rank_of_first_correct": _rank_of_first_correct(retrieved_ids, supporting),
+        "similarity_scores":     raw_scores[:10],
+        "precision_at_k":        retrieval_m.get("precision_at_k"),
+        "recall_at_k":           retrieval_m.get("recall_at_k"),
+        "mrr":                   retrieval_m.get("mrr"),
+        "ndcg_at_k":             retrieval_m.get("ndcg_at_k"),
+        "retrieval_metric_status": retrieval_m.get("retrieval_metric_status"),
+    }
 
     # -- Build output record --------------------------------------------------
     record: dict = {
@@ -328,6 +384,9 @@ def _evaluate_item(
         "metadata":    item.get("metadata", {}),
         "entities":    item.get("entities", []),
         "keywords":    item.get("keywords", []),
+
+        # Retrieval debug (attached for report writing)
+        "_retrieval_debug": retrieval_debug_record,
     }
 
     return record
@@ -508,6 +567,35 @@ def run_bulk_evaluation(
         logger.exception("write_results failed")
         return
 
+    # -- Write retrieval_debug.json (Issue 8) ---------------------------------
+    try:
+        debug_records = [
+            r.get("_retrieval_debug", {})
+            for r in per_question_results
+            if isinstance(r.get("_retrieval_debug"), dict)
+        ]
+        debug_path = results_dir / f"{experiment}_retrieval_debug.json"
+        with open(debug_path, "w", encoding="utf-8") as _f:
+            json.dump(
+                {"experiment": experiment, "retrieval_debug": debug_records},
+                _f, indent=2, ensure_ascii=False, default=str
+            )
+        console.print(f"  [dim]Retrieval debug → {debug_path.name}[/dim]")
+    except Exception as e:
+        logger.warning("Failed to write retrieval_debug.json: %s", e)
+
+    # -- Write experiment_summary.json (Issue 10) -----------------------------
+    try:
+        from evaluation.report import write_experiment_summary
+        write_experiment_summary(
+            experiment           = experiment,
+            per_question_results = per_question_results,
+            summary              = summary,
+            results_dir          = results_dir,
+        )
+    except Exception as e:
+        logger.warning("Failed to write experiment_summary.json: %s", e)
+
     # -- Write evaluation environment log -------------------------------------
     try:
         env_log_path = eval_manager.write_environment_log(results_dir, experiment)
@@ -540,6 +628,25 @@ def run_bulk_evaluation(
     except Exception as e:
         logger.warning("Result validation failed (non-critical): %s", e)
 
+    # -- Evaluation validator (Issue 9 -- comprehensive range checker) --------
+    try:
+        from evaluation.evaluation_validator import validate_evaluation
+        ev_report = validate_evaluation(
+            per_question_results = per_question_results,
+            results_dir          = results_dir,
+            experiment           = experiment,
+        )
+        ev_status = ev_report.get("validation_status", "unknown")
+        ev_valid  = ev_report.get("questions_fully_valid", 0)
+        clr = "green" if ev_status == "passed" else "yellow"
+        console.print(
+            f"  [bold]Metric Range Validation:[/bold] "
+            f"[{clr}]{ev_status}[/{clr}] "
+            f"| {ev_valid}/{total} questions fully valid"
+        )
+    except Exception as e:
+        logger.warning("Evaluation validator failed (non-critical): %s", e)
+
     # -- Final summary --------------------------------------------------------
     agg   = summary.get("aggregate_metrics", {})
     f1    = agg.get("answer__token_f1__f1",     {}).get("mean")
@@ -566,6 +673,8 @@ def run_bulk_evaluation(
     console.print(f"    results/{experiment}_evaluation_environment.json")
     console.print(f"    results/{Path(eval_file_path).stem}_benchmark_validation.json")
     console.print(f"    results/{experiment}_results_validation.json")
+    console.print(f"    results/{experiment}_retrieval_debug.json")
+    console.print(f"    results/{experiment}_experiment_summary.json")
 
     if errors:
         console.print(

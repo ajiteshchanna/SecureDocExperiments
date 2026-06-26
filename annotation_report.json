@@ -1,0 +1,90 @@
+{
+  "generated_at": "2026-06-26T00:32:26.358450",
+  "annotation_method": "hybrid_retrieval_crossencoder",
+  "evidence_threshold": 0.75,
+  "elapsed_seconds": 335.46,
+  "summary": {
+    "total_questions": 125,
+    "questions_annotated": 125,
+    "questions_with_evidence": 125,
+    "questions_without_evidence": 0,
+    "average_supporting_chunks": 2.752,
+    "average_annotation_confidence": 0.883346,
+    "manual_review_required": 12,
+    "search_scope_document_only": 30,
+    "search_scope_corpus_fallback": 95,
+    "average_pages_referenced": 2.112
+  },
+  "lowest_confidence_questions": [
+    {
+      "question_id": "Q_005",
+      "confidence": 0.000371
+    },
+    {
+      "question_id": "Q_005",
+      "confidence": 0.001146
+    },
+    {
+      "question_id": "Q_004",
+      "confidence": 0.007126
+    },
+    {
+      "question_id": "Q_002",
+      "confidence": 0.069235
+    },
+    {
+      "question_id": "Q_004",
+      "confidence": 0.167035
+    }
+  ],
+  "highest_confidence_questions": [
+    {
+      "question_id": "Q_003",
+      "confidence": 0.999839
+    },
+    {
+      "question_id": "Q_003",
+      "confidence": 0.999794
+    },
+    {
+      "question_id": "Q_004",
+      "confidence": 0.999733
+    },
+    {
+      "question_id": "Q_001",
+      "confidence": 0.999652
+    },
+    {
+      "question_id": "Q_004",
+      "confidence": 0.999611
+    }
+  ],
+  "document_coverage": {
+    "DOC-NITI-AR-2025-26": 5,
+    "DOC-CONST-IND": 5,
+    "DOC-NITI-SESI": 5,
+    "DOC-NITI-SDG-2018": 5,
+    "DOC-IT-ACT-2000": 5,
+    "DOC-WEISS-DSA": 5,
+    "DOC-NLP-BOOK": 5,
+    "DOC-OREILLY-IMLP": 5,
+    "DOC-ELSEVIER-MLT": 5,
+    "DOC-DPDP-ACT-2023": 5,
+    "DOC-GOI-NLP-2022": 5,
+    "DOC-GOI-NEP-2020": 5,
+    "DOC-GOI-GATI-2021": 5,
+    "DOC-GOI-AI-GOV": 5,
+    "DOC-PRENTICE-ASSP": 5,
+    "DOC-SNYDER-STC": 5,
+    "DOC-MO-DHSS-WATER": 5,
+    "DOC-TIMES-ANNUAL-1949": 5,
+    "DOC-GOI-ES-2025-26": 5,
+    "DOC-IRTB-2026-396": 5,
+    "DOC-RBI-AR-2025-26": 5,
+    "DOC-RDSO-AR-2425": 5,
+    "DOC-RDSO-RES-2005": 5,
+    "DOC-CENGAGE-IME-3ED": 5,
+    "DOC-MORI-1451843": 5
+  },
+  "validation_issues": []
+}
