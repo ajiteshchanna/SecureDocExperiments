@@ -338,11 +338,11 @@ def menu_upload():
 
 
 def menu_process():
-    """Load all docs from raw_docs/, chunk, build FAISS index."""
+    """Load all docs from raw_docs/, chunk, build index (FAISS or Qdrant)."""
     header("PROCESS ALL DOCUMENTS")
 
     from backend.ingest import ingest_all, summarize_chunks, get_raw_doc_list
-    from backend.vectorstore import build_vectorstore, refresh_vectorstore
+    from backend.vectorstore import build_vectorstore, load_vectorstore, refresh_vectorstore
 
     files = get_raw_doc_list()
     if not files:
@@ -353,6 +353,77 @@ def menu_process():
     for f in files:
         print(f"    • {f.name}")
 
+    # ── Qdrant: detect existing collection and offer Reuse / Rebuild / Cancel ────
+    if VECTOR_DB == "qdrant":
+        from backend.vectorstore import index_exists as _idx_exists
+        if _idx_exists():
+            print()
+            print("  ┌" + "─" * 51 + "┐")
+            print("  │  ⚠  Existing Qdrant collection detected.         │")
+            print("  │                                                   │")
+            print("  │  1. Reuse existing collection                     │")
+            print("  │  2. Rebuild collection (re-embed all documents)   │")
+            print("  │  3. Cancel                                        │")
+            print("  └" + "─" * 51 + "┘")
+            qdrant_choice = ask("Select (1/2/3)").strip()
+
+            if qdrant_choice == "3" or qdrant_choice == "":
+                info("Cancelled. Returning to menu.")
+                return
+
+            if qdrant_choice == "1":
+                # ── REUSE PATH ──────────────────────────────────────────────
+                # Load the existing Qdrant index (no re-embedding).
+                # Still call ingest_all() so S.all_chunks is populated for BM25
+                # and citation tracking — parsing is fast (no GPU work).
+                try:
+                    print("\n  ─── Loading Existing Collection ───")
+                    vs = load_vectorstore()
+                    S.vectorstore = vs
+
+                    print("\n  ─── Parsing Documents for BM25 / Citation Tracking ───")
+                    info("Re-parsing docs for chunk metadata (no re-embedding)...")
+                    chunks = ingest_all()
+                    S.all_chunks = chunks
+                    S.bm25_ready = False
+
+                    if USE_BM25:
+                        from backend.rag_pipeline import build_bm25_index, clear_bm25_index
+                        clear_bm25_index()
+                        build_bm25_index(chunks)
+                        S.bm25_ready = True
+
+                    summary = summarize_chunks(chunks)
+                    print("\n  ─── Summary ───")
+                    for src, data in summary.items():
+                        print(f"    • {src}: {data['chunks']} chunks")
+
+                    ok(f"Existing collection loaded — {len(chunks)} chunks from {len(files)} file(s)")
+                    if USE_BM25:
+                        status = "✅ pre-built" if S.bm25_ready else "⚠️ not built"
+                        info(f"BM25 index: {status}")
+
+                except Exception as e:
+                    err(f"Reuse failed: {e}")
+                    import traceback; traceback.print_exc()
+                return
+
+            if qdrant_choice == "2":
+                # ── REBUILD PATH ────────────────────────────────────────────
+                # _build_qdrant() handles the full rebuild cycle internally:
+                #   1. Acquires the managed client via qdrant_manager.get_client()
+                #   2. Checks collection_exists() — deletes if found
+                #   3. Creates a fresh collection with correct VectorParams
+                #   4. Batch-embeds and inserts all chunks
+                # No manual release_client() or init_from needed here.
+                S.vectorstore = None
+                # Fall through to the shared build block below.
+            else:
+                # Unrecognised input — treat as cancel
+                info("Invalid choice. Returning to menu.")
+                return
+
+    # ── SHARED BUILD BLOCK (new build or Qdrant rebuild) ───────────────────
     try:
         print("\n  ─── Loading & Chunking ───")
         chunks = ingest_all()
@@ -764,6 +835,14 @@ def run_cli():
         label, handler = MENU[choice]
         if choice == "7":
             clear()
+            # Gracefully release the Qdrant client before exit (flushes writes,
+            # frees the storage lock).  No-op for FAISS experiments.
+            if VECTOR_DB == "qdrant":
+                try:
+                    from backend import qdrant_manager
+                    qdrant_manager.release_client()
+                except Exception:
+                    pass
             print(f"\n  👋 Goodbye!\n")
             sys.exit(0)
 
