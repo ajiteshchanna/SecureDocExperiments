@@ -3,7 +3,7 @@ import { NavLink } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   LayoutDashboard, FileText, Search, FlaskConical,
-  BarChart2, History, Settings, Cpu, ChevronRight
+  Settings, Cpu, ChevronRight
 } from 'lucide-react'
 import { clsx } from 'clsx'
 
@@ -12,8 +12,6 @@ const NAV = [
   { to: '/documents',   icon: FileText,         label: 'Documents'   },
   { to: '/query',       icon: Search,           label: 'Query'       },
   { to: '/experiments', icon: FlaskConical,     label: 'Experiments' },
-  { to: '/comparison',  icon: BarChart2,        label: 'Comparison'  },
-  { to: '/history',     icon: History,          label: 'History'     },
 ]
 
 export default function Sidebar() {
@@ -25,7 +23,7 @@ export default function Sidebar() {
       animate={{ width: expanded ? 220 : 64 }}
       transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
       className="fixed left-0 top-0 h-screen bg-bg-secondary border-r border-border-subtle
-                 flex flex-col z-50 overflow-hidden"
+                 flex flex-col z-50 overflow-hidden max-md:w-16"
       onMouseEnter={() => setExpanded(true)}
       onMouseLeave={() => setExpanded(false)}
     >
@@ -79,7 +77,7 @@ export default function Sidebar() {
 
                 <Icon className={clsx(
                   'w-4.5 h-4.5 flex-shrink-0 relative z-10 transition-all duration-200',
-                  isActive ? 'text-accent-sky drop-shadow-[0_0_6px_#38BDF8]' : 'group-hover:text-white'
+                  isActive ? 'text-accent-sky drop-shadow-[0_0_6px_#D99F24]' : 'group-hover:text-white'
                 )} style={{ width: 18, height: 18 }} />
 
                 <AnimatePresence>
@@ -113,7 +111,7 @@ export default function Sidebar() {
 
       {/* Bottom */}
       <div className="px-2 py-4 border-t border-border-subtle">
-        <button className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl
+        <button type="button" aria-label="Open settings" className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl
                            text-white/30 hover:text-white hover:bg-bg-elevated
                            transition-all duration-200 group">
           <Settings style={{ width: 18, height: 18 }} className="flex-shrink-0" />

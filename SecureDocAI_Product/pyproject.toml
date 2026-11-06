@@ -1,0 +1,119 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "securedocai"
+version = "0.1.0"
+description = "Offline document intelligence — Windows desktop product built on the frozen E5 pipeline."
+requires-python = ">=3.11"
+readme = "README.md"
+license = { text = "Proprietary" }
+
+# Core runtime: no heavy ML dependencies in the base install.
+# ML/document dependencies are in optional groups below.
+dependencies = []
+
+[project.optional-dependencies]
+
+# ---------------------------------------------------------------------------
+# Document ingestion dependencies
+# ---------------------------------------------------------------------------
+# TXT extraction: stdlib only — no extra dependency.
+# DOCX extraction: python-docx (lazy-imported in ingestion/loaders.py)
+# PDF text extraction: PyMuPDF (lazy-imported in ingestion/loaders.py)
+# PDF OCR: PyMuPDF + Pillow + pytesseract (lazy-imported; requires Tesseract binary)
+docx = [
+    "python-docx>=1.1.0",
+]
+pdf = [
+    "PyMuPDF>=1.24.0",
+]
+ocr = [
+    "PyMuPDF>=1.24.0",
+    "Pillow>=10.0.0",
+    "pytesseract>=0.3.10",
+]
+
+# ---------------------------------------------------------------------------
+# Retrieval dependencies
+# ---------------------------------------------------------------------------
+# NOTE: rank-bm25 is intentionally NOT listed here.
+#       The product ships its own Okapi BM25 implementation (retrieval/bm25_store.py)
+#       derived from and verified against rank-bm25 defaults.  The external package
+#       is not imported anywhere in the product source tree.
+retrieval = [
+    "faiss-cpu>=1.8.0",
+    "numpy>=1.26.0",
+    "sentence-transformers>=2.7.0",
+]
+
+# ---------------------------------------------------------------------------
+# Convenience meta-extras
+# ---------------------------------------------------------------------------
+full = [
+    "securedocai[docx,pdf,ocr,retrieval]",
+]
+
+# ---------------------------------------------------------------------------
+# Development / test dependencies
+# ---------------------------------------------------------------------------
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=4.1",
+    "mypy>=1.8.0",
+    "ruff>=0.3.0",
+    # Type stubs
+    "types-Pillow>=10.0.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
+
+[tool.coverage.run]
+source = ["securedocai"]
+branch = true
+
+[tool.ruff]
+target-version = "py311"
+src = ["src", "tests"]
+line-length = 100
+
+[tool.ruff.lint]
+# E/W: pycodestyle   F: pyflakes   I: isort   UP: pyupgrade
+# B: flake8-bugbear  C4: flake8-comprehensions
+select = ["E", "W", "F", "I", "UP", "B", "C4"]
+# Allow redefining outer-scope names in tests (common in fixtures/stubs)
+ignore = ["B023", "UP007"]
+
+[tool.mypy]
+python_version = "3.11"
+mypy_path = "src"
+# Check the product source tree; tests are opt-in
+files = ["src"]
+strict = false
+# Practical subset of strict that catches the most real bugs
+disallow_untyped_defs = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+# Do not require stubs for ML libraries added in later phases
+[[tool.mypy.overrides]]
+module = [
+    "fitz.*",
+    "pytesseract.*",
+    "docx.*",
+    "faiss.*",
+    "sentence_transformers.*",
+    "transformers.*",
+    "torch.*",
+    "PySide6.*",
+]
+ignore_missing_imports = true

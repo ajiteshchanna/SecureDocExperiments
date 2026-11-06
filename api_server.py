@@ -77,6 +77,10 @@ class ExperimentRequest(BaseModel):
     experiment: str
     question: str
 
+class ProcessRequest(BaseModel):
+    filename: Optional[str] = None
+    document_id: Optional[str] = None
+
 # ─── Helpers ──────────────────────────────────────────────────────────────────
 
 def _get_doc_count() -> int:
@@ -276,22 +280,36 @@ async def upload_document(file: UploadFile = File(...)):
     }
 
 @app.post("/api/process")
-def process_documents():
+def process_documents(payload: Optional[ProcessRequest] = None):
     """
-    Process all documents: load, OCR, chunk, embed, build FAISS index.
-    Wraps existing ingest.py logic.
+    Process one uploaded document or the full corpus when no file is supplied.
     """
-    from backend.ingest import load_documents
-    from backend.vectorstore import build_vectorstore, refresh_vectorstore
+    from backend.ingest import ingest_all
+    from backend.vectorstore import append_vectorstore, build_vectorstore, refresh_vectorstore
 
     if _get_doc_count() == 0:
         raise HTTPException(400, "No documents found in raw_docs. Upload files first.")
 
     try:
+        if payload and payload.filename:
+            print(f"\n  📂 Loading document: {payload.filename}")
+            new_chunks = ingest_all(target_filename=payload.filename)
+
+            if _index_exists():
+                S.vectorstore = append_vectorstore(new_chunks)
+            else:
+                S.vectorstore = build_vectorstore(new_chunks)
+            S.all_chunks.extend(new_chunks)
+            S.processed = True
+            return {
+                "status": "success",
+                "document_id": payload.document_id or payload.filename,
+                "processed_file": payload.filename,
+                "result": {"chunks": len(new_chunks)},
+            }
+
         print("\n  📂 Loading documents...")
-        docs = load_documents(cfg.RAW_DOCS_DIR)
-        if not docs:
-            raise HTTPException(400, "No processable documents found.")
+        docs = ingest_all()
 
         S.all_chunks = docs
         print(f"  ✓ Loaded {len(docs)} chunks.")
@@ -307,6 +325,8 @@ def process_documents():
             "chunks": len(docs),
             "message": f"Processed {len(docs)} chunks from {_get_doc_count()} documents.",
         }
+    except HTTPException:
+        raise
     except Exception as e:
         raise HTTPException(500, str(e))
 
@@ -324,8 +344,8 @@ def run_query(req: QueryRequest):
     # If chunks not loaded in memory, reload them
     if not S.all_chunks:
         try:
-            from backend.ingest import load_documents
-            S.all_chunks = load_documents(cfg.RAW_DOCS_DIR)
+            from backend.ingest import ingest_all
+            S.all_chunks = ingest_all()
         except Exception:
             S.all_chunks = []
 
@@ -367,8 +387,8 @@ def run_single_experiment(exp_id: str, req: QueryRequest):
     # Reload chunks if needed
     if not S.all_chunks:
         try:
-            from backend.ingest import load_documents
-            S.all_chunks = load_documents(cfg.RAW_DOCS_DIR)
+            from backend.ingest import ingest_all
+            S.all_chunks = ingest_all()
         except Exception:
             S.all_chunks = []
 
@@ -436,8 +456,8 @@ async def run_all_experiments(req: QueryRequest):
     # Pre-load chunks
     if not S.all_chunks:
         try:
-            from backend.ingest import load_documents
-            S.all_chunks = load_documents(cfg.RAW_DOCS_DIR)
+            from backend.ingest import ingest_all
+            S.all_chunks = ingest_all()
         except Exception:
             S.all_chunks = []
 

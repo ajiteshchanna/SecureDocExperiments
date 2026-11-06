@@ -1,0 +1,10 @@
+
+[dev]
+pytest>=8.0
+pytest-cov>=4.1
+
+[retrieval]
+faiss-cpu>=1.8.0
+numpy>=1.26.0
+rank-bm25>=0.2.2
+sentence-transformers>=2.7.0

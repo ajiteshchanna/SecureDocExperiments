@@ -1,31 +1,14 @@
 import { useState, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Send, ChevronDown, ChevronUp, FileText, Cpu, ShieldCheck,
-         AlertCircle, Loader2, Zap } from 'lucide-react'
+         AlertCircle, Loader2, Zap, Square } from 'lucide-react'
 import toast from 'react-hot-toast'
+import { api } from '../api/client'
+import type { QueryResponse, Source } from '../api/types'
 import PipelineViz from '../components/PipelineViz'
 import ExperimentBadge from '../components/ExperimentBadge'
-
-interface Source {
-  source: string
-  page:   string | number
-  score:  number
-  chunk:  number
-}
-
-interface QueryResult {
-  question:             string
-  answer:               string
-  sources:              Source[]
-  retrieved:            number
-  final:                number
-  latency:              number
-  experiment:           string
-  experiment_name:      string
-  confidence?:          number
-  confidence_percentage?: number
-  confidence_level?:    string
-}
+import { ApiErrorState } from '../components/ApiState'
+import { useApiResource } from '../hooks/useApiResource'
 
 const STAGES = ['embed', 'faiss', 'bm25', 'merge', 'rerank', 'generate', 'done']
 
@@ -37,6 +20,12 @@ const STAGE_LABELS: Record<string, string> = {
   rerank:   'Re-ranking chunks…',
   generate: 'Generating answer…',
   done:     'Complete',
+}
+
+function answerText(answer: QueryResponse['answer']): string {
+  return typeof answer === 'string'
+    ? answer
+    : Object.entries(answer).map(([model, text]) => `${model}: ${text}`).join('\n\n')
 }
 
 function ConfidenceBadge({ level, pct }: { level: string; pct: number }) {
@@ -77,11 +66,15 @@ function SourceCard({ source, idx }: { source: Source; idx: number }) {
 export default function Query() {
   const [question, setQuestion] = useState('')
   const [loading, setLoading]   = useState(false)
-  const [result, setResult]     = useState<QueryResult | null>(null)
+  const [result, setResult]     = useState<QueryResponse | null>(null)
   const [activeStage, setActiveStage] = useState<string | undefined>()
   const [showSources, setShowSources] = useState(true)
   const [currentExp, setCurrentExp]   = useState('E1')
+  const [requestError, setRequestError] = useState<string | null>(null)
+  const [controller, setController] = useState<AbortController | null>(null)
   const textareaRef = useRef<HTMLTextAreaElement>(null)
+  const { data: systemStatus, loading: statusLoading, error: statusError, reload: reloadStatus } =
+    useApiResource(api.getStatus)
 
   // Simulate pipeline stage progression during loading
   const animateStages = async () => {
@@ -93,32 +86,37 @@ export default function Query() {
 
   const handleQuery = async () => {
     if (!question.trim()) return
+    if (systemStatus && !systemStatus.index_ready) {
+      setRequestError('No vector index is ready. Upload and process documents before asking a question.')
+      return
+    }
+
+    const nextController = new AbortController()
     setLoading(true)
     setResult(null)
     setActiveStage(undefined)
+    setRequestError(null)
+    setController(nextController)
 
     try {
       // Start animation concurrently
-      animateStages()
-      const res = await fetch('/api/query', {
-        method:  'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body:    JSON.stringify({ question }),
-      })
-      const data = await res.json()
-      if (!res.ok) {
-        toast.error(data.detail || 'Query failed')
-      } else {
-        setResult(data)
-        setCurrentExp(data.experiment || 'E1')
-        setActiveStage('done')
-      }
-    } catch {
-      toast.error('Cannot reach API — is api_server.py running?')
+      void animateStages()
+      const data = await api.query(question, nextController.signal)
+      setResult(data)
+      setCurrentExp(data.experiment || 'E1')
+      setActiveStage('done')
+    } catch (error) {
+      if (error instanceof DOMException && error.name === 'AbortError') return
+      const message = error instanceof Error ? error.message : 'Query failed.'
+      setRequestError(message)
+      toast.error(message)
     } finally {
       setLoading(false)
+      setController(null)
     }
   }
+
+  const cancelQuery = () => controller?.abort()
 
   const handleKey = (e: React.KeyboardEvent) => {
     if (e.key === 'Enter' && !e.shiftKey) {
@@ -134,6 +132,30 @@ export default function Query() {
         <p className="section-title">RAG Interface</p>
         <h2 className="text-2xl font-bold text-white">Query</h2>
       </motion.div>
+
+      {statusError && (
+        <div className="card mb-6">
+          <ApiErrorState error={statusError} onRetry={() => void reloadStatus()} />
+        </div>
+      )}
+      {!statusLoading && systemStatus && !systemStatus.index_ready && (
+        <div className="card mb-6 border-accent-yellow/30 bg-accent-yellow/5 p-4">
+          <div className="flex items-start gap-3">
+            <AlertCircle className="mt-0.5 h-5 w-5 flex-shrink-0 text-accent-yellow" />
+            <div>
+              <p className="text-sm font-semibold text-accent-yellow">Knowledge base not ready</p>
+              <p className="mt-1 text-xs text-white/50">
+                Upload documents and choose Process All before sending a query.
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+      {requestError && !loading && (
+        <div className="mb-6 rounded-xl border border-accent-red/30 bg-accent-red/5 px-4 py-3 text-sm text-accent-red" role="alert">
+          {requestError}
+        </div>
+      )}
 
       {/* Pipeline live view */}
       <motion.div
@@ -174,19 +196,25 @@ export default function Query() {
             className="input-dark resize-none flex-1 font-sans text-sm leading-relaxed"
             disabled={loading}
           />
-          <motion.button
+          {loading ? (
+            <motion.button
+              type="button"
+              onClick={cancelQuery}
+              className="btn-ghost flex items-center gap-2 px-5 py-3 self-stretch flex-shrink-0"
+            >
+              <Square className="h-4 w-4 fill-current" /> Cancel
+            </motion.button>
+          ) : <motion.button
+            type="button"
             id="query-submit-btn"
             whileTap={{ scale: 0.95 }}
-            onClick={handleQuery}
-            disabled={loading || !question.trim()}
+            onClick={() => void handleQuery()}
+            disabled={!question.trim() || statusLoading || Boolean(statusError) || Boolean(systemStatus && !systemStatus.index_ready)}
             className="btn-primary flex items-center gap-2 px-5 py-3 self-stretch
                        disabled:opacity-40 disabled:cursor-not-allowed flex-shrink-0"
           >
-            {loading
-              ? <Loader2 className="w-4 h-4 animate-spin" />
-              : <Send className="w-4 h-4" />
-            }
-          </motion.button>
+            <Send className="w-4 h-4" />
+          </motion.button>}
         </div>
 
         {loading && (
@@ -232,7 +260,7 @@ export default function Query() {
                 <span className="text-xs font-semibold text-accent-sky uppercase tracking-widest">Answer</span>
               </div>
               <p className="text-white/85 leading-relaxed text-sm whitespace-pre-wrap">
-                {result.answer}
+                {answerText(result.answer)}
               </p>
             </div>
 

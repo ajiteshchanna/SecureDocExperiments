@@ -9,6 +9,7 @@ export default function ParticleBackground() {
     const ctx = canvas.getContext('2d')
     if (!ctx) return
 
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     let animId: number
     let particles: Particle[] = []
 
@@ -27,8 +28,8 @@ export default function ParticleBackground() {
       color: string
     }
 
-    const COLORS = ['#38BDF8', '#FACC15', '#38BDF8', '#38BDF8']
-    const COUNT  = 60
+    const COLORS = ['#D99F24', '#F5C451', '#D99F24', '#D99F24']
+    const COUNT  = reducedMotion ? 24 : 60
 
     for (let i = 0; i < COUNT; i++) {
       particles.push({
@@ -53,7 +54,7 @@ export default function ParticleBackground() {
           const dist = Math.sqrt(dx * dx + dy * dy)
           if (dist < 120) {
             ctx.beginPath()
-            ctx.strokeStyle = `rgba(56,189,248,${0.05 * (1 - dist / 120)})`
+            ctx.strokeStyle = `rgba(217,159,36,${0.05 * (1 - dist / 120)})`
             ctx.lineWidth   = 0.5
             ctx.moveTo(particles[i].x, particles[i].y)
             ctx.lineTo(particles[j].x, particles[j].y)
@@ -81,7 +82,17 @@ export default function ParticleBackground() {
       animId = requestAnimationFrame(draw)
     }
 
-    draw()
+    if (reducedMotion) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height)
+      for (const p of particles) {
+        ctx.beginPath()
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2)
+        ctx.fillStyle = p.color + Math.floor(p.alpha * 255).toString(16).padStart(2, '0')
+        ctx.fill()
+      }
+    } else {
+      draw()
+    }
 
     return () => {
       cancelAnimationFrame(animId)

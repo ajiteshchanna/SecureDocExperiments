@@ -12,7 +12,7 @@ All imports are lazy — no module-level crashes if packages are missing.
 
 import logging
 from pathlib import Path
-from typing import List, Dict, Any
+from typing import List, Dict, Any, Optional
 
 from config import CHUNK_SIZE, CHUNK_OVERLAP, SUPPORTED_EXTENSIONS, RAW_DOCS_DIR
 
@@ -201,16 +201,21 @@ def get_raw_doc_list() -> List[Path]:
     ])
 
 
-def load_all_documents() -> List:
+def load_all_documents(target_filename: Optional[str] = None) -> List:
     """
     Scan raw_docs/, detect file type for each file,
     extract text (with automatic OCR fallback for scanned PDFs).
     Returns flat list of Document objects with full metadata.
     """
     files = get_raw_doc_list()
+    if target_filename is not None:
+        candidate = (RAW_DOCS_DIR / target_filename).resolve()
+        if candidate.parent != RAW_DOCS_DIR.resolve():
+            raise ValueError("Filename must identify a file directly inside raw_docs.")
+        files = [candidate] if candidate in files else []
     if not files:
         raise FileNotFoundError(
-            f"No documents found in: {RAW_DOCS_DIR}\n"
+            f"No matching documents found in: {RAW_DOCS_DIR}\n"
             "Upload files first using option 1 in the CLI."
         )
 
@@ -251,6 +256,18 @@ def load_all_documents() -> List:
         print(f"  Failed           : {stats['failed']}")
 
     return all_docs
+
+
+def ingest_file(filename: str) -> List:
+    """Load and chunk one supported file from raw_docs/."""
+    candidate = (RAW_DOCS_DIR / filename).resolve()
+    raw_root = RAW_DOCS_DIR.resolve()
+    if candidate.parent != raw_root:
+        raise ValueError("Filename must identify a file directly inside raw_docs.")
+    if not candidate.is_file() or candidate.suffix.lower() not in ALL_EXTENSIONS:
+        raise FileNotFoundError(f"Supported document not found: {filename}")
+
+    return ingest_all(target_filename=filename)
 
 
 # ─── CHUNKING ─────────────────────────────────────────────────────────────────
@@ -332,7 +349,7 @@ def chunk_documents(documents: List) -> List:
 
 # ─── MAIN ENTRY POINT ─────────────────────────────────────────────────────────
 
-def ingest_all() -> List:
+def ingest_all(target_filename: Optional[str] = None) -> List:
     """
     Full ingestion pipeline:
       Scan raw_docs/ → load all files (auto OCR if needed) → chunk → return.
@@ -345,7 +362,7 @@ def ingest_all() -> List:
     # Print OCR status so user knows what's available
     _print_ocr_status()
 
-    docs   = load_all_documents()
+    docs   = load_all_documents(target_filename=target_filename)
     print(f"\n  📄 Total pages/sections loaded : {len(docs)}")
 
     chunks = chunk_documents(docs)

@@ -2,16 +2,12 @@ import { useState, useCallback, useEffect } from 'react'
 import { useDropzone } from 'react-dropzone'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Upload, FileText, File, CheckCircle2, Clock, AlertCircle,
-         Trash2, RefreshCw, Play } from 'lucide-react'
+         RefreshCw, Play, Loader2 } from 'lucide-react'
 import toast from 'react-hot-toast'
-
-interface DocEntry {
-  name:     string
-  size:     number
-  modified: string
-  ext:      string
-  status:   string
-}
+import { api } from '../api/client'
+import { ApiErrorState, EmptyState, LoadingState } from '../components/ApiState'
+import { useApiResource } from '../hooks/useApiResource'
+import type { DocumentItem } from '../api/types'
 
 function fmtSize(bytes: number) {
   if (bytes < 1024) return `${bytes} B`
@@ -20,42 +16,57 @@ function fmtSize(bytes: number) {
 }
 
 export default function Documents() {
-  const [docs, setDocs]         = useState<DocEntry[]>([])
+  const [docs, setDocs] = useState<DocumentItem[]>([])
   const [uploading, setUploading]   = useState(false)
   const [processing, setProcessing] = useState(false)
-  const [loading, setLoading]       = useState(true)
+  const { data, loading, error, reload: fetchDocs } = useApiResource(api.getDocuments)
+  useEffect(() => {
+    if (!data) return
+    setDocs(previous => data.documents.map(document => {
+      const localDocument = previous.find(item =>
+        item.id === document.id || item.filename === document.filename
+      )
+      return localDocument && localDocument.status !== 'indexed'
+        ? { ...document, ...localDocument }
+        : document
+    }))
+  }, [data])
 
-  const fetchDocs = async () => {
-    try {
-      const res = await fetch('/api/documents')
-      const data = await res.json()
-      setDocs(data.documents || [])
-    } catch { /* backend not running */ }
-    finally { setLoading(false) }
-  }
-
-  useEffect(() => { fetchDocs() }, [])
-
-  const onDrop = useCallback(async (accepted: File[]) => {
-    setUploading(true)
-    for (const file of accepted) {
-      const fd = new FormData()
-      fd.append('file', file)
-      try {
-        const res = await fetch('/api/upload', { method: 'POST', body: fd })
-        if (!res.ok) {
-          const err = await res.json()
-          toast.error(`Failed: ${err.detail}`)
-        } else {
-          toast.success(`Uploaded: ${file.name}`)
-        }
-      } catch {
-        toast.error(`Upload failed: ${file.name}`)
-      }
+  const onDrop = useCallback(async (accepted: File[], rejected: { file: File }[]) => {
+    if (rejected.length > 0) {
+      toast.error(`${rejected.length} file${rejected.length === 1 ? '' : 's'} rejected. Use PDF, DOCX, TXT, JPG, or PNG.`)
     }
-    setUploading(false)
-    fetchDocs()
-  }, [])
+    if (accepted.length === 0) return
+
+    setUploading(true)
+    try {
+      const results = await Promise.allSettled(accepted.map(file => api.uploadDocument(file)))
+      const successfulDocuments = results.flatMap((result, index) => {
+        if (result.status !== 'fulfilled') return []
+        const uploaded = result.value
+        return [{
+          id: uploaded.document_id || uploaded.filename || accepted[index].name,
+          filename: uploaded.filename || accepted[index].name,
+          size_bytes: uploaded.size,
+          created_at: new Date().toISOString(),
+          status: 'uploaded' as const,
+        }]
+      })
+      results.forEach((result, index) => {
+        if (result.status === 'rejected') {
+          const message = result.reason instanceof Error ? result.reason.message : 'Upload failed.'
+          toast.error(`${accepted[index].name}: ${message}`)
+        }
+      })
+      if (successfulDocuments.length > 0) {
+        setDocs(previous => [...successfulDocuments, ...previous])
+        toast.success(`Uploaded ${successfulDocuments.length} document${successfulDocuments.length === 1 ? '' : 's'}.`)
+      }
+    } finally {
+      setUploading(false)
+      await fetchDocs()
+    }
+  }, [fetchDocs])
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     onDrop,
@@ -67,20 +78,50 @@ export default function Documents() {
 
   const handleProcess = async () => {
     setProcessing(true)
+    setDocs(previous => previous.map(doc => (
+      doc.status === 'uploaded' ? { ...doc, status: 'processing', error_message: undefined } : doc
+    )))
     try {
-      const res = await fetch('/api/process', { method: 'POST' })
-      const data = await res.json()
-      if (!res.ok) {
-        toast.error(data.detail || 'Processing failed')
-      } else {
-        toast.success(`Processed ${data.chunks} chunks!`)
-        fetchDocs()
-      }
-    } catch {
-      toast.error('Processing failed — is the API server running?')
+      const result = await api.processDocuments()
+      toast.success(`Processed ${result.chunks} chunks!`)
+      setDocs(previous => previous.map(doc => (
+        doc.status === 'processing' ? { ...doc, status: 'indexed' } : doc
+      )))
+      await fetchDocs()
+    } catch (error) {
+      const message = error instanceof Error ? error.message : 'Processing failed.'
+      toast.error(message)
+      setDocs(previous => previous.map(doc => (
+        doc.status === 'processing' ? { ...doc, status: 'failed', error_message: message } : doc
+      )))
+    } finally {
+      setProcessing(false)
     }
-    setProcessing(false)
   }
+
+  const handleProcessSingle = async (docId: string, filename: string) => {
+    setDocs(previous => previous.map(doc => (
+      doc.id === docId
+        ? { ...doc, status: 'processing', error_message: undefined }
+        : doc
+    )))
+    try {
+      await api.processSingleDocument(docId, filename)
+      setDocs(previous => previous.map(doc => (
+        doc.id === docId ? { ...doc, status: 'indexed' } : doc
+      )))
+      toast.success(`${filename} indexed.`)
+      await fetchDocs()
+    } catch (error) {
+      const message = error instanceof Error ? error.message : 'Processing failed.'
+      toast.error(`${filename}: ${message}`)
+      setDocs(previous => previous.map(doc => (
+        doc.id === docId ? { ...doc, status: 'failed', error_message: message } : doc
+      )))
+    }
+  }
+
+  const isPending = (status: DocumentItem['status']) => status === 'uploaded'
 
   return (
     <div className="p-6 md:p-8 min-h-screen">
@@ -96,7 +137,7 @@ export default function Documents() {
         </div>
         <div className="flex items-center gap-3">
           <button
-            onClick={fetchDocs}
+            onClick={() => void fetchDocs()}
             className="p-2 rounded-xl border border-border-subtle bg-bg-secondary
                        text-white/40 hover:text-white transition-all duration-200"
           >
@@ -105,7 +146,7 @@ export default function Documents() {
           <motion.button
             whileTap={{ scale: 0.97 }}
             onClick={handleProcess}
-            disabled={processing || docs.length === 0}
+            disabled={processing || uploading || docs.length === 0}
             className="btn-primary flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed"
           >
             {processing
@@ -125,6 +166,8 @@ export default function Documents() {
       >
         <div
           {...getRootProps()}
+          role="button"
+          aria-label="Upload documents"
           className={`relative cursor-pointer rounded-xl2 border-2 border-dashed p-12
                       flex flex-col items-center justify-center gap-4 transition-all duration-300
                       ${isDragActive
@@ -132,7 +175,7 @@ export default function Documents() {
                         : 'border-border-subtle bg-bg-secondary hover:border-accent-sky/40 hover:bg-bg-elevated'
                       }`}
         >
-          <input {...getInputProps()} />
+          <input {...getInputProps()} aria-label="Choose documents to upload" />
 
           {/* Animated glow when dragging */}
           <AnimatePresence>
@@ -184,27 +227,25 @@ export default function Documents() {
             {docs.length} document{docs.length !== 1 ? 's' : ''}
           </p>
           <p className="text-xs text-white/30 font-mono">
-            {docs.reduce((s, d) => s + d.size, 0) > 0 ? fmtSize(docs.reduce((s, d) => s + d.size, 0)) : ''}
+            {docs.reduce((s, d) => s + d.size_bytes, 0) > 0 ? fmtSize(docs.reduce((s, d) => s + d.size_bytes, 0)) : ''}
           </p>
         </div>
 
         {loading ? (
-          <div className="p-6 space-y-3">
-            {[...Array(3)].map((_, i) => (
-              <div key={i} className="skeleton h-14 rounded-xl" />
-            ))}
-          </div>
+          <LoadingState label="Loading documents…" />
+        ) : error ? (
+          <ApiErrorState error={error} onRetry={() => void fetchDocs()} />
         ) : docs.length === 0 ? (
           <div className="flex flex-col items-center gap-3 py-16 text-white/20">
             <FileText className="w-10 h-10" />
-            <p className="text-sm">No documents yet — upload files above</p>
+            <EmptyState>No documents yet — upload files above</EmptyState>
           </div>
         ) : (
           <div className="divide-y divide-border-subtle">
             <AnimatePresence>
               {docs.map((doc, i) => (
                 <motion.div
-                  key={doc.name}
+                  key={doc.id}
                   initial={{ opacity: 0, x: -10 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: i * 0.04 }}
@@ -214,7 +255,7 @@ export default function Documents() {
                   {/* Icon */}
                   <div className="w-9 h-9 rounded-lg bg-bg-elevated border border-border-subtle
                                   flex items-center justify-center flex-shrink-0">
-                    {doc.ext === '.pdf'
+                    {doc.filename.toLowerCase().endsWith('.pdf')
                       ? <FileText className="w-4 h-4 text-accent-red" />
                       : <File className="w-4 h-4 text-accent-sky" />
                     }
@@ -222,22 +263,65 @@ export default function Documents() {
 
                   {/* Info */}
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-medium text-white truncate">{doc.name}</p>
+                    <p className="text-sm font-medium text-white truncate">{doc.filename}</p>
                     <p className="text-xs text-white/30 mt-0.5">
-                      {fmtSize(doc.size)} · {new Date(doc.modified).toLocaleDateString()}
+                      {fmtSize(doc.size_bytes)} · {new Date(doc.created_at).toLocaleDateString()}
                     </p>
                   </div>
 
-                  {/* Status */}
-                  <div className="flex items-center gap-2">
+                  {/* Status and action */}
+                  <div className="flex items-center gap-3">
                     {doc.status === 'indexed' ? (
-                      <span className="badge-sky">
-                        <CheckCircle2 className="w-3 h-3" /> Indexed
+                      <span className="badge badge-sky">
+                        <CheckCircle2 className="w-3 h-3" /> Indexed / Ready
+                      </span>
+                    ) : doc.status === 'processing' ? (
+                      <span className="badge badge-yellow">
+                        <Loader2 className="w-3 h-3 animate-spin" /> Processing…
+                      </span>
+                    ) : doc.status === 'failed' ? (
+                      <span className="badge border border-accent-red/30 text-accent-red">
+                        <AlertCircle className="w-3 h-3" /> Failed
                       </span>
                     ) : (
-                      <span className="badge-yellow">
-                        <Clock className="w-3 h-3" /> Pending
+                      <span className="badge badge-yellow">
+                        <Clock className="w-3 h-3" /> Pending Processing
                       </span>
+                    )}
+                    {isPending(doc.status) && (
+                      <button
+                        type="button"
+                        onClick={() => void handleProcessSingle(doc.id, doc.filename)}
+                        disabled={processing}
+                        className="flex items-center gap-1.5 rounded-lg bg-[#D99F24] px-3 py-1.5
+                                   text-xs font-semibold text-black shadow-md shadow-[#D99F24]/10
+                                   transition-all duration-200 hover:bg-[#b88219]
+                                   disabled:opacity-40 disabled:cursor-not-allowed"
+                      >
+                        <Play className="w-3 h-3" />
+                        Process File
+                      </button>
+                    )}
+                    {doc.status === 'processing' && (
+                      <button
+                        type="button"
+                        disabled
+                        className="flex items-center gap-1.5 rounded-lg border border-border-subtle
+                                   px-3 py-1.5 text-xs text-white/40 opacity-50 cursor-not-allowed"
+                      >
+                        <Loader2 className="w-3 h-3 animate-spin" /> Indexing…
+                      </button>
+                    )}
+                    {doc.status === 'failed' && (
+                      <button
+                        type="button"
+                        onClick={() => void handleProcessSingle(doc.id, doc.filename)}
+                        disabled={processing}
+                        className="rounded-lg bg-red-500/20 px-3 py-1.5 text-xs text-red-300
+                                   transition-colors hover:bg-red-500/30 disabled:opacity-40"
+                      >
+                        Retry
+                      </button>
                     )}
                   </div>
                 </motion.div>

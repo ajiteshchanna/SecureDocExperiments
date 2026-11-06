@@ -1,0 +1,19 @@
+{
+    "experiment": "E7",
+    "question": "What is article 370?",
+    "sources": [
+        {
+            "source": "Constitution of India.pdf",
+            "page": 262
+        },
+        {
+            "source": "Constitution of India.pdf",
+            "page": 402
+        }
+    ],
+    "answer_phi3": "Article 370 of the Constitution of India provides special status to Jammu and Kashmir (excluding permanent settlement areas). It states that all provisions of the Indian Constitution shall apply to the state without any modifications or exceptions, except as mentioned in article 371. This was declared operative with a specific Explanation on November 17th, 1952, which refers to the recognition by the President based on the recommendation of the Legislative Assembly of Jammu and Kashmir for the time being (Source: Constitution of India.pdf, Page 262).",
+    "answer_mistral": "Article 370 of the Constitution of India is a temporary provision that applies specifically to the State of Jammu and Kashmir. The exact text can be found in Source 1 (Page 262), Source 2 (Page 402), and Source 4 (Page 402) of the provided documents. Here's the text from Source 1:\n\n\"370. All provisions of this Constitution, as amended from time to time, without any modifications or exceptions, shall apply to the State of Jammu and Kashmir.\"",
+    "confidence": 0.9946,
+    "confidence_percentage": 99.5,
+    "confidence_level": "HIGH"
+}

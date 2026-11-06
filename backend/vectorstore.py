@@ -205,6 +205,25 @@ class NativeQdrantVectorStore:
         """Return documents only (without scores)."""
         return [doc for doc, _score in self.similarity_search_with_score(query, k=k)]
 
+    def add_documents(self, documents: List) -> None:
+        """Embed and append documents to the existing Qdrant collection."""
+        try:
+            from qdrant_client.http.models import PointStruct
+        except ImportError:
+            raise ImportError("qdrant-client not installed. Run: pip install qdrant-client")
+
+        vectors = self._embedder.embed_documents([doc.page_content for doc in documents])
+        points = []
+        for document, vector in zip(documents, vectors):
+            payload = {"page_content": document.page_content}
+            payload.update(document.metadata)
+            points.append(PointStruct(
+                id=str(uuid.uuid4()),
+                vector=vector,
+                payload=payload,
+            ))
+        self._client.upsert(collection_name=self._collection_name, points=points)
+
 
 # ─── INTERNAL HELPERS ─────────────────────────────────────────────────────────
 
@@ -401,6 +420,26 @@ def build_vectorstore(chunks: list):
         _vectorstore = _build_qdrant(chunks)
     else:
         _vectorstore = _build_faiss(chunks)
+    return _vectorstore
+
+
+def append_vectorstore(chunks: list):
+    """Embed and append chunks to the existing local vector store."""
+    global _vectorstore
+    if not chunks:
+        raise ValueError("Cannot append an empty document chunk list.")
+
+    if VECTOR_DB == "qdrant":
+        if _vectorstore is None:
+            _vectorstore = load_vectorstore()
+        _vectorstore.add_documents(chunks)
+        return _vectorstore
+
+    if _vectorstore is None:
+        _vectorstore = _load_faiss()
+
+    _vectorstore.add_documents(chunks)
+    _vectorstore.save_local(str(VECTOR_DB_PATH))
     return _vectorstore
 
 

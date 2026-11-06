@@ -55,7 +55,7 @@ export default function Landing({ onStart }: LandingProps) {
       >
         <h1 className="text-6xl md:text-8xl font-bold tracking-tight leading-none mb-3">
           <span className="shimmer-text">SecureDoc</span>
-          <span className="text-accent-sky drop-shadow-[0_0_30px_#38BDF840]">AI</span>
+          <span className="text-accent-sky drop-shadow-[0_0_30px_#D99F2440]">AI</span>
         </h1>
         <div className="h-px w-48 mx-auto bg-gradient-to-r from-transparent via-accent-sky/40 to-transparent my-6" />
         <p className="text-lg md:text-xl text-white/50 font-light tracking-wide max-w-md mx-auto leading-relaxed">

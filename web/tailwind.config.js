@@ -14,14 +14,14 @@ export default {
           elevated:  '#222222',
         },
         accent: {
-          sky:    '#38BDF8',
-          yellow: '#FACC15',
+          sky:    '#D99F24',
+          yellow: '#F5C451',
           red:    '#EF4444',
           green:  '#22C55E',
         },
         border: {
           subtle: '#2A2A2A',
-          glow:   '#38BDF840',
+          glow:   '#D99F2440',
         }
       },
       fontFamily: {
@@ -39,8 +39,8 @@ export default {
       },
       keyframes: {
         glow: {
-          '0%':   { boxShadow: '0 0 5px #38BDF820, 0 0 10px #38BDF810' },
-          '100%': { boxShadow: '0 0 20px #38BDF840, 0 0 40px #38BDF820' },
+          '0%':   { boxShadow: '0 0 5px #D99F2420, 0 0 10px #D99F2410' },
+          '100%': { boxShadow: '0 0 20px #D99F2440, 0 0 40px #D99F2420' },
         },
         flow: {
           '0%':   { strokeDashoffset: '100' },
@@ -61,14 +61,14 @@ export default {
       },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-        'gradient-mesh':   'radial-gradient(at 40% 20%, #38BDF810 0px, transparent 50%), radial-gradient(at 80% 0%, #FACC1508 0px, transparent 50%), radial-gradient(at 0% 50%, #38BDF808 0px, transparent 50%)',
+        'gradient-mesh':   'radial-gradient(at 40% 20%, #D99F2410 0px, transparent 50%), radial-gradient(at 80% 0%, #F5C45108 0px, transparent 50%), radial-gradient(at 0% 50%, #D99F2408 0px, transparent 50%)',
       },
       boxShadow: {
-        'glow-sky':    '0 0 20px #38BDF830',
-        'glow-yellow': '0 0 20px #FACC1530',
+        'glow-sky':    '0 0 20px #D99F2430',
+        'glow-yellow': '0 0 20px #F5C45130',
         'glow-red':    '0 0 20px #EF444430',
         'card':        '0 4px 24px rgba(0,0,0,0.4)',
-        'card-hover':  '0 8px 32px rgba(0,0,0,0.6), 0 0 0 1px #38BDF820',
+        'card-hover':  '0 8px 32px rgba(0,0,0,0.6), 0 0 0 1px #D99F2430',
       },
       borderRadius: {
         'xl2': '1rem',

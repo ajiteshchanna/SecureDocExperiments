@@ -9,10 +9,9 @@ import Dashboard from './pages/Dashboard'
 import Documents from './pages/Documents'
 import Query from './pages/Query'
 import Experiments from './pages/Experiments'
-import Comparison from './pages/Comparison'
-import History from './pages/History'
+import RouteErrorBoundary from './components/RouteErrorBoundary'
 
-export type Page = 'landing' | 'dashboard' | 'documents' | 'query' | 'experiments' | 'comparison' | 'history'
+export type Page = 'landing' | 'dashboard' | 'documents' | 'query' | 'experiments'
 
 export default function App() {
   const [started, setStarted] = useState(false)
@@ -26,14 +25,14 @@ export default function App() {
           position="top-right"
           toastOptions={{
             style: {
-              background: '#1C1C1C',
+              background: '#171717',
               color: '#fff',
-              border: '1px solid #2A2A2A',
+              border: '1px solid #D99F2440',
               borderRadius: '12px',
               fontFamily: 'Space Grotesk, sans-serif',
               fontSize: '14px',
             },
-            success: { iconTheme: { primary: '#38BDF8', secondary: '#0B0B0B' } },
+            success: { iconTheme: { primary: '#D99F24', secondary: '#0B0B0B' } },
             error:   { iconTheme: { primary: '#EF4444', secondary: '#0B0B0B' } },
           }}
         />
@@ -60,15 +59,15 @@ export default function App() {
             >
               <Sidebar />
               <main className="flex-1 ml-16 min-h-screen overflow-y-auto">
-                <Routes>
-                  <Route path="/" element={<Navigate to="/dashboard" replace />} />
-                  <Route path="/dashboard"    element={<Dashboard />} />
-                  <Route path="/documents"    element={<Documents />} />
-                  <Route path="/query"        element={<Query />} />
-                  <Route path="/experiments"  element={<Experiments />} />
-                  <Route path="/comparison"   element={<Comparison />} />
-                  <Route path="/history"      element={<History />} />
-                </Routes>
+                <RouteErrorBoundary>
+                  <Routes>
+                    <Route path="/" element={<Navigate to="/dashboard" replace />} />
+                    <Route path="/dashboard" element={<Dashboard />} />
+                    <Route path="/documents" element={<Documents />} />
+                    <Route path="/query" element={<Query />} />
+                    <Route path="/experiments" element={<Experiments />} />
+                  </Routes>
+                </RouteErrorBoundary>
               </main>
             </motion.div>
           )}

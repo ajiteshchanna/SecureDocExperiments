@@ -9,16 +9,16 @@
 
   body {
     @apply bg-bg-primary text-white font-sans antialiased;
-    background-image: radial-gradient(at 40% 20%, #38BDF808 0px, transparent 50%),
-                      radial-gradient(at 80% 0%, #FACC1505 0px, transparent 50%),
-                      radial-gradient(at 0% 50%, #38BDF805 0px, transparent 50%);
+    background-image: radial-gradient(at 40% 20%, #D99F2410 0px, transparent 50%),
+                      radial-gradient(at 80% 0%, #F5C45108 0px, transparent 50%),
+                      radial-gradient(at 0% 50%, #D99F2408 0px, transparent 50%);
     background-attachment: fixed;
   }
 }
 
 @layer components {
   .card {
-    @apply bg-bg-card border border-border-subtle rounded-xl2 shadow-card
+    @apply bg-bg-card/90 border border-border-subtle rounded-xl2 shadow-card
            transition-all duration-300;
   }
 
@@ -112,8 +112,8 @@
 /* Custom scrollbar */
 ::-webkit-scrollbar { width: 4px; height: 4px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: #38BDF830; border-radius: 2px; }
-::-webkit-scrollbar-thumb:hover { background: #38BDF860; }
+::-webkit-scrollbar-thumb { background: #D99F2440; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: #D99F2470; }
 
 /* SSE progress animation */
 @keyframes progressFlow {
@@ -136,8 +136,8 @@
 
 /* Animated border gradient */
 @keyframes borderGlow {
-  0%, 100% { border-color: #38BDF820; }
-  50%       { border-color: #38BDF850; }
+  0%, 100% { border-color: #D99F2420; }
+  50%       { border-color: #D99F2470; }
 }
 
 .border-glow-anim {
@@ -163,9 +163,28 @@
 }
 
 .shimmer-text {
-  background: linear-gradient(90deg, #38BDF8 0%, #ffffff 50%, #38BDF8 100%);
+  background: linear-gradient(90deg, #D99F24 0%, #ffffff 50%, #D99F24 100%);
   background-size: 200% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   animation: shimmer 3s linear infinite;
+}
+
+button:focus-visible,
+a:focus-visible,
+textarea:focus-visible,
+input:focus-visible {
+  outline: 2px solid #D99F24;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }
