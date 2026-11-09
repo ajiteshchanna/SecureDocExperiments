@@ -2,15 +2,14 @@ import React, { useEffect, useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import {
-  LayoutDashboard, FileText, MessageSquare, FlaskConical,
+  FileText, MessageSquare, FlaskConical,
   Settings, Wifi, WifiOff, RefreshCw, ShieldCheck
 } from 'lucide-react'
 
 // ─── Nav Items ────────────────────────────────────────────────────────────────
 const NAV = [
-  { to: '/dashboard',   icon: LayoutDashboard, label: 'Dashboard'   },
+  { to: '/chat',        icon: MessageSquare,    label: 'AI Chat'     },
   { to: '/documents',   icon: FileText,         label: 'Documents'   },
-  { to: '/query',       icon: MessageSquare,    label: 'AI Chat'     },
   { to: '/experiments', icon: FlaskConical,     label: 'Experiments' },
   { to: '/settings',    icon: Settings,         label: 'Settings'    },
 ]
@@ -69,15 +68,14 @@ export const Navbar: React.FC = () => {
   const { online, checkStatus, refreshing } = useBackendStatus()
 
   return (
-    <header className="sticky top-0 z-50 w-full h-16 bg-[#08080C]/90 backdrop-blur-2xl border-b border-red-600/40 px-6 flex items-center justify-between shadow-red-glow">
+    <header className="sticky top-0 z-50 w-full h-16 bg-[#050507]/95 backdrop-blur-2xl border-b border-[#D99F24]/20 px-6 flex items-center justify-between">
 
       {/* ── Left Section (Brand Identity) ─────────────────────────────────── */}
       <div className="flex items-center gap-3 flex-shrink-0">
-        <IronManLogo />
+        <div className="h-8 w-8 rounded-lg border border-[#D99F24]/50 flex items-center justify-center text-[#D99F24] font-wakanda text-lg">S</div>
         <div className="flex items-center gap-2.5">
           <div className="flex items-baseline gap-0.5">
-            <span className="text-base font-bold text-white tracking-tight">SecureDoc</span>
-            <span className="text-base font-extrabold tracking-tight" style={{ color: '#D99F24' }}>AI</span>
+            <span className="text-base font-wakanda text-white tracking-widest">SECUREDOC AI</span>
           </div>
           <span className="hidden sm:inline-flex text-[10px] font-mono bg-red-950/40 px-2 py-0.5 rounded-full text-red-300/70 border border-red-600/30">
             v2.0 • Air-Gapped
@@ -93,8 +91,8 @@ export const Navbar: React.FC = () => {
             to={to}
             className={({ isActive }) =>
               isActive
-                ? 'bg-gradient-to-r from-red-900/90 via-red-700 to-red-950 text-white font-bold border border-red-400/70 shadow-red-glow px-4 py-1.5 rounded-xl text-sm flex items-center gap-2 transition-all'
-                : 'text-slate-400 hover:text-white hover:bg-white/5 px-3 py-1.5 rounded-xl text-sm font-medium transition-all flex items-center gap-2'
+                ? 'bg-gradient-to-r from-[#D99F24]/20 via-[#D99F24]/10 to-transparent text-[#D99F24] border-b-2 border-[#D99F24] px-4 py-1.5 font-semibold shadow-[0_0_10px_rgba(217,159,36,0.15)] font-wakanda text-sm uppercase tracking-wider flex items-center gap-2 transition-all'
+                : 'text-slate-400 hover:text-white hover:bg-white/5 px-3 py-1.5 font-wakanda text-sm uppercase tracking-wider transition-all flex items-center gap-2'
             }
           >
             <Icon className="w-4 h-4 flex-shrink-0" />
@@ -146,7 +144,7 @@ export const Navbar: React.FC = () => {
           type="button"
           onClick={() => void checkStatus()}
           title="Refresh connection status"
-          className="p-2 rounded-xl bg-white/5 border border-white/10 text-slate-400 hover:text-white hover:border-red-500/30 transition-all"
+          className="p-2 rounded-xl bg-white/5 border border-white/10 text-slate-400 hover:text-white hover:border-[#D99F24]/40 transition-all"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin text-red-400' : ''}`} />
         </button>

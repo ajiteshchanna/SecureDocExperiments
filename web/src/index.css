@@ -9,19 +9,19 @@
 
   body {
     @apply text-white font-sans antialiased;
-    background-color: #030305;
-    background-image:
-      radial-gradient(ellipse 80% 60% at -10% 50%, rgba(255,10,38,0.07) 0%, transparent 60%),
-      radial-gradient(ellipse 80% 60% at 110% 50%, rgba(255,10,38,0.07) 0%, transparent 60%);
-    background-attachment: fixed;
+    background-color: #050507;
   }
 }
 
 @layer components {
   /* ── Codex dark card ── */
   .card {
-    @apply bg-[#0C0D12] border border-red-600/30 shadow-red-glow rounded-2xl
+    @apply bg-[#0D0D10] border border-[#D99F24]/20 rounded-2xl
            transition-all duration-300;
+  }
+
+  .font-wakanda {
+    font-family: Wakanda, Cinzel, Georgia, serif;
   }
 
   .card-hover {

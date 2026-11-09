@@ -1,5 +1,6 @@
 import { useEffect, useState, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { useNavigate } from 'react-router-dom'
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 interface LandingProps {
@@ -350,6 +351,7 @@ function BootFlash({ onDone }: { onDone: () => void }) {
 
 // ─── Main Landing ─────────────────────────────────────────────────────────────
 export default function Landing({ onStart }: LandingProps) {
+  const navigate = useNavigate()
   const [booting, setBooting] = useState(false)
   const [phase, setPhase] = useState(0) // 0=hidden,1=grid,2=corners,3=brand,4=telemetry
 
@@ -370,7 +372,8 @@ export default function Landing({ onStart }: LandingProps) {
 
   const handleBootDone = useCallback(() => {
     onStart()
-  }, [onStart])
+    navigate('/chat')
+  }, [navigate, onStart])
 
   return (
     <div

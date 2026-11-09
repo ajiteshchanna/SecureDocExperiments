@@ -103,6 +103,37 @@ def _ensure_vectorstore():
         from backend.vectorstore import load_vectorstore
         S.vectorstore = load_vectorstore()
 
+
+def _recover_chunks_from_vectorstore() -> list:
+    """Recover persisted FAISS documents without reading files from raw_docs."""
+    vectorstore = S.vectorstore
+    if vectorstore is None:
+        return []
+
+    docstore = getattr(vectorstore, "docstore", None)
+    documents = getattr(docstore, "_dict", None)
+    if not documents:
+        return []
+
+    id_map = getattr(vectorstore, "index_to_docstore_id", {})
+    if id_map:
+        ordered = [
+            documents[doc_id]
+            for index in range(len(id_map))
+            if (doc_id := id_map.get(index)) in documents
+        ]
+        if ordered:
+            return ordered
+
+    return list(documents.values())
+
+
+def _ensure_retrieval_chunks():
+    """Populate retrieval metadata from the persistent index, never by ingestion."""
+    if not S.all_chunks:
+        S.all_chunks = _recover_chunks_from_vectorstore()
+
+
 def _ensure_slm():
     """Load SLM if not already loaded."""
     if S.slm is None:
@@ -137,6 +168,7 @@ def _run_experiment_mode(exp_id: str, question: str) -> Dict[str, Any]:
 
     try:
         _ensure_vectorstore()
+        _ensure_retrieval_chunks()
         _ensure_slm()
         start = time.time()
         result = rp.run_rag(
@@ -341,17 +373,10 @@ def run_query(req: QueryRequest):
     if not _index_exists():
         raise HTTPException(400, "No vector index found. Process documents first.")
 
-    # If chunks not loaded in memory, reload them
-    if not S.all_chunks:
-        try:
-            from backend.ingest import ingest_all
-            S.all_chunks = ingest_all()
-        except Exception:
-            S.all_chunks = []
-
     try:
         import backend.rag_pipeline as rp
         _ensure_vectorstore()
+        _ensure_retrieval_chunks()
         _ensure_slm()
 
         start = time.time()
@@ -383,14 +408,6 @@ def run_single_experiment(exp_id: str, req: QueryRequest):
 
     if not req.question.strip():
         raise HTTPException(400, "Question cannot be empty.")
-
-    # Reload chunks if needed
-    if not S.all_chunks:
-        try:
-            from backend.ingest import ingest_all
-            S.all_chunks = ingest_all()
-        except Exception:
-            S.all_chunks = []
 
     try:
         result = _run_experiment_mode(exp_id, req.question)
@@ -452,14 +469,6 @@ async def run_all_experiments(req: QueryRequest):
         raise HTTPException(400, "Question cannot be empty.")
     if not _index_exists():
         raise HTTPException(400, "No vector index found. Process documents first.")
-
-    # Pre-load chunks
-    if not S.all_chunks:
-        try:
-            from backend.ingest import ingest_all
-            S.all_chunks = ingest_all()
-        except Exception:
-            S.all_chunks = []
 
     return StreamingResponse(
         _stream_all_experiments(req.question),

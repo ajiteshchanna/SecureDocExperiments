@@ -1,24 +1,33 @@
 import { useState } from 'react'
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { Toaster } from 'react-hot-toast'
 import { AnimatePresence, motion } from 'framer-motion'
 import AppLayout from './layouts/AppLayout'
 import Landing from './pages/Landing'
-import Dashboard from './pages/Dashboard'
 import Documents from './pages/Documents'
-import Query from './pages/Query'
+import Chat from './pages/Chat'
 import Experiments from './pages/Experiments'
 import Settings from './pages/Settings'
 import RouteErrorBoundary from './components/RouteErrorBoundary'
 
-export type Page = 'landing' | 'dashboard' | 'documents' | 'query' | 'experiments' | 'settings'
+export type Page = 'landing' | 'chat' | 'documents' | 'experiments' | 'settings'
 
 export default function App() {
   const [started, setStarted] = useState(false)
 
   return (
     <BrowserRouter>
-      <div className="relative min-h-screen overflow-hidden bg-[#0B0E17]">
+      <AppContent started={started} onStart={() => setStarted(true)} />
+    </BrowserRouter>
+  )
+}
+
+function AppContent({ started, onStart }: { started: boolean; onStart: () => void }) {
+  const { pathname } = useLocation()
+  const showLanding = !started && pathname === '/'
+
+  return (
+      <div className="relative min-h-screen overflow-hidden bg-[#050507]">
         <Toaster
           position="top-right"
           toastOptions={{
@@ -37,7 +46,7 @@ export default function App() {
         />
 
         <AnimatePresence mode="wait">
-          {!started ? (
+          {showLanding ? (
             /* ── Landing screen ── */
             <motion.div
               key="landing"
@@ -47,7 +56,7 @@ export default function App() {
               transition={{ duration: 0.4 }}
               className="relative z-10"
             >
-              <Landing onStart={() => setStarted(true)} />
+              <Landing onStart={onStart} />
             </motion.div>
           ) : (
             /* ── Main App Shell with Top Navigation ── */
@@ -61,10 +70,9 @@ export default function App() {
               <RouteErrorBoundary>
                 <Routes>
                   <Route element={<AppLayout />}>
-                    <Route path="/" element={<Navigate to="/dashboard" replace />} />
-                    <Route path="/dashboard" element={<Dashboard />} />
+                    <Route index element={<Navigate to="/chat" replace />} />
+                    <Route path="chat" element={<Chat />} />
                     <Route path="/documents" element={<Documents />} />
-                    <Route path="/query" element={<Query />} />
                     <Route path="/experiments" element={<Experiments />} />
                     <Route path="/settings" element={<Settings />} />
                   </Route>
@@ -74,6 +82,5 @@ export default function App() {
           )}
         </AnimatePresence>
       </div>
-    </BrowserRouter>
   )
 }

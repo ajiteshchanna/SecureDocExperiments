@@ -17,3 +17,18 @@ models/
 data/raw_docs/
 *.pdf
 results/
+
+# Qdrant database
+data/qdrant_db/
+
+# Large raw documents
+data/raw_docs/BOOK.pdf
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Environment
+.env
+venv/
+.venv/
