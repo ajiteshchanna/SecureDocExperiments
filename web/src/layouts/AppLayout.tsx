@@ -4,13 +4,11 @@ import { Navbar } from '../components/layout/Navbar';
 
 export const AppLayout: React.FC = () => {
   return (
-    <div className="relative min-h-screen bg-[#050507] text-white overflow-x-hidden selection:bg-[#D99F24]/30 font-sans">
-      <Navbar />
-
-      {/* Main Body Workspace */}
-      <main className="relative z-10 w-full max-w-7xl mx-auto px-6 py-8 pb-16">
+    <div className="relative flex min-h-screen flex-col justify-between overflow-x-hidden bg-[#050507] font-sans text-white selection:bg-[#D99F24]/30">
+      <main className="z-10 mx-auto w-full max-w-6xl flex-1 p-6 pb-28 md:p-8 md:pb-28">
         <Outlet />
       </main>
+      <Navbar />
     </div>
   );
 };

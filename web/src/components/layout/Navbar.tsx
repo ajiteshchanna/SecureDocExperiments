@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react'
 import { NavLink } from 'react-router-dom'
-import { motion } from 'framer-motion'
 import {
   FileText, MessageSquare, FlaskConical,
   Settings, Wifi, WifiOff, RefreshCw, ShieldCheck
@@ -8,10 +7,10 @@ import {
 
 // ─── Nav Items ────────────────────────────────────────────────────────────────
 const NAV = [
-  { to: '/chat',        icon: MessageSquare,    label: 'AI Chat'     },
-  { to: '/documents',   icon: FileText,         label: 'Documents'   },
-  { to: '/experiments', icon: FlaskConical,     label: 'Experiments' },
-  { to: '/settings',    icon: Settings,         label: 'Settings'    },
+  { to: '/chat',        icon: MessageSquare, label: 'Chat'        },
+  { to: '/documents',   icon: FileText,      label: 'Documents'   },
+  { to: '/experiments', icon: FlaskConical,  label: 'Labs'        },
+  { to: '/settings',    icon: Settings,      label: 'Preferences' },
 ]
 
 // ─── Backend health hook ──────────────────────────────────────────────────────
@@ -20,6 +19,7 @@ function useBackendStatus() {
   const [refreshing, setRefreshing] = useState(false)
 
   const checkStatus = async () => {
+    if (refreshing) return
     setRefreshing(true)
     try {
       const r = await fetch('http://127.0.0.1:8000/api/status', {
@@ -42,99 +42,75 @@ function useBackendStatus() {
   return { online, checkStatus, refreshing }
 }
 
-// ─── Iron Man Shield Logo SVG ─────────────────────────────────────────────────
-const IronManLogo: React.FC = () => (
-  <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M16 2L4 8V18C4 23.5 9.5 28.5 16 30C22.5 28.5 28 23.5 28 18V8L16 2Z"
-      fill="url(#ironGrad)" stroke="rgba(255,10,38,0.6)" strokeWidth="1"/>
-    <path d="M16 6L7 11V18C7 22 11 25.5 16 27C21 25.5 25 22 25 18V11L16 6Z"
-      fill="#0C0D12" stroke="rgba(255,10,38,0.4)" strokeWidth="0.5"/>
-    <path d="M13 14H10L12 19H14L13 14Z" fill="#D99F24"/>
-    <path d="M19 14H22L20 19H18L19 14Z" fill="#D99F24"/>
-    <path d="M13 14L14 19H18L19 14H16H13Z" fill="rgba(217,159,36,0.3)"/>
-    <path d="M12 20H20L18 23H14L12 20Z" fill="#D99F24"/>
-    <defs>
-      <linearGradient id="ironGrad" x1="4" y1="2" x2="28" y2="30">
-        <stop offset="0%" stopColor="#7A000E"/>
-        <stop offset="50%" stopColor="#FF0A26"/>
-        <stop offset="100%" stopColor="#4A0008"/>
-      </linearGradient>
-    </defs>
-  </svg>
-)
-
-// ─── Unified Top Navbar Component ─────────────────────────────────────────────
+// ─── Bottom Navigation Component ─────────────────────────────────────────────
 export const Navbar: React.FC = () => {
   const { online, checkStatus, refreshing } = useBackendStatus()
 
   return (
-    <header className="sticky top-0 z-50 w-full h-16 bg-[#050507]/95 backdrop-blur-2xl border-b border-[#D99F24]/20 px-6 flex items-center justify-between">
+    <header className="navbar-shell fixed bottom-0 left-0 z-50 w-full px-3 pb-3 sm:px-5 lg:px-8">
+      <div className="navbar-surface mx-auto flex min-h-16 w-full max-w-[1480px] items-center justify-between gap-4 px-4 py-2.5 sm:px-6 lg:px-8">
 
       {/* ── Left Section (Brand Identity) ─────────────────────────────────── */}
-      <div className="flex items-center gap-3 flex-shrink-0">
-        <div className="h-8 w-8 rounded-lg border border-[#D99F24]/50 flex items-center justify-center text-[#D99F24] font-wakanda text-lg">S</div>
+      <div className="flex min-w-0 flex-shrink-0 items-center gap-3">
         <div className="flex items-center gap-2.5">
-          <div className="flex items-baseline gap-0.5">
-            <span className="text-base font-wakanda text-white tracking-widest">SECUREDOC AI</span>
+          <div className="whitespace-nowrap font-wakanda text-lg uppercase tracking-[0.16em] sm:text-xl">
+            <span className="text-[#F2F0EA]">SECUREDOC </span><span className="text-[#D4AF37]">AI</span>
           </div>
-          <span className="hidden sm:inline-flex text-[10px] font-mono bg-red-950/40 px-2 py-0.5 rounded-full text-red-300/70 border border-red-600/30">
-            v2.0 • Air-Gapped
+          <span className="hidden whitespace-nowrap rounded-full border border-[#D4AF37]/30 bg-black/30 px-2 py-0.5 font-mono text-[10px] text-[#C9A842] md:inline-flex">
+            v2.0.0 • Air-Gapped
           </span>
         </div>
       </div>
 
       {/* ── Center Section (Horizontal Navigation Links) ──────────────────── */}
-      <nav className="flex items-center gap-1.5 md:gap-2">
+      <nav className="flex min-w-0 items-center gap-0.5 rounded-xl border border-white/[0.06] bg-black/20 p-1 sm:gap-1" aria-label="Primary navigation">
         {NAV.map(({ to, icon: Icon, label }) => (
           <NavLink
             key={to}
             to={to}
             className={({ isActive }) =>
               isActive
-                ? 'bg-gradient-to-r from-[#D99F24]/20 via-[#D99F24]/10 to-transparent text-[#D99F24] border-b-2 border-[#D99F24] px-4 py-1.5 font-semibold shadow-[0_0_10px_rgba(217,159,36,0.15)] font-wakanda text-sm uppercase tracking-wider flex items-center gap-2 transition-all'
-                : 'text-slate-400 hover:text-white hover:bg-white/5 px-3 py-1.5 font-wakanda text-sm uppercase tracking-wider transition-all flex items-center gap-2'
+                ? 'navbar-link-active flex items-center gap-1.5 rounded-lg px-3 py-2 font-medium text-[#F5D76E] transition-all duration-200 sm:px-4'
+                : 'navbar-link flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-[#A0A0A0] transition-all duration-200 hover:bg-white/[0.04] hover:text-[#F2F0EA] sm:px-3'
             }
+            aria-label={label}
           >
-            <Icon className="w-4 h-4 flex-shrink-0" />
-            <span className="hidden md:inline">{label}</span>
+            <Icon className="h-4 w-4 flex-shrink-0 sm:h-[17px] sm:w-[17px]" strokeWidth={1.7} />
+            <span className="font-sans text-[11px] font-medium tracking-wide sm:text-xs">{label}</span>
           </NavLink>
         ))}
       </nav>
 
       {/* ── Right Section (System Health & Vitals) ───────────────────────── */}
-      <div className="flex items-center gap-2.5 flex-shrink-0">
+      <div className="flex flex-shrink-0 items-center gap-1.5 sm:gap-2">
 
         {/* Air-Gapped pill */}
-        <div className="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#D99F24]/10 border border-[#D99F24]/30 text-xs text-[#D99F24] font-mono">
-          <ShieldCheck className="w-3 h-3" />
+        <div className="hidden items-center gap-1.5 rounded-full border border-[#D4AF37]/25 bg-black/25 px-2.5 py-1 font-mono text-[10px] text-[#C9A842] xl:flex">
+          <ShieldCheck className="h-3.5 w-3.5" strokeWidth={1.7} />
           <span>Air-Gapped</span>
         </div>
 
         {/* Live Backend Status Pill */}
-        <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-xs whitespace-nowrap">
+        <div className="flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#D4AF37]/25 bg-black/25 px-2.5 py-1 font-mono text-[10px] text-[#C9A842] sm:gap-2 sm:text-[11px]">
           {online === null ? (
-            <span className="w-2 h-2 rounded-full bg-slate-500 animate-pulse" />
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#666]" />
           ) : online ? (
-            <motion.span
-              className="w-2 h-2 rounded-full bg-emerald-400 shadow-sm shadow-emerald-400/50"
-              animate={{ opacity: [1, 0.4, 1] }}
-              transition={{ duration: 1.5, repeat: Infinity }}
-            />
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(74,222,128,0.6)]" />
           ) : (
-            <span className="w-2 h-2 rounded-full bg-red-500" />
+            <span className="h-1.5 w-1.5 rounded-full bg-[#C0393B]" />
           )}
 
-          {online === null && <span className="text-slate-400">Connecting…</span>}
+          {online === null && <span className="text-[#A0A0A0]">Connecting…</span>}
           {online === true && (
             <>
-              <span className="text-emerald-400 font-medium">127.0.0.1:8000</span>
-              <Wifi className="w-3 h-3 text-emerald-400/70" />
+              <span className="text-[#C9A842]">Backend Online</span>
+              <Wifi className="h-3 w-3 text-emerald-400/80" strokeWidth={1.7} />
             </>
           )}
           {online === false && (
             <>
-              <span className="text-red-400 font-medium">Backend Offline</span>
-              <WifiOff className="w-3 h-3 text-red-400/70" />
+              <span className="text-[#C0393B]">Backend Offline</span>
+              <WifiOff className="h-3 w-3 text-[#C0393B]/80" strokeWidth={1.7} />
             </>
           )}
         </div>
@@ -144,10 +120,13 @@ export const Navbar: React.FC = () => {
           type="button"
           onClick={() => void checkStatus()}
           title="Refresh connection status"
-          className="p-2 rounded-xl bg-white/5 border border-white/10 text-slate-400 hover:text-white hover:border-[#D99F24]/40 transition-all"
+          aria-label="Refresh backend status"
+          disabled={refreshing}
+          className="rounded-lg border border-white/[0.10] bg-black/25 p-2 text-[#A0A0A0] transition-all duration-200 hover:border-[#D4AF37]/50 hover:bg-[#D4AF37]/[0.06] hover:text-[#F5D76E] disabled:cursor-wait disabled:opacity-70"
         >
-          <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin text-red-400' : ''}`} />
+          <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin text-[#D4AF37]' : ''}`} />
         </button>
+      </div>
       </div>
     </header>
   )

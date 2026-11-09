@@ -14,6 +14,122 @@
 }
 
 @layer components {
+  .navbar-shell {
+    --navbar-bg: #080808;
+    --navbar-surface: rgba(17, 17, 17, 0.92);
+    --navbar-gold: #D4AF37;
+    --navbar-gold-light: #F5D76E;
+    --navbar-red: #8B1E24;
+  }
+
+  .navbar-surface {
+    position: relative;
+    isolation: isolate;
+    border-radius: 18px;
+    background: var(--navbar-surface);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 12px 30px rgba(0, 0, 0, 0.34);
+    backdrop-filter: blur(24px);
+  }
+
+  .navbar-surface::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(105deg, rgba(212, 175, 55, 0.52), rgba(212, 175, 55, 0.16) 48%, rgba(139, 30, 36, 0.44));
+    content: '';
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .navbar-link-active {
+    background: linear-gradient(180deg, rgba(212, 175, 55, 0.17), rgba(212, 175, 55, 0.05));
+    border: 1px solid rgba(212, 175, 55, 0.32);
+    box-shadow: inset 0 1px 0 rgba(245, 215, 110, 0.12), 0 4px 14px rgba(212, 175, 55, 0.10);
+  }
+
+  .documents-panel {
+    position: relative;
+    isolation: isolate;
+    background: rgba(13, 13, 13, 0.82);
+    border: 1px solid transparent;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  }
+
+  .documents-panel::before {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(105deg, rgba(212, 175, 55, 0.55), rgba(212, 175, 55, 0.12) 48%, rgba(139, 30, 36, 0.6));
+    content: '';
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .chat-workspace {
+    position: relative;
+    isolation: isolate;
+    background: rgba(10, 10, 10, 0.78);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 18px 50px rgba(0, 0, 0, 0.35);
+  }
+
+  .chat-workspace::before {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(110deg, rgba(245, 215, 110, 0.9), rgba(212, 175, 55, 0.2) 42%, rgba(139, 30, 36, 0.85));
+    content: '';
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .chat-message-user {
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: linear-gradient(145deg, rgba(39, 31, 33, 0.95), rgba(24, 20, 22, 0.88));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  }
+
+  .chat-message-assistant {
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    background: linear-gradient(145deg, rgba(22, 20, 18, 0.92), rgba(12, 12, 12, 0.88));
+    box-shadow: inset 0 1px 0 rgba(245, 215, 110, 0.04), 0 0 20px rgba(212, 175, 55, 0.08);
+  }
+
+  .chat-composer {
+    border: 1px solid rgba(212, 175, 55, 0.42);
+    background: rgba(5, 5, 6, 0.9);
+    box-shadow: inset 0 1px 0 rgba(245, 215, 110, 0.06), 0 0 18px rgba(212, 175, 55, 0.07);
+  }
+
+  @media (max-width: 767px) {
+    .navbar-surface {
+      display: grid !important;
+      grid-template-columns: minmax(0, 1fr) auto;
+      row-gap: 0.35rem;
+    }
+
+    .navbar-surface > nav {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      justify-content: center;
+      width: 100%;
+    }
+  }
+
   /* ── Codex dark card ── */
   .card {
     @apply bg-[#0D0D10] border border-[#D99F24]/20 rounded-2xl
@@ -100,6 +216,39 @@
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: rgba(255,10,38,0.3); border-radius: 2px; }
 ::-webkit-scrollbar-thumb:hover { background: rgba(255,10,38,0.5); }
+
+/* Custom Metallic Gold Scrollbar */
+.gold-scrollbar {
+  overflow-y: auto !important;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin !important;
+  scrollbar-color: #D99F24 #08080C !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+.gold-scrollbar::-webkit-scrollbar {
+  width: 8px !important;
+  display: block !important;
+}
+
+.gold-scrollbar::-webkit-scrollbar-track {
+  background: #08080C !important;
+  border-left: 1px solid rgba(217, 159, 36, 0.15) !important;
+  border-radius: 6px;
+}
+
+.gold-scrollbar::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #F7CB1A 0%, #D99F24 100%) !important;
+  border-radius: 6px !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  box-shadow: 0 0 10px rgba(217, 159, 36, 0.4) !important;
+  transition: background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.gold-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #FFE066 !important;
+  box-shadow: 0 0 15px rgba(247, 203, 26, 0.8) !important;
+}
 
 /* SSE progress animation */
 @keyframes progressFlow {

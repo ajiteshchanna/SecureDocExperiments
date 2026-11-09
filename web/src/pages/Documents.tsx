@@ -1,9 +1,10 @@
-import { useState, useCallback, useEffect } from 'react'
+import { useState, useCallback, useEffect, useMemo } from 'react'
 import { useDropzone } from 'react-dropzone'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   Upload, FileText, File, CheckCircle2, Clock, AlertCircle,
-  RefreshCw, Play, Loader2, FileImage, ChevronRight,
+  RefreshCw, Play, Loader2, FileImage, ChevronRight, Search,
+  CalendarDays,
 } from 'lucide-react'
 import toast from 'react-hot-toast'
 import { api } from '../api/client'
@@ -28,31 +29,36 @@ function fileIcon(filename: string) {
 
 function StatusPill({ status }: { status: DocumentItem['status'] }) {
   if (status === 'indexed')    return (
-    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border border-emerald-500/40 text-emerald-400 bg-emerald-950/20">
+    <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-950/20 px-2.5 py-1 text-xs font-medium text-emerald-400">
       <CheckCircle2 className="w-3 h-3" /> Indexed
     </span>
   )
   if (status === 'processing') return (
-    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border border-blue-500/20 text-blue-400 bg-blue-500/10">
-      <Loader2 className="w-3 h-3 animate-spin" /> Processing…
+    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D4AF37]/40 bg-[#D4AF37]/10 px-2.5 py-1 text-xs font-medium text-[#F5D76E]">
+      <Loader2 className="h-3 w-3 animate-spin" /> Processing…
     </span>
   )
   if (status === 'failed')     return (
-    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border border-red-500/30 text-red-400 bg-red-500/10">
+    <span className="inline-flex items-center gap-1.5 rounded-full border border-red-500/30 bg-red-500/10 px-2.5 py-1 text-xs font-medium text-red-400">
       <AlertCircle className="w-3 h-3" /> Failed
     </span>
   )
   return (
-    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border border-amber-500/30 text-amber-400 bg-amber-500/10">
+    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D4AF37]/25 bg-[#D4AF37]/5 px-2.5 py-1 text-xs font-medium text-[#C9A842]">
       <Clock className="w-3 h-3" /> Pending
     </span>
   )
 }
 
+type SortOption = 'newest' | 'oldest' | 'name-asc' | 'name-desc' | 'size-desc' | 'size-asc'
+
 export default function Documents() {
   const [docs,       setDocs]       = useState<DocumentItem[]>([])
   const [uploading,  setUploading]  = useState(false)
   const [processing, setProcessing] = useState(false)
+  const [search, setSearch] = useState('')
+  const [typeFilter, setTypeFilter] = useState('all')
+  const [sort, setSort] = useState<SortOption>('newest')
 
   const { data, loading, error, reload: fetchDocs } = useApiResource(api.getDocuments)
 
@@ -133,9 +139,27 @@ export default function Documents() {
   }
 
   const pendingCount = docs.filter(d => d.status === 'uploaded').length
+  const filteredDocs = useMemo(() => {
+    const query = search.trim().toLowerCase()
+    return docs
+      .filter(doc => {
+        const matchesSearch = !query || doc.filename.toLowerCase().includes(query)
+        const extension = doc.filename.split('.').pop()?.toLowerCase() || ''
+        return matchesSearch && (typeFilter === 'all' || extension === typeFilter)
+      })
+      .sort((a, b) => {
+        if (sort === 'name-asc') return a.filename.localeCompare(b.filename)
+        if (sort === 'name-desc') return b.filename.localeCompare(a.filename)
+        if (sort === 'size-desc') return b.size_bytes - a.size_bytes
+        if (sort === 'size-asc') return a.size_bytes - b.size_bytes
+        const dateA = new Date(a.created_at).getTime()
+        const dateB = new Date(b.created_at).getTime()
+        return sort === 'oldest' ? dateA - dateB : dateB - dateA
+      })
+  }, [docs, search, sort, typeFilter])
 
   return (
-    <div className="w-full space-y-6">
+    <div className="w-full space-y-5">
 
       {/* ── Page header ── */}
       <motion.div
@@ -144,22 +168,24 @@ export default function Documents() {
         className="flex items-center justify-between"
       >
         <div className="flex items-center gap-4">
-          <div className="w-1 h-8 rounded-full bg-gradient-to-b from-red-500 to-red-700 shadow-red-glow flex-shrink-0" />
+          <div className="h-12 w-1 flex-shrink-0 rounded-full bg-gradient-to-b from-[#F5D76E] to-[#D4AF37] shadow-[0_0_12px_rgba(212,175,55,0.5)]" />
           <div>
             <div className="flex items-center gap-1.5 text-xs text-slate-600 font-mono mb-1">
-              <span>Corpus</span>
+              <span className="text-[#666]">Corpus</span>
               <ChevronRight className="w-3 h-3" />
-              <span className="text-slate-400">Documents</span>
+              <span className="text-[#A0A0A0]">Documents</span>
             </div>
-            <h2 className="text-2xl font-extrabold text-white tracking-tight">Documents</h2>
-            <div className="h-px w-24 bg-gradient-to-r from-[#D99F24]/50 to-transparent mt-1" />
+            <h2 className="flex items-center gap-2 text-2xl font-semibold tracking-tight text-[#F2F0EA]">
+              <FileText className="h-5 w-5 text-[#D4AF37]" /> Documents
+            </h2>
+            <div className="mt-1 h-px w-24 bg-gradient-to-r from-[#D4AF37]/60 to-transparent" />
           </div>
         </div>
 
         <div className="flex items-center gap-3">
           <button
             onClick={() => void fetchDocs()}
-            className="p-2.5 rounded-xl bg-white/5 border border-white/10 text-white/40 hover:text-white hover:border-red-500/30 transition-all"
+            className="rounded-xl border border-white/10 bg-white/[0.03] p-2.5 text-[#A0A0A0] transition-all hover:border-[#D4AF37]/50 hover:text-[#F5D76E]"
           >
             <RefreshCw className="w-4 h-4" />
           </button>
@@ -190,14 +216,14 @@ export default function Documents() {
           {...getRootProps()}
           role="button"
           aria-label="Upload documents"
-          className={`relative cursor-pointer rounded-2xl border-2 border-dashed p-10
-                      flex flex-col items-center justify-center gap-4 transition-all duration-300
+          className={`documents-panel relative flex min-h-[180px] cursor-pointer flex-col items-center justify-center gap-4 rounded-2xl p-8 transition-all duration-300
                       ${isDragActive
-                        ? 'border-red-400/70 bg-red-500/10 shadow-red-glow'
-                        : 'border-red-600/40 hover:border-red-500/60 bg-red-950/5 hover:bg-red-950/10'
+                        ? 'border-[#F5D76E]/80 bg-[#D4AF37]/10 shadow-[0_0_24px_rgba(212,175,55,0.2)]'
+                        : 'hover:bg-[#D4AF37]/[0.04]'
                       }`}
         >
           <input {...getInputProps()} aria-label="Choose documents to upload" />
+          <div className="pointer-events-none absolute inset-2 rounded-xl border border-dashed border-[#D4AF37]/20" />
 
           <AnimatePresence>
             {isDragActive && (
@@ -217,43 +243,90 @@ export default function Documents() {
             transition={uploading
               ? { duration: 1, repeat: Infinity, ease: 'linear' }
               : { duration: 0.2 }}
-            className={`w-14 h-14 rounded-2xl flex items-center justify-center border
+            className={`flex h-14 w-14 items-center justify-center rounded-xl border
                         ${isDragActive
-                          ? 'border-red-400/40 bg-red-500/20'
-                          : 'border-red-600/30 bg-red-950/20'}`}
+                          ? 'border-[#F5D76E]/60 bg-[#D4AF37]/20'
+                          : 'border-[#D4AF37]/50 bg-[#D4AF37]/10 shadow-[0_0_14px_rgba(212,175,55,0.25)]'}`}
           >
-            <Upload className={`w-6 h-6 ${isDragActive ? 'text-red-400' : 'text-[#D99F24]'}`} />
+            <Upload className={`h-7 w-7 ${isDragActive ? 'text-[#F5D76E]' : 'text-[#D4AF37]'}`} />
           </motion.div>
 
           <div className="text-center">
             {uploading ? (
-              <p className="text-red-400 font-medium text-sm">Uploading…</p>
+              <p className="text-[#F5D76E] text-sm font-medium">Uploading…</p>
             ) : isDragActive ? (
-              <p className="text-red-400 font-medium text-sm">Drop files here</p>
+              <p className="text-[#F5D76E] text-sm font-medium">Drop files here</p>
             ) : (
               <>
-                <p className="text-white/60 font-medium text-sm">
-                  Drag &amp; drop files, or <span className="text-[#D99F24]">browse</span>
+                <p className="text-sm font-medium text-[#F2F0EA]">
+                  Drag &amp; drop files, or <span className="text-[#D4AF37]">browse</span>
                 </p>
-                <p className="text-xs text-white/25 mt-1 font-mono">PDF · DOCX · TXT · JPG · PNG</p>
+                <p className="mt-1 font-mono text-xs uppercase text-[#666]">PDF · DOCX · TXT · JPG · PNG</p>
               </>
             )}
           </div>
         </div>
       </motion.div>
 
+      {/* ── Document toolbar ── */}
+      <div className="flex flex-col gap-3 rounded-xl border border-white/[0.08] bg-[#111111]/80 p-2.5 md:flex-row md:items-center md:justify-between">
+        <label className="flex min-w-0 flex-1 items-center gap-2 rounded-lg border border-white/10 bg-black/30 px-3 py-2 text-[#A0A0A0] transition-all focus-within:border-[#D4AF37]/60">
+          <Search className="h-4 w-4 flex-shrink-0" />
+          <input
+            value={search}
+            onChange={event => setSearch(event.target.value)}
+            placeholder="Search documents..."
+            className="min-w-0 flex-1 bg-transparent text-sm text-[#F2F0EA] outline-none placeholder:text-[#666]"
+          />
+        </label>
+        <div className="flex flex-wrap items-center gap-2">
+          <select
+            value={typeFilter}
+            onChange={event => setTypeFilter(event.target.value)}
+            aria-label="Filter by file type"
+            className="rounded-lg border border-white/10 bg-[#151515] px-3 py-2 text-xs text-[#A0A0A0] outline-none focus:border-[#D4AF37]/60"
+          >
+            <option value="all">All Types</option>
+            <option value="pdf">PDF</option>
+            <option value="docx">DOCX</option>
+            <option value="txt">TXT</option>
+            <option value="jpg">JPG</option>
+            <option value="png">PNG</option>
+          </select>
+          <select
+            value={sort}
+            onChange={event => setSort(event.target.value as SortOption)}
+            aria-label="Sort documents"
+            className="rounded-lg border border-white/10 bg-[#151515] px-3 py-2 text-xs text-[#A0A0A0] outline-none focus:border-[#D4AF37]/60"
+          >
+            <option value="newest">Newest First</option>
+            <option value="oldest">Oldest First</option>
+            <option value="name-asc">Name A–Z</option>
+            <option value="name-desc">Name Z–A</option>
+            <option value="size-desc">Largest First</option>
+            <option value="size-asc">Smallest First</option>
+          </select>
+          <span className="rounded-lg border border-white/10 bg-[#151515] px-3 py-2 font-mono text-xs text-[#A0A0A0]">
+            {filteredDocs.length === docs.length ? docs.length : `${filteredDocs.length}/${docs.length}`} documents
+          </span>
+        </div>
+      </div>
+
       {/* ── Document list ── */}
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.15 }}
-        className="card overflow-hidden"
+        className="documents-panel overflow-hidden rounded-2xl"
       >
-        <div className="flex items-center justify-between px-6 py-4 border-b border-red-600/10">
-          <p className="text-sm font-semibold text-white">
-            {docs.length} document{docs.length !== 1 ? 's' : ''}
+        <div className="hidden grid-cols-[minmax(0,1fr)_100px_100px_minmax(150px,auto)] gap-4 border-b border-white/[0.08] px-6 py-4 text-[11px] uppercase tracking-wider text-[#666] md:grid">
+          <span>Document</span><span>Size</span><span>Indexed</span><span>Status</span>
+        </div>
+        <div className="flex items-center justify-between border-b border-white/[0.08] px-6 py-3 md:hidden">
+          <p className="text-sm font-semibold text-[#F2F0EA]">
+            {filteredDocs.length} document{filteredDocs.length !== 1 ? 's' : ''}
           </p>
-          <p className="text-xs text-white/30 font-mono">
+          <p className="font-mono text-xs text-[#666]">
             {docs.filter(d => d.status === 'indexed').length} indexed ·{' '}
             {docs.filter(d => d.status === 'uploaded').length} pending
           </p>
@@ -263,37 +336,37 @@ export default function Documents() {
           <LoadingState label="Loading documents…" />
         ) : error ? (
           <ApiErrorState error={error} onRetry={() => void fetchDocs()} />
-        ) : docs.length === 0 ? (
-          <div className="flex flex-col items-center gap-3 py-16 text-white/20">
+        ) : filteredDocs.length === 0 ? (
+          <div className="flex flex-col items-center gap-3 py-16 text-[#666]">
             <FileText className="w-10 h-10" />
-            <EmptyState>No documents yet — drop files above</EmptyState>
+            <EmptyState>{docs.length === 0 ? 'No documents yet — drop files above' : 'No documents match your filters'}</EmptyState>
           </div>
         ) : (
-          <div className="divide-y divide-red-600/10">
+          <div className="divide-y divide-white/[0.07]">
             <AnimatePresence>
-              {docs.map((doc, i) => (
+              {filteredDocs.map((doc, i) => (
                 <motion.div
                   key={doc.id}
                   initial={{ opacity: 0, x: -10 }}
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: 10 }}
                   transition={{ delay: i * 0.03 }}
-                  className="flex items-center gap-4 px-6 py-4 hover:bg-red-950/10 transition-colors duration-200 group"
+                  className="grid gap-4 px-4 py-3 transition-colors duration-200 hover:bg-[#D4AF37]/[0.04] md:grid-cols-[minmax(0,1fr)_100px_100px_minmax(150px,auto)] md:items-center md:px-6"
                 >
-                  {/* File icon */}
-                  <div className="w-9 h-9 rounded-xl bg-red-950/20 border border-red-600/20 flex items-center justify-center flex-shrink-0">
-                    {fileIcon(doc.filename)}
+                  <div className="flex min-w-0 items-center gap-3 md:min-w-0">
+                    <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl border border-[#8B1E24]/50 bg-[#8B1E24]/20">
+                      {fileIcon(doc.filename)}
+                    </div>
+                    <div className="min-w-0">
+                      <p title={doc.filename} className="truncate text-sm font-medium text-[#F2F0EA]">{doc.filename}</p>
+                      <p className="mt-0.5 flex items-center gap-1 font-mono text-xs text-[#666]">
+                        <CalendarDays className="h-3 w-3" /> {new Date(doc.created_at).toLocaleDateString('en-GB')} · {fmtSize(doc.size_bytes)}
+                      </p>
+                    </div>
                   </div>
 
-                  {/* Filename + meta */}
-                  <div className="flex-1 min-w-0">
-                    <p className="text-sm font-medium text-white truncate">{doc.filename}</p>
-                    <p className="text-xs text-white/30 mt-0.5 font-mono">
-                      {fmtSize(doc.size_bytes)} · {new Date(doc.created_at).toLocaleDateString('en-GB')}
-                    </p>
-                  </div>
-
-                  {/* Status pill + action */}
+                  <span className="hidden font-mono text-xs text-[#A0A0A0] md:block">{fmtSize(doc.size_bytes)}</span>
+                  <span className="hidden font-mono text-xs text-[#666] md:block">—</span>
                   <div className="flex items-center gap-3">
                     <StatusPill status={doc.status} />
 
